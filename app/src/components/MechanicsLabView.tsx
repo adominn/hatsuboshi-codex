@@ -1,11 +1,12 @@
 import { Image } from 'expo-image';
-import { ArrowRight, Flame, Lock, Play, RotateCcw, Sparkles, Unlock } from 'lucide-react-native';
+import { ChevronLeft, ChevronRight, Lock, Unlock } from 'lucide-react-native';
 import React, { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { GakumasSkillCardArt, RarityBadge } from './GakumasBadges';
+import { GakumasDiamondIcon, GakumasSkillCardArt, RarityBadge } from './GakumasBadges';
+import { GakumasRichText } from './GakumasRichText';
 import { ChipRail, FilterChip } from './SegmentedControl';
 import { useApp } from '../context/AppContext';
-import { EFFECT_ICONS, pickLangText, PLAN_LOGOS, RES_ICONS, resolvePackImage } from '../data/assets';
+import { EFFECT_ICONS, pickLangText, PLAN_LOGOS, RES_ICONS } from '../data/assets';
 import { BASE_SKILL_CARDS } from '../data/catalog';
 import { SCENARIOS } from '../data/curated';
 import { COST_RANGES_BY_RANK } from '../lib/calculators';
@@ -14,106 +15,268 @@ import { NavigationActions } from '../types/navigation';
 
 type TopicKey = 'logic' | 'sense' | 'anomaly' | 'systems' | 'modes';
 
+interface StoryStep {
+  turnLabel: string;
+  title: string;
+  explain: string;
+  visualMetrics: Array<{ label: string; value: string; sub?: string; accent: string; icon?: number; diamondBg?: string }>;
+  formulaNote: string;
+}
+
+const LOGIC_STEPS: StoryStep[] = [
+  {
+    turnLabel: 'Step 1 · Turn 1',
+    title: 'Build Good Impression Early',
+    explain:
+      'Play Good Impression cards in the early turns to stack it up (for example, to 10). Nothing bursts yet — you are setting up automatic score for every remaining turn.',
+    visualMetrics: [
+      { label: 'Impression', value: '10', sub: 'Stacks built', accent: '#19A8F6', icon: EFFECT_ICONS['Good Impression'], diamondBg: '#19A8F6' },
+      { label: 'Turn 1 End', value: '+10', sub: 'Free auto-score', accent: '#34D399' },
+      { label: 'Next Turn', value: '10 → 9', sub: 'Drops by 1', accent: '#F59E0B' },
+    ],
+    formulaNote: 'Rule: At the end of EVERY turn, Good Impression gives +N score, then drops by 1.',
+  },
+  {
+    turnLabel: 'Step 2 · Turn 2',
+    title: 'Watch It Auto-Score (10 → 9 → 8)',
+    explain:
+      'Without even playing an attack card, your 10 stacks gave +10 score and became 9. At the end of Turn 2 it adds +9 (total +19) and drops to 8 — steady score every single turn!',
+    visualMetrics: [
+      { label: 'Turn 1 Tick', value: '+10', sub: '10 → 9', accent: '#60A5FA', icon: EFFECT_ICONS['Good Impression'], diamondBg: '#19A8F6' },
+      { label: 'Turn 2 Tick', value: '+9', sub: '9 → 8', accent: '#38BDF8', icon: EFFECT_ICONS['Good Impression'], diamondBg: '#19A8F6' },
+      { label: 'Total So Far', value: '+19', sub: 'Auto score', accent: '#34D399' },
+    ],
+    formulaNote: 'Tip: Higher Good Impression early = way more total ticks over a 10–12 turn exam!',
+  },
+  {
+    turnLabel: 'Step 3 · Mid-Exam',
+    title: 'Combo With Motivation + Shield',
+    explain:
+      'Logic also shines with Motivation + Shield (Genki). Motivation adds directly to EVERY Shield card you play — e.g. with 6 Motivation, a +8 Shield card actually gives +14 Shield!',
+    visualMetrics: [
+      { label: 'Motivation', value: '+6', sub: 'Boosts Shield', accent: '#19A8F6', icon: EFFECT_ICONS['Motivation'], diamondBg: '#19A8F6' },
+      { label: 'Shield Card', value: '8 + 6', sub: '= +14 Shield!', accent: '#38BDF8', icon: EFFECT_ICONS['Shield'], diamondBg: '#19A8F6' },
+      { label: 'Defense', value: 'Safe', sub: 'Protects HP', accent: '#34D399' },
+    ],
+    formulaNote: 'Combo: Shield absorbs Stamina costs first AND powers up Shield-scaling burst cards.',
+  },
+  {
+    turnLabel: 'Step 4 · Final Turns',
+    title: 'Detonate With a Logic Finisher',
+    explain:
+      'On the last 2–3 turns, fire finisher cards that scale off your Good Impression (like 200% Smile: 170% of Impression as score) or your giant Shield stack for a huge exam finish!',
+    visualMetrics: [
+      { label: 'Impression', value: '×170%', sub: 'Burst nuke', accent: '#E8537E', icon: EFFECT_ICONS['Good Impression'], diamondBg: '#19A8F6' },
+      { label: 'Shield Nuke', value: '×140%', sub: 'Late burst', accent: '#19A8F6', icon: EFFECT_ICONS['Shield'], diamondBg: '#19A8F6' },
+      { label: 'Result', value: 'Huge!', sub: 'Ticks + Burst', accent: '#F59E0B' },
+    ],
+    formulaNote: 'Gameplan: Stack Impression & Motivation early → build Shield → unleash Finishers late.',
+  },
+];
+
+const SENSE_STEPS: StoryStep[] = [
+  {
+    turnLabel: 'Step 1 · Turn 1–2',
+    title: 'Turn On Good Condition (+50% Score)',
+    explain:
+      'Good Condition multiplies ALL Active card scores by 1.5× for as many turns as you have stacked. Always keep at least 1 turn of Good Condition active before attacking!',
+    visualMetrics: [
+      { label: 'Base Card', value: '10', sub: 'Without buff', accent: '#94A3B8' },
+      { label: 'Good Cond.', value: '×1.5', sub: '+50% Score', accent: '#19A8F6', icon: EFFECT_ICONS['Good Condition'], diamondBg: '#19A8F6' },
+      { label: 'New Score', value: '15', sub: 'Instant boost', accent: '#34D399' },
+    ],
+    formulaNote: 'Rule: Good Condition ticks down by 1 each turn — stack extra turns to fuel Step 3!',
+  },
+  {
+    turnLabel: 'Step 2 · Early–Mid',
+    title: 'Stack Concentration (+Flat Per Hit)',
+    explain:
+      'Concentration adds flat bonus score to EVERY hit of an Active card BEFORE multipliers! On a 2-hit card (Base 10 × 2), +10 Concentration makes EACH hit 20 (total 40 before ×1.5)!',
+    visualMetrics: [
+      { label: 'Concentration', value: '+10', sub: 'Per hit!', accent: '#19A8F6', icon: EFFECT_ICONS['Concentration'], diamondBg: '#19A8F6' },
+      { label: '2-Hit Card', value: '(10+10)×2', sub: '= 40 base', accent: '#F59E0B' },
+      { label: 'With ×1.5', value: '+60', sub: 'Up from 20!', accent: '#34D399' },
+    ],
+    formulaNote: 'Why Sense loves multi-hit cards: Concentration applies separately to every single hit.',
+  },
+  {
+    turnLabel: 'Step 3 · Mid–Late',
+    title: 'Activate Excellent Shape',
+    explain:
+      'Excellent Shape adds an extra +10% multiplier for EVERY turn of Good Condition you currently hold! With 8 turns of Good Condition, your multiplier jumps from 1.5× all the way to 2.3×!',
+    visualMetrics: [
+      { label: 'GC Turns', value: '8T', sub: 'Turns saved', accent: '#19A8F6', icon: EFFECT_ICONS['Good Condition'], diamondBg: '#19A8F6' },
+      { label: 'Bonus Mult', value: '+80%', sub: '10% × 8T', accent: '#F59E0B' },
+      { label: 'Total Mult', value: '×2.3', sub: '1.5 + 0.8', accent: '#E8537E' },
+    ],
+    formulaNote: 'Formula: Excellent Shape only works while Good Condition is active — never let GC hit 0!',
+  },
+  {
+    turnLabel: 'Step 4 · Burst Turn',
+    title: 'Fire Multi-Hit Active Cards',
+    explain:
+      'Now play your upgraded multi-hit Active cards & Finishers! Combining high Concentration + stacked Good Condition + Excellent Shape turns simple attacks into massive exam scores.',
+    visualMetrics: [
+      { label: 'Per Hit', value: '20 × 2', sub: 'Base + Conc', accent: '#19A8F6', icon: EFFECT_ICONS['Concentration'], diamondBg: '#19A8F6' },
+      { label: 'Multiplier', value: '×2.3', sub: 'GC + Exc.', accent: '#F59E0B', icon: EFFECT_ICONS['Good Condition'], diamondBg: '#19A8F6' },
+      { label: 'Total Score', value: '+92', sub: '4.6× base!', accent: '#34D399' },
+    ],
+    formulaNote: 'Gameplan: Keep Good Condition stacked → build Concentration → pop Excellent Shape → burst!',
+  },
+];
+
+const ANOMALY_STEPS: StoryStep[] = [
+  {
+    turnLabel: 'Step 1 · Setup Stance',
+    title: 'Enter Preservation (Save Stamina & Hold)',
+    explain:
+      'Preservation is your calm setup stance: Stamina costs drop by 50%, you safely "Hold" key finisher cards for later, and you earn Full Power Points toward your 10-point burst gauge.',
+    visualMetrics: [
+      { label: 'Stamina Cost', value: '−50%', sub: 'Cheap turns', accent: '#34D399', icon: EFFECT_ICONS['Preservation'], diamondBg: '#19A8F6' },
+      { label: 'Held Cards', value: '1–2', sub: 'Saved for burst', accent: '#38BDF8' },
+      { label: 'Full Power', value: '3 / 10', sub: 'Gauge filling', accent: '#F27D24', icon: EFFECT_ICONS['Full Power'], diamondBg: '#F27D24' },
+    ],
+    formulaNote: 'Tip: You can only be in ONE stance at a time (Preservation OR Strength OR Full Power).',
+  },
+  {
+    turnLabel: 'Step 2 · Attack Stance',
+    title: 'Switch to Strength (×2 Score)',
+    explain:
+      'Switching into Strength doubles your card score (×2.0) and triggers bonus Growth / Enthusiasm effects — at the cost of double Stamina. Dance between Preservation and Strength to charge faster!',
+    visualMetrics: [
+      { label: 'Score Mult', value: '×2.0', sub: 'Double power', accent: '#F27D24', icon: EFFECT_ICONS['Strength'], diamondBg: '#F27D24' },
+      { label: 'Stamina Cost', value: '×2', sub: 'Watch HP!', accent: '#F87171' },
+      { label: 'Full Power', value: '7 / 10', sub: 'Almost full!', accent: '#F27D24', icon: EFFECT_ICONS['Full Power'], diamondBg: '#F27D24' },
+    ],
+    formulaNote: 'Stance-dancing: Moving from Preservation → Strength also restores Stamina & boosts card growth!',
+  },
+  {
+    turnLabel: 'Step 3 · Charge Gauge',
+    title: 'Hit 10 Full Power Points',
+    explain:
+      'As soon as your Full Power Gauge reaches 10 / 10, your idol automatically enters FULL POWER stance on the very next turn — no extra card needed!',
+    visualMetrics: [
+      { label: 'Gauge', value: '10 / 10', sub: 'Maxed ★', accent: '#C084FC', icon: EFFECT_ICONS['Full Power'], diamondBg: '#F27D24' },
+      { label: 'Next Turn', value: 'AUTO', sub: 'Full Power!', accent: '#F59E0B' },
+      { label: 'Held Cards', value: 'Return!', sub: 'Free to hand', accent: '#34D399' },
+    ],
+    formulaNote: 'Plan ahead: Time your 10th point so Full Power lands on a turn matching your idol\'s main Vo/Da/Vi stat!',
+  },
+  {
+    turnLabel: 'Step 4 · Jackpot Turn',
+    title: 'FULL POWER Burst (×3 Score + Extra Play)',
+    explain:
+      'During Full Power, your score jumps to ×3.0, you get +1 Extra Card Play, AND every card you saved in Preservation returns to your hand so you can play a massive combo in one turn!',
+    visualMetrics: [
+      { label: 'Score Mult', value: '×3.0', sub: 'Triple burst', accent: '#C084FC', icon: EFFECT_ICONS['Full Power'], diamondBg: '#F27D24' },
+      { label: 'Card Plays', value: '+1 Play', sub: 'Play 2+ cards', accent: '#38BDF8', icon: EFFECT_ICONS['Extra Play'], diamondBg: '#E59224' },
+      { label: 'Held Cards', value: '0 Cost', sub: 'Combo ready', accent: '#34D399' },
+    ],
+    formulaNote: 'Gameplan: Hold burst cards in Preservation → dance to 10 Full Power → unleash everything on ×3.0!',
+  },
+];
+
+const PLAN_BASICS: Record<
+  'logic' | 'sense' | 'anomaly',
+  {
+    headline: string;
+    oneLiner: string;
+    terms: Array<{ name: string; desc: string; icon: number; diamondBg: string }>;
+    steps: StoryStep[];
+  }
+> = {
+  logic: {
+    headline: 'Logic — Steady Auto-Score & Shield Combos',
+    oneLiner: 'Best for beginners! Stack buffs early and let them score automatically every turn.',
+    terms: [
+      {
+        name: 'Good Impression',
+        desc: 'Gives free score equal to its stack at the end of EVERY turn, then drops by 1 (10 → 9 → 8).',
+        icon: EFFECT_ICONS['Good Impression'],
+        diamondBg: '#19A8F6',
+      },
+      {
+        name: 'Motivation',
+        desc: 'Adds bonus Shield every time you play a Shield card.',
+        icon: EFFECT_ICONS['Motivation'],
+        diamondBg: '#19A8F6',
+      },
+      {
+        name: 'Shield (Genki)',
+        desc: 'Protects Stamina from card costs AND fuels huge late-turn combo nukes.',
+        icon: EFFECT_ICONS['Shield'],
+        diamondBg: '#19A8F6',
+      },
+    ],
+    steps: LOGIC_STEPS,
+  },
+  sense: {
+    headline: 'Sense — Direct Multipliers & Big Hits',
+    oneLiner: 'Boost every Active attack with ×1.5 multipliers and flat per-hit damage.',
+    terms: [
+      {
+        name: 'Good Condition',
+        desc: 'Multiplies all Active card scores by 1.5× (+50%). Drops by 1 turn each turn.',
+        icon: EFFECT_ICONS['Good Condition'],
+        diamondBg: '#19A8F6',
+      },
+      {
+        name: 'Concentration',
+        desc: 'Adds flat +N score to EVERY hit of an Active card (huge on 2-hit & 3-hit cards!).',
+        icon: EFFECT_ICONS['Concentration'],
+        diamondBg: '#19A8F6',
+      },
+      {
+        name: 'Excellent Shape',
+        desc: 'Adds +10% multiplier for EVERY turn of Good Condition remaining (8T = +80%!).',
+        icon: EFFECT_ICONS['Good Condition'],
+        diamondBg: '#F59E0B',
+      },
+    ],
+    steps: SENSE_STEPS,
+  },
+  anomaly: {
+    headline: 'Anomaly — Stance-Dancing & ×3 Full Power',
+    oneLiner: 'Switch between calm Preservation and fierce Strength to trigger an explosive ×3 Full Power turn.',
+    terms: [
+      {
+        name: 'Preservation',
+        desc: 'Cuts Stamina cost in half, holds burst cards safely, and builds Full Power Points.',
+        icon: EFFECT_ICONS['Preservation'],
+        diamondBg: '#19A8F6',
+      },
+      {
+        name: 'Strength',
+        desc: 'Doubles card score (×2.0) at double Stamina cost. Great for charging & triggering Growth.',
+        icon: EFFECT_ICONS['Strength'],
+        diamondBg: '#F27D24',
+      },
+      {
+        name: 'Full Power',
+        desc: 'Auto-activates at 10 points: ×3.0 score, +1 Extra Play, and returns all held cards to hand!',
+        icon: EFFECT_ICONS['Full Power'],
+        diamondBg: '#F27D24',
+      },
+    ],
+    steps: ANOMALY_STEPS,
+  },
+};
+
 export function MechanicsLabView({ nav }: { nav: NavigationActions }) {
   const { settings, theme } = useApp();
   const [topic, setTopic] = useState<TopicKey>('logic');
+  const [stepIdx, setStepIdx] = useState(0);
 
-  // --- 1. LOGIC SANDBOX STATE (Good Impression 10 -> 9 -> 8 + Motivation/Shield Combo) ---
-  const [logicTurn, setLogicTurn] = useState(1);
-  const [impStacks, setImpStacks] = useState(10);
-  const [motStacks, setMotStacks] = useState(4);
-  const [shieldVal, setShieldVal] = useState(10);
-  const [logicScore, setLogicScore] = useState(0);
-  const [logicLog, setLogicLog] = useState<string[]>([
-    'Start: 10 Good Impression · 4 Motivation · 10 Shield',
-  ]);
-
-  const stepLogicTurn = () => {
-    const tick = impStacks;
-    const nextImp = Math.max(0, impStacks - 1);
-    const nextTurn = logicTurn + 1;
-    setLogicScore((s) => s + tick);
-    setImpStacks(nextImp);
-    setLogicTurn(nextTurn);
-    setLogicLog((prev) =>
-      [`Turn ${logicTurn} End: Good Impression dealt +${tick} Param (stacks ${impStacks} → ${nextImp})`, ...prev].slice(0, 4),
-    );
-  };
-
-  const addMotivationShield = () => {
-    const nextMot = motStacks + 4;
-    const shieldGain = 6 + nextMot;
-    setMotStacks(nextMot);
-    setShieldVal((sh) => sh + shieldGain);
-    setLogicLog((prev) =>
-      [`Mental Card: Motivation +4 (${nextMot}), Shield +${shieldGain} (base 6 + ${nextMot} Motivation!)`, ...prev].slice(0, 4),
-    );
-  };
-
-  const fireLogicFinisher = () => {
-    const impBurst = Math.round(impStacks * 2.5);
-    const shieldBurst = Math.round(shieldVal * 1.4);
-    const total = impBurst + shieldBurst;
-    setLogicScore((s) => s + total);
-    setLogicLog((prev) =>
-      [`Combo Finisher! +${impBurst} (Impression) + ${shieldBurst} (Shield) = +${total} Param!`, ...prev].slice(0, 4),
-    );
-  };
-
-  const resetLogic = () => {
-    setLogicTurn(1);
-    setImpStacks(10);
-    setMotStacks(4);
-    setShieldVal(10);
-    setLogicScore(0);
-    setLogicLog(['Start: 10 Good Impression · 4 Motivation · 10 Shield']);
-  };
-
-  // --- 2. SENSE SANDBOX STATE (Good Condition + Concentration + Excellent Shape) ---
-  const [goodCond, setGoodCond] = useState(true);
-  const [gcTurns, setGcTurns] = useState(8);
-  const [conc, setConc] = useState(6);
-  const [excShape, setExcShape] = useState(false);
-
-  const senseCalc = useMemo(() => {
-    const baseHit = 10;
-    const hits = 2;
-    const perHitRaw = baseHit + conc;
-    const mult = (goodCond ? 1.5 : 1.0) + (goodCond && excShape ? gcTurns * 0.1 : 0);
-    const total = Math.round(perHitRaw * hits * mult);
-    return { baseHit, hits, perHitRaw, mult, total };
-  }, [goodCond, gcTurns, conc, excShape]);
-
-  // --- 3. ANOMALY SANDBOX STATE (Preservation <-> Strength -> Full Power) ---
-  const [stance, setStance] = useState<'preservation' | 'strength' | 'fullPower'>('preservation');
-  const [fpPts, setFpPts] = useState(4);
-  const [heldCards, setHeldCards] = useState(1);
-
-  const chooseStance = (next: 'preservation' | 'strength') => {
-    const gain = next === 'preservation' ? 3 : 2;
-    const nextPts = fpPts + gain;
-    if (nextPts >= 10) {
-      setFpPts(10);
-      setStance('fullPower');
-      setHeldCards(0);
-    } else {
-      setFpPts(nextPts);
-      setStance(next);
-      if (next === 'preservation') setHeldCards((h) => Math.min(2, h + 1));
-    }
-  };
-
-  const resetAnomaly = () => {
-    setStance('preservation');
-    setFpPts(4);
-    setHeldCards(1);
-  };
-
-  // --- 4. REST META & MEMORY COST STATE ---
+  // Rest Meta & Memory states
   const [staminaPct, setStaminaPct] = useState<100 | 92>(92);
   const [memRank, setMemRank] = useState('S+');
 
-  // --- REAL EXAMPLE CARDS FROM CATALOG ---
+  const switchTopic = (next: TopicKey) => {
+    setTopic(next);
+    setStepIdx(0);
+  };
+
+  // Real Example Cards from catalog (with authentic official in-game card icons + rich descriptions!)
   const exampleCards = useMemo(() => {
     const pick = (plan: string, tags: string[]): SkillCard[] => {
       const out: SkillCard[] = [];
@@ -139,457 +302,217 @@ export function MechanicsLabView({ nav }: { nav: NavigationActions }) {
     };
     return {
       logic: pick('Logic', ['Good Impression', 'Motivation', 'Shield']),
-      sense: pick('Sense', ['Good Condition', 'Concentration', 'Good Condition']),
+      sense: pick('Sense', ['Good Condition', 'Concentration', 'Extra Play']),
       anomaly: pick('Anomaly', ['Preservation', 'Strength', 'Full Power']),
     };
   }, []);
 
-  const renderExampleCards = (cards: SkillCard[], title: string) => (
-    <View style={[styles.card, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline, gap: 8 }]}>
-      <Text style={{ fontSize: 13.5, fontWeight: '800', color: theme.textPrimary }}>{title}</Text>
-      {cards.map((c) => {
-        const uri = resolvePackImage(
-          settings.hdPackBaseUrl,
-          c.hdAsset ? `skills/${c.hdAsset}.webp` : undefined,
-          c.iconUrl,
-        );
-        return (
-          <Pressable
-            key={c.id}
-            onPress={() => nav.push({ name: 'skill', id: c.id })}
-            style={[styles.cardRow, { backgroundColor: theme.surfaceElevated, borderColor: theme.borderHairline }]}
-          >
-            <GakumasSkillCardArt skill={c} uri={uri} size={52} />
-            <View style={{ flex: 1, gap: 2 }}>
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
-                <RarityBadge rarity={c.rarity} />
-                <Text style={{ flex: 1, fontSize: 12.5, fontWeight: '700', color: theme.textPrimary }} numberOfLines={1}>
-                  {pickLangText(settings.lang, c.nameEn, c.nameJp)}
-                </Text>
-              </View>
-              <Text style={{ fontSize: 11, color: theme.textSecondary, lineHeight: 15 }} numberOfLines={2}>
-                {pickLangText(settings.lang, c.descriptionEn, c.descriptionJp)}
-              </Text>
-            </View>
-          </Pressable>
-        );
-      })}
-    </View>
-  );
+  const planGuide = topic === 'logic' || topic === 'sense' || topic === 'anomaly' ? PLAN_BASICS[topic] : null;
+  const currentStep = planGuide ? planGuide.steps[stepIdx] || planGuide.steps[0] : null;
+  const planLogo = topic === 'logic' ? PLAN_LOGOS.Logic : topic === 'sense' ? PLAN_LOGOS.Sense : PLAN_LOGOS.Anomaly;
 
   return (
     <View style={{ gap: 11 }}>
-      {/* Clean Single-Topic Selector (Uncluttered — 1 Visual Lesson at a Time!) */}
+      {/* Clean Single-Topic Selector (1 Guided Lesson at a Time — Never Cramped!) */}
       <ChipRail>
         <FilterChip
           label="Logic"
           active={topic === 'logic'}
-          onPress={() => setTopic('logic')}
-          left={<Image source={PLAN_LOGOS.Logic} style={styles.chipIcon} contentFit="contain" />}
+          onPress={() => switchTopic('logic')}
+          left={<Image source={PLAN_LOGOS.Logic} cachePolicy="none" style={styles.chipIcon} contentFit="contain" />}
         />
         <FilterChip
           label="Sense"
           active={topic === 'sense'}
-          onPress={() => setTopic('sense')}
-          left={<Image source={PLAN_LOGOS.Sense} style={styles.chipIcon} contentFit="contain" />}
+          onPress={() => switchTopic('sense')}
+          left={<Image source={PLAN_LOGOS.Sense} cachePolicy="none" style={styles.chipIcon} contentFit="contain" />}
         />
         <FilterChip
           label="Anomaly"
           active={topic === 'anomaly'}
-          onPress={() => setTopic('anomaly')}
-          left={<Image source={PLAN_LOGOS.Anomaly} style={styles.chipIcon} contentFit="contain" />}
+          onPress={() => switchTopic('anomaly')}
+          left={<Image source={PLAN_LOGOS.Anomaly} cachePolicy="none" style={styles.chipIcon} contentFit="contain" />}
         />
-        <FilterChip
-          label="Rest & Memory"
-          active={topic === 'systems'}
-          onPress={() => setTopic('systems')}
-        />
-        <FilterChip
-          label="Modes"
-          active={topic === 'modes'}
-          onPress={() => setTopic('modes')}
-        />
+        <FilterChip label="Rest & Memory" active={topic === 'systems'} onPress={() => switchTopic('systems')} />
+        <FilterChip label="Modes" active={topic === 'modes'} onPress={() => switchTopic('modes')} />
       </ChipRail>
 
-      {/* ==================== 1. LOGIC INTERACTIVE PLAYGROUND ==================== */}
-      {topic === 'logic' ? (
+      {/* ==================== GUIDED PLAN LESSONS (LOGIC / SENSE / ANOMALY) ==================== */}
+      {planGuide && currentStep ? (
         <>
+          {/* Part 1: Plain-English "In 10 Seconds" Card */}
           <View style={[styles.card, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}>
             <View style={styles.lessonHead}>
-              <Image source={PLAN_LOGOS.Logic} style={{ width: 24, height: 24 }} contentFit="contain" />
+              <Image source={planLogo} cachePolicy="none" style={{ width: 24, height: 24 }} contentFit="contain" />
               <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: 15, fontWeight: '800', color: theme.textPrimary }}>
-                  Logic: Good Impression & Motivation
-                </Text>
-                <Text style={{ fontSize: 11.5, color: theme.textMuted }}>
-                  Tap below to watch stacks tick down every turn and combo with Shield
-                </Text>
-              </View>
-              <Pressable onPress={resetLogic} style={[styles.iconPill, { backgroundColor: theme.surfaceElevated }]}>
-                <RotateCcw size={13} color={theme.textSecondary} />
-              </Pressable>
-            </View>
-
-            {/* Visual Live Gauges */}
-            <View style={styles.statGrid}>
-              <View style={[styles.gaugeBox, { backgroundColor: theme.surfaceElevated, borderColor: theme.borderHairline }]}>
-                <View style={styles.gaugeTop}>
-                  <Image source={EFFECT_ICONS['Good Impression']} style={styles.buffIcon} contentFit="contain" />
-                  <Text style={{ fontSize: 10.5, fontWeight: '700', color: theme.textMuted }}>Impression</Text>
-                </View>
-                <Text style={{ fontSize: 20, fontWeight: '900', color: '#E8537E' }}>{impStacks}</Text>
-                <Text style={{ fontSize: 10, color: theme.textMuted }}>+{impStacks} end of turn</Text>
-              </View>
-
-              <View style={[styles.gaugeBox, { backgroundColor: theme.surfaceElevated, borderColor: theme.borderHairline }]}>
-                <View style={styles.gaugeTop}>
-                  <Image source={EFFECT_ICONS['Motivation']} style={styles.buffIcon} contentFit="contain" />
-                  <Text style={{ fontSize: 10.5, fontWeight: '700', color: theme.textMuted }}>Motivation</Text>
-                </View>
-                <Text style={{ fontSize: 20, fontWeight: '900', color: '#2E9E72' }}>{motStacks}</Text>
-                <Text style={{ fontSize: 10, color: theme.textMuted }}>+{motStacks} Shield/card</Text>
-              </View>
-
-              <View style={[styles.gaugeBox, { backgroundColor: theme.surfaceElevated, borderColor: theme.borderHairline }]}>
-                <View style={styles.gaugeTop}>
-                  <Image source={EFFECT_ICONS['Shield']} style={styles.buffIcon} contentFit="contain" />
-                  <Text style={{ fontSize: 10.5, fontWeight: '700', color: theme.textMuted }}>Shield</Text>
-                </View>
-                <Text style={{ fontSize: 20, fontWeight: '900', color: '#2F82DE' }}>{shieldVal}</Text>
-                <Text style={{ fontSize: 10, color: theme.textMuted }}>Turn {logicTurn}</Text>
+                <Text style={{ fontSize: 15, fontWeight: '800', color: theme.textPrimary }}>{planGuide.headline}</Text>
+                <Text style={{ fontSize: 11.5, color: theme.textMuted, marginTop: 1 }}>{planGuide.oneLiner}</Text>
               </View>
             </View>
 
-            {/* Total Param Banner */}
-            <View style={[styles.scoreBanner, { backgroundColor: theme.brandTint, borderColor: theme.brand }]}>
-              <Text style={{ fontSize: 11.5, fontWeight: '800', color: theme.brandInk }}>CUMULATIVE PARAM</Text>
-              <Text style={{ fontSize: 20, fontWeight: '900', color: theme.brandInk }}>+{logicScore}</Text>
-            </View>
-
-            {/* Interactive Controls */}
-            <View style={{ flexDirection: 'row', gap: 7 }}>
-              <Pressable onPress={stepLogicTurn} style={[styles.simBtn, { flex: 1, backgroundColor: theme.brand }]}>
-                <Play size={12} color="#FFF" fill="#FFF" />
-                <Text style={styles.simBtnWhite}>End Turn ({impStacks}→{Math.max(0, impStacks - 1)})</Text>
-              </Pressable>
-              <Pressable
-                onPress={addMotivationShield}
-                style={[styles.simBtn, { flex: 1, backgroundColor: theme.surfaceElevated, borderWidth: 1, borderColor: theme.borderControl }]}
-              >
-                <Text style={{ fontSize: 11.5, fontWeight: '800', color: theme.textPrimary }}>+Motivation & Shield</Text>
-              </Pressable>
-            </View>
-            <Pressable
-              onPress={fireLogicFinisher}
-              style={[styles.simBtn, { backgroundColor: '#E8537E' }]}
-            >
-              <Sparkles size={13} color="#FFF" />
-              <Text style={styles.simBtnWhite}>Fire Combo Finisher (Scales off Impression + Shield)</Text>
-            </Pressable>
-
-            {/* Step-by-Step Visual Log */}
-            <View style={[styles.logBox, { backgroundColor: theme.surfaceElevated, borderColor: theme.borderHairline }]}>
-              {logicLog.map((line, i) => (
-                <Text
-                  key={i}
-                  style={{
-                    fontSize: 11.5,
-                    fontWeight: i === 0 ? '700' : '500',
-                    color: i === 0 ? theme.textPrimary : theme.textMuted,
-                    lineHeight: 16,
-                  }}
+            <View style={{ gap: 8 }}>
+              {planGuide.terms.map((tm) => (
+                <View
+                  key={tm.name}
+                  style={[styles.termRow, { backgroundColor: theme.surfaceElevated, borderColor: theme.borderHairline }]}
                 >
-                  {i === 0 ? '▸ ' : '• '}
-                  {line}
-                </Text>
+                  <GakumasDiamondIcon icon={tm.icon} bgColor={tm.diamondBg} size={22} />
+                  <View style={{ flex: 1, gap: 1 }}>
+                    <Text style={{ fontSize: 12.5, fontWeight: '800', color: theme.textPrimary }}>{tm.name}</Text>
+                    <Text style={{ fontSize: 11.5, color: theme.textSecondary, lineHeight: 16 }}>{tm.desc}</Text>
+                  </View>
+                </View>
               ))}
             </View>
-
-            {/* Simple 3-Step Visual Flow */}
-            <View style={styles.flowRow}>
-              <View style={[styles.flowNode, { backgroundColor: theme.surfaceElevated }]}>
-                <Text style={{ fontSize: 10, fontWeight: '800', color: '#E8537E' }}>1. STACK EARLY</Text>
-                <Text style={{ fontSize: 11, color: theme.textSecondary, marginTop: 2 }}>
-                  Each turn ticks +N Param, then drops by 1 (10 → 9 → 8)
-                </Text>
-              </View>
-              <ArrowRight size={14} color={theme.textMuted} />
-              <View style={[styles.flowNode, { backgroundColor: theme.surfaceElevated }]}>
-                <Text style={{ fontSize: 10, fontWeight: '800', color: '#2E9E72' }}>2. COMBO SHIELD</Text>
-                <Text style={{ fontSize: 11, color: theme.textSecondary, marginTop: 2 }}>
-                  Motivation amplifies every Shield card for late-turn nukes
-                </Text>
-              </View>
-            </View>
           </View>
 
-          {renderExampleCards(exampleCards.logic, 'Key Logic Combo Cards')}
-        </>
-      ) : null}
-
-      {/* ==================== 2. SENSE MULTIPLIER SANDBOX ==================== */}
-      {topic === 'sense' ? (
-        <>
-          <View style={[styles.card, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}>
-            <View style={styles.lessonHead}>
-              <Image source={PLAN_LOGOS.Sense} style={{ width: 24, height: 24 }} contentFit="contain" />
-              <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: 15, fontWeight: '800', color: theme.textPrimary }}>
-                  Sense: Condition × Concentration
-                </Text>
-                <Text style={{ fontSize: 11.5, color: theme.textMuted }}>
-                  Toggle buffs on a sample 2-hit Active card (Base 10 × 2)
-                </Text>
-              </View>
-            </View>
-
-            {/* Live Visual Formula Result */}
-            <View style={[styles.scoreBanner, { backgroundColor: theme.brandTint, borderColor: theme.brand }]}>
-              <View>
-                <Text style={{ fontSize: 10.5, fontWeight: '800', color: theme.brandInk }}>
-                  ({senseCalc.baseHit} + {conc} Conc) × {senseCalc.hits} hits × {senseCalc.mult.toFixed(1)}x
-                </Text>
-                <Text style={{ fontSize: 11, color: theme.textSecondary, marginTop: 2 }}>
-                  Concentration adds flat damage BEFORE multipliers!
-                </Text>
-              </View>
-              <Text style={{ fontSize: 22, fontWeight: '900', color: theme.brandInk }}>+{senseCalc.total}</Text>
-            </View>
-
-            {/* Interactive Buff Switches */}
-            <View style={{ gap: 8 }}>
-              <Pressable
-                onPress={() => setGoodCond((v) => !v)}
-                style={[
-                  styles.toggleRow,
-                  {
-                    backgroundColor: goodCond ? theme.brandTint : theme.surfaceElevated,
-                    borderColor: goodCond ? theme.brand : theme.borderHairline,
-                  },
-                ]}
-              >
-                <Image source={EFFECT_ICONS['Good Condition']} style={styles.buffIcon} contentFit="contain" />
-                <View style={{ flex: 1 }}>
-                  <Text style={{ fontSize: 12.5, fontWeight: '800', color: theme.textPrimary }}>
-                    Good Condition (+50% Multiplier)
-                  </Text>
-                  <Text style={{ fontSize: 11, color: theme.textMuted }}>Required to activate Excellent Shape</Text>
-                </View>
-                <Text style={{ fontSize: 12, fontWeight: '800', color: goodCond ? theme.brandInk : theme.textMuted }}>
-                  {goodCond ? 'ON' : 'OFF'}
-                </Text>
-              </Pressable>
-
-              <Pressable
-                onPress={() => setExcShape((v) => !v)}
-                style={[
-                  styles.toggleRow,
-                  {
-                    backgroundColor: goodCond && excShape ? theme.brandTint : theme.surfaceElevated,
-                    borderColor: goodCond && excShape ? theme.brand : theme.borderHairline,
-                    opacity: goodCond ? 1 : 0.5,
-                  },
-                ]}
-              >
-                <Image source={EFFECT_ICONS['Good Condition']} style={styles.buffIcon} contentFit="contain" />
-                <View style={{ flex: 1 }}>
-                  <Text style={{ fontSize: 12.5, fontWeight: '800', color: theme.textPrimary }}>
-                    Excellent Shape (+10% × {gcTurns} GC turns = +{gcTurns * 10}%)
-                  </Text>
-                  <Text style={{ fontSize: 11, color: theme.textMuted }}>
-                    Tap turns below to see why stacking GC turns explodes score
-                  </Text>
-                </View>
-                <Text style={{ fontSize: 12, fontWeight: '800', color: goodCond && excShape ? theme.brandInk : theme.textMuted }}>
-                  {goodCond && excShape ? 'ON' : 'OFF'}
-                </Text>
-              </Pressable>
-
-              {excShape && goodCond ? (
-                <View style={{ flexDirection: 'row', gap: 6 }}>
-                  {[4, 8, 12, 16].map((t) => (
-                    <Pressable
-                      key={t}
-                      onPress={() => setGcTurns(t)}
-                      style={[
-                        styles.stepChip,
-                        {
-                          backgroundColor: gcTurns === t ? theme.brand : theme.surfaceElevated,
-                          borderColor: gcTurns === t ? theme.brand : theme.borderHairline,
-                        },
-                      ]}
-                    >
-                      <Text style={{ fontSize: 11.5, fontWeight: '800', color: gcTurns === t ? '#FFF' : theme.textPrimary }}>
-                        {t}T GC
-                      </Text>
-                    </Pressable>
-                  ))}
-                </View>
-              ) : null}
-
-              <View style={{ gap: 5 }}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                  <Image source={EFFECT_ICONS['Concentration']} style={styles.buffIcon} contentFit="contain" />
-                  <Text style={{ fontSize: 12, fontWeight: '800', color: theme.textPrimary }}>
-                    Concentration Stacks (+{conc} flat per hit)
-                  </Text>
-                </View>
-                <View style={{ flexDirection: 'row', gap: 6 }}>
-                  {[0, 6, 12, 20].map((v) => (
-                    <Pressable
-                      key={v}
-                      onPress={() => setConc(v)}
-                      style={[
-                        styles.stepChip,
-                        {
-                          backgroundColor: conc === v ? theme.brand : theme.surfaceElevated,
-                          borderColor: conc === v ? theme.brand : theme.borderHairline,
-                        },
-                      ]}
-                    >
-                      <Text style={{ fontSize: 11.5, fontWeight: '800', color: conc === v ? '#FFF' : theme.textPrimary }}>
-                        +{v}
-                      </Text>
-                    </Pressable>
-                  ))}
-                </View>
-              </View>
-            </View>
-          </View>
-
-          {renderExampleCards(exampleCards.sense, 'Key Sense Combo Cards')}
-        </>
-      ) : null}
-
-      {/* ==================== 3. ANOMALY STANCE FLOW ==================== */}
-      {topic === 'anomaly' ? (
-        <>
-          <View style={[styles.card, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}>
-            <View style={styles.lessonHead}>
-              <Image source={PLAN_LOGOS.Anomaly} style={{ width: 24, height: 24 }} contentFit="contain" />
-              <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: 15, fontWeight: '800', color: theme.textPrimary }}>
-                  Anomaly: Stance Dance & Full Power
-                </Text>
-                <Text style={{ fontSize: 11.5, color: theme.textMuted }}>
-                  Switch stances to fill the 10-point Full Power gauge
-                </Text>
-              </View>
-              <Pressable onPress={resetAnomaly} style={[styles.iconPill, { backgroundColor: theme.surfaceElevated }]}>
-                <RotateCcw size={13} color={theme.textSecondary} />
-              </Pressable>
-            </View>
-
-            {/* 10-Pip Full Power Gauge */}
-            <View style={{ gap: 6 }}>
-              <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
-                  <Image source={EFFECT_ICONS['Full Power']} style={styles.buffIcon} contentFit="contain" />
-                  <Text style={{ fontSize: 12, fontWeight: '800', color: theme.textPrimary }}>
-                    Full Power Gauge
-                  </Text>
-                </View>
-                <Text
-                  style={{
-                    fontSize: 12.5,
-                    fontWeight: '900',
-                    color: stance === 'fullPower' ? theme.lr : theme.brandInk,
-                  }}
-                >
-                  {fpPts} / 10 {stance === 'fullPower' ? '★ ACTIVE!' : ''}
-                </Text>
-              </View>
-              <View style={{ flexDirection: 'row', gap: 4 }}>
-                {Array.from({ length: 10 }, (_, idx) => (
-                  <View
-                    key={idx}
-                    style={{
-                      flex: 1,
-                      height: 10,
-                      borderRadius: 4,
-                      backgroundColor:
-                        idx < fpPts
-                          ? stance === 'fullPower'
-                            ? '#C026D3'
-                            : theme.brand
-                          : theme.surfaceElevated,
-                    }}
-                  />
-                ))}
-              </View>
-            </View>
-
-            {/* Active Stance Visual Card */}
-            <View
-              style={[
-                styles.stanceCard,
-                {
-                  backgroundColor: stance === 'fullPower' ? theme.lrTint : theme.surfaceElevated,
-                  borderColor: stance === 'fullPower' ? theme.lr : theme.borderHairline,
-                },
-              ]}
-            >
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}>
-                <Image
-                  source={
-                    stance === 'preservation'
-                      ? EFFECT_ICONS['Preservation']
-                      : stance === 'strength'
-                      ? EFFECT_ICONS['Strength']
-                      : EFFECT_ICONS['Full Power']
-                  }
-                  style={{ width: 22, height: 22 }}
-                  contentFit="contain"
-                />
-                <Text style={{ fontSize: 14, fontWeight: '900', color: theme.textPrimary }}>
-                  Current Stance:{' '}
-                  {stance === 'preservation' ? 'Preservation' : stance === 'strength' ? 'Strength' : 'FULL POWER ★'}
-                </Text>
-              </View>
-              <Text style={{ fontSize: 12, color: theme.textSecondary, lineHeight: 17 }}>
-                {stance === 'preservation'
-                  ? `Stamina cost −50% · Param ×0.5 · Holds ${heldCards} card(s) safely for your burst turn.`
-                  : stance === 'strength'
-                  ? `Stamina cost ×2 · Param ×2.0 · Triggers Enthusiasm & card Growth when switching from Preservation.`
-                  : 'Param ×3.0 · +1 Extra Card Play · All held cards return to hand for zero cost! Tap Reset to replay.'}
+          {/* Part 2: Guided 4-Step Visual Storyboard */}
+          <View style={[styles.card, { backgroundColor: theme.surfaceCard, borderColor: theme.brand }]}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+              <Text style={{ fontSize: 13.5, fontWeight: '800', color: theme.textPrimary }}>
+                How a Real Exam Plays Out
+              </Text>
+              <Text style={{ fontSize: 11, fontWeight: '800', color: theme.brandInk }}>
+                {stepIdx + 1} / {planGuide.steps.length}
               </Text>
             </View>
 
-            {/* Interactive Stance Buttons */}
+            {/* Step Selector Dots / Tabs */}
+            <View style={{ flexDirection: 'row', gap: 6 }}>
+              {planGuide.steps.map((st, idx) => {
+                const active = idx === stepIdx;
+                return (
+                  <Pressable
+                    key={st.turnLabel}
+                    onPress={() => setStepIdx(idx)}
+                    style={[
+                      styles.stepTab,
+                      {
+                        backgroundColor: active ? theme.brand : theme.surfaceElevated,
+                        borderColor: active ? theme.brand : theme.borderHairline,
+                      },
+                    ]}
+                  >
+                    <Text style={{ fontSize: 11, fontWeight: '800', color: active ? '#FFF' : theme.textSecondary }}>
+                      Step {idx + 1}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+
+            {/* Active Story Screen */}
+            <View style={{ gap: 8 }}>
+              <View style={[styles.turnPill, { backgroundColor: theme.brandTint, alignSelf: 'flex-start' }]}>
+                <Text style={{ fontSize: 10.5, fontWeight: '800', color: theme.brandInk }}>{currentStep.turnLabel}</Text>
+              </View>
+              <Text style={{ fontSize: 15, fontWeight: '800', color: theme.textPrimary }}>{currentStep.title}</Text>
+              <Text style={{ fontSize: 12.5, color: theme.textSecondary, lineHeight: 18 }}>{currentStep.explain}</Text>
+
+              {/* Visual Screen Metrics (Before -> After!) */}
+              <View style={styles.metricRow}>
+                {currentStep.visualMetrics.map((m, idx) => (
+                  <View
+                    key={idx}
+                    style={[styles.metricBox, { backgroundColor: theme.surfaceElevated, borderColor: theme.borderHairline }]}
+                  >
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+                      {m.icon ? <GakumasDiamondIcon icon={m.icon} bgColor={m.diamondBg || '#19A8F6'} size={15} /> : null}
+                      <Text style={{ fontSize: 10, fontWeight: '700', color: theme.textMuted }} numberOfLines={1}>
+                        {m.label}
+                      </Text>
+                    </View>
+                    <Text style={{ fontSize: 16, fontWeight: '900', color: m.accent }}>{m.value}</Text>
+                    {m.sub ? (
+                      <Text style={{ fontSize: 10, color: theme.textMuted, textAlign: 'center' }} numberOfLines={1}>
+                        {m.sub}
+                      </Text>
+                    ) : null}
+                  </View>
+                ))}
+              </View>
+
+              {/* Key Takeaway Strip */}
+              <View style={[styles.noteStrip, { backgroundColor: theme.brandTint }]}>
+                <Text style={{ fontSize: 11.5, fontWeight: '700', color: theme.brandInk, lineHeight: 16 }}>
+                  {currentStep.formulaNote}
+                </Text>
+              </View>
+            </View>
+
+            {/* Prev / Next Stepper */}
             <View style={{ flexDirection: 'row', gap: 8 }}>
               <Pressable
-                onPress={() => chooseStance('preservation')}
-                style={[styles.simBtn, { flex: 1, backgroundColor: '#2F82DE' }]}
+                onPress={() => setStepIdx((i) => Math.max(0, i - 1))}
+                disabled={stepIdx === 0}
+                style={[
+                  styles.navStepBtn,
+                  {
+                    backgroundColor: theme.surfaceElevated,
+                    borderColor: theme.borderHairline,
+                    opacity: stepIdx === 0 ? 0.4 : 1,
+                  },
+                ]}
               >
-                <Text style={styles.simBtnWhite}>Preservation (+3 FP)</Text>
+                <ChevronLeft size={15} color={theme.textPrimary} />
+                <Text style={{ fontSize: 12, fontWeight: '700', color: theme.textPrimary }}>Back</Text>
               </Pressable>
               <Pressable
-                onPress={() => chooseStance('strength')}
-                style={[styles.simBtn, { flex: 1, backgroundColor: '#E84D4D' }]}
+                onPress={() => setStepIdx((i) => (i + 1) % planGuide.steps.length)}
+                style={[styles.navStepBtn, { flex: 1.5, backgroundColor: theme.brand, borderColor: theme.brand }]}
               >
-                <Flame size={12} color="#FFF" />
-                <Text style={styles.simBtnWhite}>Strength (+2 FP)</Text>
+                <Text style={{ fontSize: 12, fontWeight: '800', color: '#FFFFFF' }}>
+                  {stepIdx === planGuide.steps.length - 1 ? 'Replay Step 1' : `Next: Step ${stepIdx + 2}`}
+                </Text>
+                <ChevronRight size={15} color="#FFFFFF" />
               </Pressable>
             </View>
           </View>
 
-          {renderExampleCards(exampleCards.anomaly, 'Key Anomaly Stance Cards')}
+          {/* Part 3: Real In-Game Example Cards (Official Framed Cards + Native Rich Text!) */}
+          <View style={[styles.card, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline, gap: 8 }]}>
+            <Text style={{ fontSize: 13.5, fontWeight: '800', color: theme.textPrimary }}>
+              Real {topic.charAt(0).toUpperCase() + topic.slice(1)} Cards to Look For
+            </Text>
+            {exampleCards[topic as 'logic' | 'sense' | 'anomaly'].map((c) => (
+              <Pressable
+                key={c.id}
+                onPress={() => nav.push({ name: 'skill', id: c.id })}
+                style={[styles.cardRow, { backgroundColor: theme.surfaceElevated, borderColor: theme.borderHairline }]}
+              >
+                <GakumasSkillCardArt skill={c} size={56} />
+                <View style={{ flex: 1, gap: 3 }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+                    <RarityBadge rarity={c.rarity} />
+                    <Text style={{ flex: 1, fontSize: 12.5, fontWeight: '700', color: theme.textPrimary }} numberOfLines={1}>
+                      {pickLangText(settings.lang, c.nameEn, c.nameJp)}
+                    </Text>
+                  </View>
+                  <GakumasRichText
+                    text={pickLangText(settings.lang, c.descriptionEn, c.descriptionJp)}
+                    fontSize={11}
+                    lineHeight={15}
+                    numberOfLines={2}
+                  />
+                </View>
+              </Pressable>
+            ))}
+          </View>
         </>
       ) : null}
 
-      {/* ==================== 4. REST META & MEMORY WINDOW ==================== */}
+      {/* ==================== 4. REST META & MEMORY COST WINDOW ==================== */}
       {topic === 'systems' ? (
         <>
-          {/* Rest Meta Interactive Rule */}
           <View style={[styles.card, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}>
             <View style={styles.lessonHead}>
-              <Image source={RES_ICONS.stamina} style={{ width: 22, height: 22 }} contentFit="contain" />
+              <Image source={RES_ICONS.stamina} cachePolicy="none" style={{ width: 22, height: 22 }} contentFit="contain" />
               <View style={{ flex: 1 }}>
                 <Text style={{ fontSize: 14.5, fontWeight: '800', color: theme.textPrimary }}>
                   Rest Meta — The "-1 Stamina" Rule
                 </Text>
                 <Text style={{ fontSize: 11.5, color: theme.textMuted }}>
-                  Tap below to see why full Stamina blocks Rest Supports
+                  Tap below to see why 100% Stamina locks the Rest button
                 </Text>
               </View>
             </View>
@@ -598,7 +521,7 @@ export function MechanicsLabView({ nav }: { nav: NavigationActions }) {
               <Pressable
                 onPress={() => setStaminaPct(100)}
                 style={[
-                  styles.stepChip,
+                  styles.stepTab,
                   {
                     backgroundColor: staminaPct === 100 ? theme.negTint : theme.surfaceElevated,
                     borderColor: staminaPct === 100 ? theme.neg : theme.borderHairline,
@@ -612,7 +535,7 @@ export function MechanicsLabView({ nav }: { nav: NavigationActions }) {
               <Pressable
                 onPress={() => setStaminaPct(92)}
                 style={[
-                  styles.stepChip,
+                  styles.stepTab,
                   {
                     backgroundColor: staminaPct === 92 ? theme.posTint : theme.surfaceElevated,
                     borderColor: staminaPct === 92 ? theme.pos : theme.borderHairline,
@@ -620,7 +543,7 @@ export function MechanicsLabView({ nav }: { nav: NavigationActions }) {
                 ]}
               >
                 <Text style={{ fontSize: 12, fontWeight: '800', color: staminaPct === 92 ? theme.pos : theme.textPrimary }}>
-                  92% Stamina (-1+ used)
+                  92% Stamina (−1+ used)
                 </Text>
               </Pressable>
             </View>
@@ -642,13 +565,12 @@ export function MechanicsLabView({ nav }: { nav: NavigationActions }) {
               </View>
               <Text style={{ fontSize: 12, color: theme.textPrimary, lineHeight: 17 }}>
                 {staminaPct === 100
-                  ? 'You cannot press Rest at full Stamina. Always spend at least 1 Stamina in a lesson or event before a planned Rest turn!'
-                  : 'Pressing Rest restores +50% Stamina AND triggers every Rest Support Card passive (huge free Vo/Da/Vi stats without risking lesson RNG).'}
+                  ? 'You cannot press Rest at full Stamina. Always spend at least 1 Stamina before a planned Rest turn!'
+                  : 'Pressing Rest restores +50% Stamina AND triggers every Rest Support Card passive for huge guaranteed Vo/Da/Vi stats.'}
               </Text>
             </View>
           </View>
 
-          {/* Memory Inheritance & Cost Window */}
           <View style={[styles.card, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
               <Text style={{ fontSize: 14.5, fontWeight: '800', color: theme.textPrimary }}>
@@ -659,16 +581,16 @@ export function MechanicsLabView({ nav }: { nav: NavigationActions }) {
               </Pressable>
             </View>
             <Text style={{ fontSize: 12, color: theme.textSecondary, lineHeight: 17 }}>
-              Your final Produce Rank sets the total Skill Cost budget rolled into your saved Memory (Pre-Midterm & Post-Midterm slots):
+              Your final Produce Rank sets the Skill Cost range rolled into your saved Memory (Pre-Midterm & Post-Midterm slots):
             </Text>
             <ChipRail>
               {['A', 'A+', 'S', 'S+', 'SS', 'SS+', 'SSS'].map((rk) => (
                 <FilterChip key={rk} label={rk} active={memRank === rk} onPress={() => setMemRank(rk)} />
               ))}
             </ChipRail>
-            <View style={[styles.scoreBanner, { backgroundColor: theme.brandTint, borderColor: theme.brand }]}>
-              <Text style={{ fontSize: 12, fontWeight: '800', color: theme.brandInk }}>Rank {memRank} Memory Budget</Text>
-              <Text style={{ fontSize: 18, fontWeight: '900', color: theme.brandInk }}>
+            <View style={[styles.noteStrip, { backgroundColor: theme.brandTint, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }]}>
+              <Text style={{ fontSize: 12, fontWeight: '800', color: theme.brandInk }}>Rank {memRank} Budget</Text>
+              <Text style={{ fontSize: 16, fontWeight: '900', color: theme.brandInk }}>
                 {COST_RANGES_BY_RANK[memRank]?.min ?? 0} – {COST_RANGES_BY_RANK[memRank]?.max ?? 0} Cost
               </Text>
             </View>
@@ -700,52 +622,46 @@ export function MechanicsLabView({ nav }: { nav: NavigationActions }) {
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: 16, borderWidth: 1, padding: 13, gap: 11 },
+  card: { borderRadius: 16, borderWidth: 1, padding: 13, gap: 10 },
   chipIcon: { width: 15, height: 15 },
   lessonHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  iconPill: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
-  statGrid: { flexDirection: 'row', gap: 8 },
-  gaugeBox: { flex: 1, borderRadius: 12, borderWidth: 1, padding: 9, alignItems: 'center', gap: 2 },
-  gaugeTop: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  buffIcon: { width: 16, height: 16 },
-  scoreBanner: {
-    borderRadius: 12,
-    borderWidth: 1,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
+  termRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 8,
-  },
-  simBtn: {
-    height: 36,
-    borderRadius: 11,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 5,
-    paddingHorizontal: 10,
-  },
-  simBtnWhite: { color: '#FFFFFF', fontSize: 11.5, fontWeight: '800' },
-  logBox: { borderRadius: 11, borderWidth: 1, padding: 10, gap: 4 },
-  flowRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  flowNode: { flex: 1, borderRadius: 11, padding: 9 },
-  toggleRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 9,
-    padding: 10,
+    gap: 10,
+    padding: 9,
     borderRadius: 12,
     borderWidth: 1,
   },
-  stepChip: {
+  stepTab: {
     flex: 1,
-    height: 34,
-    borderRadius: 10,
+    height: 32,
+    borderRadius: 9,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  turnPill: { paddingHorizontal: 9, paddingVertical: 3, borderRadius: 999 },
+  metricRow: { flexDirection: 'row', gap: 7 },
+  metricBox: {
+    flex: 1,
+    borderRadius: 12,
+    borderWidth: 1,
+    paddingVertical: 9,
+    paddingHorizontal: 6,
+    alignItems: 'center',
+    gap: 2,
+  },
+  noteStrip: { borderRadius: 11, paddingHorizontal: 11, paddingVertical: 9 },
+  navStepBtn: {
+    flex: 1,
+    height: 38,
+    borderRadius: 11,
+    borderWidth: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 4,
   },
   stanceCard: { borderRadius: 12, borderWidth: 1, padding: 11, gap: 5 },
   cardRow: {

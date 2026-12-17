@@ -24,13 +24,13 @@ export function PlanBadge({ plan, iconOnly = false }: { plan: PlanType; iconOnly
   if (iconOnly) {
     return (
       <View style={[styles.planIconCircle, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}>
-        <Image source={logo} style={{ width: 17, height: 17 }} contentFit="contain" />
+        <Image source={logo} cachePolicy="none" style={{ width: 17, height: 17 }} contentFit="contain" />
       </View>
     );
   }
   return (
     <View style={[styles.planPill, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}>
-      <Image source={logo} style={{ width: 15, height: 15 }} contentFit="contain" />
+      <Image source={logo} cachePolicy="none" style={{ width: 15, height: 15 }} contentFit="contain" />
       <Text style={[styles.planText, { color: theme.textPrimary }]}>{plan}</Text>
     </View>
   );
@@ -66,6 +66,7 @@ export function GakumasDiamondIcon({
       >
         <Image
           source={icon}
+          cachePolicy="none"
           style={{
             width: Math.round(box * 0.74),
             height: Math.round(box * 0.74),

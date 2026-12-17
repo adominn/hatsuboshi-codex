@@ -5,13 +5,11 @@ import { Linking, Pressable, ScrollView, StyleSheet, Switch, Text, View } from '
 import { SegmentedControl } from '../components/SegmentedControl';
 import { useApp } from '../context/AppContext';
 import { FURILENS_LOGO, IDOL_ICONS } from '../data/assets';
-import { CATALOG_MANIFEST } from '../data/catalog';
 import { OSHI_OPTIONS } from '../theme/tokens';
 import { DefaultArtMode, DefaultHajimeDiff, DefaultScenarioMode } from '../types/gakumas';
 import { NavigationActions } from '../types/navigation';
 
 const GITHUB_PROFILE_URL = 'https://github.com/adominn';
-const CODEX_REPO_URL = 'https://github.com/adominn/hatsuboshi-codex';
 const FURILENS_REPO_URL = 'https://github.com/adominn/FuriLens';
 
 export function SettingsScreen({ nav, showBack = false }: { nav: NavigationActions; showBack?: boolean }) {
@@ -337,23 +335,6 @@ export function SettingsScreen({ nav, showBack = false }: { nav: NavigationActio
               </View>
               <Text style={{ fontSize: 11.5, color: theme.textSecondary, lineHeight: 16 }}>
                 Live Android kanji furigana & tap-to-peek dictionary overlay built for playing Gakuen Idolmaster.
-              </Text>
-            </View>
-            <ExternalLink size={16} color={theme.textMuted} />
-          </Pressable>
-
-          {/* Hatsuboshi Codex GitHub Repo */}
-          <Pressable
-            onPress={() => openUrl(CODEX_REPO_URL)}
-            style={[styles.row, { borderTopColor: theme.borderHairline }]}
-          >
-            <View style={[styles.ghIconBox, { backgroundColor: theme.brandTint, borderColor: theme.brand }]}>
-              <Sparkles size={18} color={theme.brand} />
-            </View>
-            <View style={{ flex: 1, gap: 1 }}>
-              <Text style={[styles.rowTitle, { color: theme.textPrimary }]}>Hatsuboshi Codex · v1.2</Text>
-              <Text style={{ fontSize: 11.5, color: theme.textMuted }}>
-                {CATALOG_MANIFEST.counts.pIdols} P-Idols · {CATALOG_MANIFEST.counts.supportCards} Supports · {CATALOG_MANIFEST.counts.skillCards} Skills
               </Text>
             </View>
             <ExternalLink size={16} color={theme.textMuted} />

@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Image } from 'expo-image';
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { buildTheme, ThemePalette } from '../theme/tokens';
 import {
@@ -42,6 +43,8 @@ const DEFAULT_SETTINGS: AppSettings = {
 };
 
 const STORAGE_KEY = 'hatsuboshi_codex_state_v1';
+const ICON_CACHE_REV_KEY = 'hatsuboshi_codex_asset_rev';
+const CURRENT_ASSET_REV = '2026-12-17-r4';
 
 /** Returns JST Gakumas day key (rolls over at 05:00 JST = UTC+9 minus 5h = UTC+4) */
 export function getGakumasDayKey(now = new Date()): string {
@@ -109,6 +112,21 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
+    // Clear Glide/expo-image disk cache once on APK asset upgrades so shifted Android R.drawable IDs never serve stale icons
+    AsyncStorage.getItem(ICON_CACHE_REV_KEY)
+      .then(async (rev) => {
+        if (rev !== CURRENT_ASSET_REV) {
+          try {
+            await Image.clearDiskCache();
+            await Image.clearMemoryCache();
+          } catch {
+            // ignore
+          }
+          await AsyncStorage.setItem(ICON_CACHE_REV_KEY, CURRENT_ASSET_REV);
+        }
+      })
+      .catch(() => {});
+
     AsyncStorage.getItem(STORAGE_KEY)
       .then((raw) => {
         if (!raw) return;
@@ -154,7 +172,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         setSavedRunSetups((prev) => {
           const exists = prev.some((x) => x.id === setup.id);
           if (exists) return prev.map((x) => (x.id === setup.id ? setup : x));
-          return [setup, ...prev].slice(0, 12);
+          return [setup, ...prev].slice(0, 50);
         }),
       deleteRunSetup: (id) => setSavedRunSetups((prev) => prev.filter((x) => x.id !== id)),
       missionChecks,

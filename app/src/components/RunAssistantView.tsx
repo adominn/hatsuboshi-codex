@@ -11,7 +11,8 @@ import {
   X,
 } from 'lucide-react-native';
 import React, { useEffect, useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { FlatList, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { PIdolPickerModal, SupportPickerModal } from './CardPickerModals';
 import {
   AttrBadge,
@@ -22,9 +23,10 @@ import {
   SupportLbDiamonds,
   TierBadge,
 } from './GakumasBadges';
-import { SegmentedControl } from './SegmentedControl';
+import { GakumasRichText } from './GakumasRichText';
+import { ChipRail, FilterChip, SegmentedControl } from './SegmentedControl';
 import { useApp } from '../context/AppContext';
-import { IDOL_ICONS, pickLangText, resolvePackImage } from '../data/assets';
+import { IDOL_ICONS, pickLangText, PLAN_LOGOS, resolvePackImage } from '../data/assets';
 import { getPIdolTier, getSupportTier, idolById, P_IDOLS, pIdolById, supportById, TIERS } from '../data/catalog';
 import { EVENT_CHOICES } from '../data/curated';
 import { buildRecommendationForPIdol } from '../data/guideData';
@@ -59,11 +61,16 @@ export function RunAssistantView({
   nav: NavigationActions;
 }) {
   const { settings, theme, trueEndChecks, toggleTrueEnd, savedRunSetups, saveRunSetup, deleteRunSetup } = useApp();
+  const insets = useSafeAreaInsets();
 
   const [phase, setPhase] = useState<'setup' | 'live'>('setup');
   const [activePresetId, setActivePresetId] = useState<string | null>(null);
   const [saveOpen, setSaveOpen] = useState(false);
+  const [savedModalOpen, setSavedModalOpen] = useState(false);
+  const [savedQuery, setSavedQuery] = useState('');
+  const [savedPlan, setSavedPlan] = useState<'All' | PlanType>('All');
   const [presetName, setPresetName] = useState('');
+  const [lbEditSlot, setLbEditSlot] = useState<number | null>(null);
 
   const [pIdolId, setPIdolId] = useState<number>(
     () => initialPIdolId ?? TIERS.pIdols.legend.SS?.[0] ?? P_IDOLS[0]?.id ?? 1,
@@ -187,7 +194,31 @@ export function RunAssistantView({
 
   // Real-time Suitability, Plan, Stat, SP, Rest & Optional LB Passive Analysis
   const analysis = useMemo(() => {
-    if (!pIdol || !buildRec) return null;
+    const activePreset = useMemo(
+    () => (activePresetId ? savedRunSetups.find((x) => x.id === activePresetId) ?? null : null),
+    [activePresetId, savedRunSetups],
+  );
+
+  const filteredSavedSetups = useMemo(() => {
+    const q = savedQuery.trim().toLowerCase();
+    return savedRunSetups.filter((st) => {
+      const sp = pIdolById.get(st.pIdolId);
+      if (savedPlan !== 'All' && sp && sp.plan !== savedPlan) return false;
+      if (!q) return true;
+      const idl = sp ? idolById.get(sp.idolId) : undefined;
+      return (
+        st.name.toLowerCase().includes(q) ||
+        (sp?.titleEn.toLowerCase().includes(q) ?? false) ||
+        (idl?.en.toLowerCase().includes(q) ?? false) ||
+        (sp?.plan.toLowerCase().includes(q) ?? false)
+      );
+    });
+  }, [savedRunSetups, savedQuery, savedPlan]);
+
+  const lbEditCard = lbEditSlot !== null && supportSlots[lbEditSlot] ? supportById.get(supportSlots[lbEditSlot]!) : null;
+  const lbEditVal = lbEditSlot !== null ? supportLbs[lbEditSlot] : null;
+
+  if (!pIdol || !buildRec) return null;
     const counts: Record<AttrType, number> = { Vocal: 0, Dance: 0, Visual: 0, Assist: 0 };
     const offPlan: SupportCard[] = [];
     const lbWarnings: string[] = [];
@@ -336,6 +367,30 @@ export function RunAssistantView({
     );
   }, [equippedPairs, eventScope, eventQuery, settings.lang]);
 
+  const activePreset = useMemo(
+    () => (activePresetId ? savedRunSetups.find((x) => x.id === activePresetId) ?? null : null),
+    [activePresetId, savedRunSetups],
+  );
+
+  const filteredSavedSetups = useMemo(() => {
+    const q = savedQuery.trim().toLowerCase();
+    return savedRunSetups.filter((st) => {
+      const sp = pIdolById.get(st.pIdolId);
+      if (savedPlan !== 'All' && sp && sp.plan !== savedPlan) return false;
+      if (!q) return true;
+      const idl = sp ? idolById.get(sp.idolId) : undefined;
+      return (
+        st.name.toLowerCase().includes(q) ||
+        (sp?.titleEn.toLowerCase().includes(q) ?? false) ||
+        (idl?.en.toLowerCase().includes(q) ?? false) ||
+        (sp?.plan.toLowerCase().includes(q) ?? false)
+      );
+    });
+  }, [savedRunSetups, savedQuery, savedPlan]);
+
+  const lbEditCard = lbEditSlot !== null && supportSlots[lbEditSlot] ? supportById.get(supportSlots[lbEditSlot]!) : null;
+  const lbEditVal = lbEditSlot !== null ? supportLbs[lbEditSlot] : null;
+
   if (!pIdol || !buildRec) return null;
   const preferredPath = settings.defaultArt === 'awakened' && pIdol.hdAwakenedPath ? pIdol.hdAwakenedPath : pIdol.hdBasePath;
   const portraitUri = resolvePackImage(settings.hdPackBaseUrl, preferredPath, pIdol.portraitUrl);
@@ -376,23 +431,44 @@ export function RunAssistantView({
       {/* ==================== PHASE 1: RUN SETUP & PRESETS ==================== */}
       {phase === 'setup' ? (
         <>
-          {/* Saved Run Setups Bar */}
+          {/* Scalable Saved Run Setups Bar (handles 50+ setups via searchable modal!) */}
           <View style={[styles.presetBar, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
-                <Bookmark size={13} color={theme.brand} />
-                <Text style={{ fontSize: 12, fontWeight: '800', color: theme.textPrimary }}>
-                  Saved Setups ({savedRunSetups.length})
-                </Text>
+              <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                <Bookmark size={14} color={theme.brand} />
+                <View style={{ flex: 1 }}>
+                  <Text style={{ fontSize: 12.5, fontWeight: '800', color: theme.textPrimary }} numberOfLines={1}>
+                    {activePreset ? activePreset.name : `Saved Setups (${savedRunSetups.length})`}
+                  </Text>
+                  <Text style={{ fontSize: 10.5, color: theme.textMuted }} numberOfLines={1}>
+                    {activePreset
+                      ? 'Active preset loaded · tap Browse to switch'
+                      : savedRunSetups.length > 0
+                      ? 'Tap Browse to search & load saved decks'
+                      : 'Save your deck to reload and tweak quickly'}
+                  </Text>
+                </View>
               </View>
-              <Pressable
-                onPress={openSaveDialog}
-                style={[styles.smallAction, { backgroundColor: theme.brandTint, borderColor: theme.brand }]}
-              >
-                <Text style={{ fontSize: 11, fontWeight: '800', color: theme.brandInk }}>
-                  {activePresetId ? 'Save / Update' : 'Save Setup'}
-                </Text>
-              </Pressable>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 0 }}>
+                {savedRunSetups.length > 0 ? (
+                  <Pressable
+                    onPress={() => setSavedModalOpen(true)}
+                    style={[styles.smallAction, { backgroundColor: theme.surfaceElevated, borderColor: theme.borderControl }]}
+                  >
+                    <Text style={{ fontSize: 11, fontWeight: '800', color: theme.textPrimary }}>
+                      Browse ({savedRunSetups.length})
+                    </Text>
+                  </Pressable>
+                ) : null}
+                <Pressable
+                  onPress={openSaveDialog}
+                  style={[styles.smallAction, { backgroundColor: theme.brandTint, borderColor: theme.brand }]}
+                >
+                  <Text style={{ fontSize: 11, fontWeight: '800', color: theme.brandInk }}>
+                    {activePresetId ? 'Save' : 'Save Setup'}
+                  </Text>
+                </Pressable>
+              </View>
             </View>
 
             {saveOpen ? (
@@ -432,54 +508,7 @@ export function RunAssistantView({
                   </Pressable>
                 </View>
               </View>
-            ) : savedRunSetups.length > 0 ? (
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 7, paddingTop: 2 }}>
-                {savedRunSetups.map((st) => {
-                  const active = st.id === activePresetId;
-                  const sp = pIdolById.get(st.pIdolId);
-                  return (
-                    <View
-                      key={st.id}
-                      style={[
-                        styles.presetChip,
-                        {
-                          backgroundColor: active ? theme.brandTint : theme.surfaceElevated,
-                          borderColor: active ? theme.brand : theme.borderHairline,
-                        },
-                      ]}
-                    >
-                      <Pressable
-                        onPress={() => loadPreset(st)}
-                        style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}
-                      >
-                        {sp && IDOL_ICONS[sp.idolId] ? (
-                          <Image source={IDOL_ICONS[sp.idolId]} style={styles.presetFace} contentFit="cover" />
-                        ) : null}
-                        <Text
-                          style={{ fontSize: 11.5, fontWeight: '700', color: active ? theme.brandInk : theme.textPrimary }}
-                          numberOfLines={1}
-                        >
-                          {st.name}
-                        </Text>
-                      </Pressable>
-                      <Pressable
-                        onPress={() => {
-                          if (activePresetId === st.id) setActivePresetId(null);
-                          deleteRunSetup(st.id);
-                        }}
-                        style={{ paddingLeft: 4 }}
-                      >
-                        <Trash2 size={12} color={theme.textMuted} />
-                      </Pressable>
-                    </View>
-                  );
-                })}
-              </ScrollView>
-            ) : (
-              <Text style={{ fontSize: 11.5, color: theme.textMuted }}>
-                Save your deck to reload and tweak quickly on future runs.
-              </Text>
-            )}
+            ) : null}
           </View>
 
           {/* Pick P-Idol Card with REAL Variation Portrait */}
@@ -590,9 +619,9 @@ export function RunAssistantView({
                               <Text style={{ fontSize: 8.5, fontWeight: '800', color: '#FFF' }}>RENTAL</Text>
                             </View>
                           ) : null}
-                          {/* Optional 1-tap 4-Petal LB Diamonds + Cap Level */}
+                          {/* Optional 1-tap 4-Petal LB Diamonds + Cap Level -> opens dedicated LB & Passive Picker */}
                           <Pressable
-                            onPress={() => cycleSlotLb(idx)}
+                            onPress={() => setLbEditSlot(idx)}
                             style={[
                               styles.lbPillOverlay,
                               { backgroundColor: hasLockedPassives ? 'rgba(217,119,6,0.92)' : 'rgba(15,14,13,0.78)' },
@@ -893,18 +922,262 @@ export function RunAssistantView({
         onClose={() => setIdolPickerOpen(false)}
       />
 
-      {/* Top-Aligned Support Card Picker */}
+      {/* Top-Aligned Support Card Picker with Direct Optional LB / Level Selector */}
       <SupportPickerModal
         visible={supportPickerSlot !== null}
         title={supportPickerSlot === 5 ? 'Pick Rental Support' : `Pick Support Slot ${(supportPickerSlot ?? 0) + 1}`}
         selectedIds={supportSlots.filter((x): x is string => Boolean(x))}
         recommendedPlan={pIdol.plan}
+        showLbSelector
+        initialLb={supportPickerSlot !== null ? supportLbs[supportPickerSlot] : null}
         onSelect={(sc) => {
           if (supportPickerSlot === null) return;
           setSupportSlots((prev) => prev.map((v, i) => (i === supportPickerSlot ? sc.id : v)));
         }}
+        onSelectWithLb={(sc, chosenLb) => {
+          if (supportPickerSlot === null) return;
+          setSupportSlots((prev) => prev.map((v, i) => (i === supportPickerSlot ? sc.id : v)));
+          setSupportLbs((prev) => prev.map((v, i) => (i === supportPickerSlot ? chosenLb : v)));
+        }}
         onClose={() => setSupportPickerSlot(null)}
       />
+
+      {/* Top-Aligned Searchable Saved Setups Modal (scales cleanly to 50+ setups!) */}
+      <Modal visible={savedModalOpen} transparent animationType="fade" onRequestClose={() => setSavedModalOpen(false)}>
+        <Pressable
+          style={[styles.topBackdrop, { paddingTop: Math.max(16, insets.top + 8) }]}
+          onPress={() => setSavedModalOpen(false)}
+        >
+          <Pressable
+            style={[styles.topSheet, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}
+            onPress={() => {}}
+          >
+            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+              <Text style={{ fontSize: 16, fontWeight: '800', color: theme.textPrimary }}>
+                Saved Run Setups ({filteredSavedSetups.length})
+              </Text>
+              <Pressable onPress={() => setSavedModalOpen(false)} style={{ padding: 4 }}>
+                <X size={18} color={theme.textSecondary} />
+              </Pressable>
+            </View>
+            <TextInput
+              value={savedQuery}
+              onChangeText={setSavedQuery}
+              placeholder="Search preset, idol, or plan..."
+              placeholderTextColor={theme.textMuted}
+              style={[
+                styles.searchInput,
+                { backgroundColor: theme.surfaceElevated, borderColor: theme.borderControl, color: theme.textPrimary },
+              ]}
+            />
+            <ChipRail>
+              <FilterChip label="All" active={savedPlan === 'All'} onPress={() => setSavedPlan('All')} />
+              {(['Sense', 'Logic', 'Anomaly'] as PlanType[]).map((pl) => (
+                <FilterChip
+                  key={pl}
+                  label={pl}
+                  active={savedPlan === pl}
+                  onPress={() => setSavedPlan(savedPlan === pl ? 'All' : pl)}
+                  left={<Image source={PLAN_LOGOS[pl]} cachePolicy="none" style={{ width: 14, height: 14 }} contentFit="contain" />}
+                />
+              ))}
+            </ChipRail>
+            <FlatList
+              key="saved-run-setups-list"
+              data={filteredSavedSetups}
+              keyExtractor={(st) => st.id}
+              keyboardShouldPersistTaps="handled"
+              style={{ flexGrow: 0, maxHeight: 420 }}
+              ItemSeparatorComponent={() => <View style={{ height: 8 }} />}
+              renderItem={({ item: st }) => {
+                const sp = pIdolById.get(st.pIdolId);
+                const sIdol = sp ? idolById.get(sp.idolId) : undefined;
+                const spUri = sp ? resolvePackImage(settings.hdPackBaseUrl, sp.hdBasePath, sp.portraitUrl) : '';
+                const active = st.id === activePresetId;
+                return (
+                  <Pressable
+                    onPress={() => {
+                      loadPreset(st);
+                      setSavedModalOpen(false);
+                    }}
+                    style={[
+                      styles.savedCard,
+                      {
+                        backgroundColor: active ? theme.brandTint : theme.surfaceElevated,
+                        borderColor: active ? theme.brand : theme.borderHairline,
+                      },
+                    ]}
+                  >
+                    {sp ? (
+                      <Image
+                        source={{ uri: spUri }}
+                        placeholder={IDOL_ICONS[sp.idolId]}
+                        style={[styles.savedPortrait, { borderColor: sIdol?.color || theme.borderHairline }]}
+                        contentFit="cover"
+                        contentPosition="top"
+                        cachePolicy="memory-disk"
+                      />
+                    ) : null}
+                    <View style={{ flex: 1, gap: 4 }}>
+                      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+                        <Text style={{ flex: 1, fontSize: 13.5, fontWeight: '800', color: theme.textPrimary }} numberOfLines={1}>
+                          {st.name}
+                        </Text>
+                        {sp ? <PlanBadge plan={sp.plan} iconOnly /> : null}
+                      </View>
+                      <View style={{ flexDirection: 'row', gap: 4 }}>
+                        {st.supportSlots.slice(0, 6).map((sid, sIdx) => {
+                          const sc = sid ? supportById.get(sid) : undefined;
+                          if (!sc) {
+                            return (
+                              <View
+                                key={sIdx}
+                                style={[styles.miniSupThumb, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}
+                              />
+                            );
+                          }
+                          return (
+                            <Image
+                              key={sIdx}
+                              source={{ uri: resolvePackImage(settings.hdPackBaseUrl, sc.hdPath, sc.artworkUrl) }}
+                              style={[styles.miniSupThumb, { borderColor: theme.borderHairline }]}
+                              contentFit="cover"
+                              cachePolicy="memory-disk"
+                            />
+                          );
+                        })}
+                      </View>
+                    </View>
+                    <Pressable
+                      onPress={() => {
+                        if (activePresetId === st.id) setActivePresetId(null);
+                        deleteRunSetup(st.id);
+                      }}
+                      style={{ padding: 6 }}
+                    >
+                      <Trash2 size={15} color={theme.textMuted} />
+                    </Pressable>
+                  </Pressable>
+                );
+              }}
+              ListEmptyComponent={
+                <Text style={{ padding: 20, textAlign: 'center', color: theme.textMuted, fontSize: 12.5 }}>
+                  No matching saved setups.
+                </Text>
+              }
+            />
+          </Pressable>
+        </Pressable>
+      </Modal>
+
+      {/* Dedicated Support Card Limit Break & Passive Preview Modal */}
+      <Modal visible={lbEditSlot !== null && Boolean(lbEditCard)} transparent animationType="fade" onRequestClose={() => setLbEditSlot(null)}>
+        <Pressable
+          style={[styles.topBackdrop, { paddingTop: Math.max(24, insets.top + 16) }]}
+          onPress={() => setLbEditSlot(null)}
+        >
+          {lbEditCard && lbEditSlot !== null ? (
+            <Pressable
+              style={[styles.topSheet, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}
+              onPress={() => {}}
+            >
+              <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ fontSize: 15, fontWeight: '800', color: theme.textPrimary }} numberOfLines={1}>
+                    {pickLangText(settings.lang, lbEditCard.nameEn, lbEditCard.nameJp)}
+                  </Text>
+                  <Text style={{ fontSize: 11.5, color: theme.textMuted }}>
+                    Choose your current Uncap (LB) & Level Cap
+                  </Text>
+                </View>
+                <Pressable onPress={() => setLbEditSlot(null)} style={{ padding: 4 }}>
+                  <X size={18} color={theme.textSecondary} />
+                </Pressable>
+              </View>
+
+              <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                <SupportLbDiamonds
+                  lb={lbEditVal === null ? 4 : lbEditVal}
+                  maxLevel={lbEditCard.lbLevels?.[lbEditVal === null ? 4 : lbEditVal] ?? 60}
+                />
+                <Pressable
+                  onPress={() => {
+                    setSupportLbs((prev) => prev.map((v, i) => (i === lbEditSlot ? null : v)));
+                    setLbEditSlot(null);
+                  }}
+                  style={[styles.smallAction, { backgroundColor: lbEditVal === null ? theme.brandTint : theme.surfaceElevated, borderColor: lbEditVal === null ? theme.brand : theme.borderControl }]}
+                >
+                  <Text style={{ fontSize: 11, fontWeight: '800', color: lbEditVal === null ? theme.brandInk : theme.textSecondary }}>
+                    Use Max (Default)
+                  </Text>
+                </Pressable>
+              </View>
+
+              <View style={{ flexDirection: 'row', gap: 6 }}>
+                {[0, 1, 2, 3, 4].map((x) => {
+                  const active = (lbEditVal ?? 4) === x;
+                  const lv = lbEditCard.lbLevels?.[x] ?? 40 + x * 5;
+                  return (
+                    <Pressable
+                      key={x}
+                      onPress={() => setSupportLbs((prev) => prev.map((v, i) => (i === lbEditSlot ? x : v)))}
+                      style={[
+                        styles.lbModalBtn,
+                        {
+                          backgroundColor: active ? theme.brand : theme.surfaceElevated,
+                          borderColor: active ? theme.brand : theme.borderControl,
+                        },
+                      ]}
+                    >
+                      <Text style={{ fontSize: 12, fontWeight: '800', color: active ? '#FFF' : theme.textPrimary }}>LB{x}</Text>
+                      <Text style={{ fontSize: 9.5, color: active ? 'rgba(255,255,255,0.88)' : theme.textMuted }}>Lv.{lv}</Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+
+              {/* Live Passive Unlocks Preview */}
+              <ScrollView style={{ maxHeight: 240 }} contentContainerStyle={{ gap: 6 }}>
+                {(lbEditCard.passives || []).map((ps, pIdx) => {
+                  const effLb = lbEditVal === null ? 4 : lbEditVal;
+                  const val = ps.vals?.[effLb];
+                  const unlocked = Boolean(val && val !== 'Locked');
+                  return (
+                    <View
+                      key={pIdx}
+                      style={[
+                        styles.passivePreviewRow,
+                        {
+                          backgroundColor: unlocked ? theme.surfaceElevated : 'transparent',
+                          borderColor: theme.borderHairline,
+                          opacity: unlocked ? 1 : 0.6,
+                        },
+                      ]}
+                    >
+                      <Text style={{ fontSize: 11, fontWeight: '800', color: unlocked ? theme.pos : theme.textMuted }}>
+                        {unlocked ? '✓' : `LB${ps.reqLb}`}
+                      </Text>
+                      <View style={{ flex: 1 }}>
+                        {unlocked ? (
+                          <GakumasRichText text={val!} fontSize={12} lineHeight={16} showLineIcons={false} />
+                        ) : (
+                          <Text style={{ fontSize: 11.5, color: theme.textMuted }}>
+                            {ps.label} (Unlocks at LB{ps.reqLb})
+                          </Text>
+                        )}
+                      </View>
+                    </View>
+                  );
+                })}
+              </ScrollView>
+
+              <Pressable onPress={() => setLbEditSlot(null)} style={[styles.startRunBtn, { backgroundColor: theme.brand, marginTop: 0 }]}>
+                <Text style={{ color: '#FFF', fontSize: 13, fontWeight: '800' }}>Done</Text>
+              </Pressable>
+            </Pressable>
+          ) : null}
+        </Pressable>
+      </Modal>
     </View>
   );
 }
@@ -1000,4 +1273,54 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   checkRow: { borderRadius: 10, borderWidth: 1, paddingHorizontal: 10, paddingVertical: 8 },
+  topBackdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(12,10,10,0.58)',
+    justifyContent: 'flex-start',
+    paddingHorizontal: 12,
+  },
+  topSheet: {
+    borderRadius: 20,
+    borderWidth: 1,
+    padding: 14,
+    gap: 10,
+    maxHeight: '86%',
+  },
+  savedCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    padding: 9,
+    borderRadius: 13,
+    borderWidth: 1,
+  },
+  savedPortrait: {
+    width: 38,
+    height: 50,
+    borderRadius: 8,
+    borderWidth: 1.5,
+    backgroundColor: '#EAE6DF',
+  },
+  miniSupThumb: {
+    flex: 1,
+    height: 24,
+    borderRadius: 5,
+    borderWidth: 1,
+  },
+  lbModalBtn: {
+    flex: 1,
+    height: 40,
+    borderRadius: 10,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  passivePreviewRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    padding: 8,
+    borderRadius: 10,
+    borderWidth: 1,
+  },
 });

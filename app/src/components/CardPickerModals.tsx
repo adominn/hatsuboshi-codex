@@ -1,9 +1,9 @@
 import { Image } from 'expo-image';
 import { X } from 'lucide-react-native';
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { FlatList, Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { AttrBadge, AttrIcon, EffectBadge, PlanBadge, RarityBadge, TierBadge } from './GakumasBadges';
+import { AttrBadge, AttrIcon, EffectBadge, PlanBadge, RarityBadge, SupportLbDiamonds, TierBadge } from './GakumasBadges';
 import { ChipRail, FilterChip } from './SegmentedControl';
 import { useApp } from '../context/AppContext';
 import { IDOL_ICONS, pickLangText, PLAN_LOGOS, resolvePackImage } from '../data/assets';
@@ -193,7 +193,10 @@ export function SupportPickerModal({
   selectedIds = [],
   recommendedPlan,
   keepOpenOnSelect = false,
+  showLbSelector = false,
+  initialLb = null,
   onSelect,
+  onSelectWithLb,
   onClose,
 }: {
   visible: boolean;
@@ -201,7 +204,10 @@ export function SupportPickerModal({
   selectedIds?: string[];
   recommendedPlan?: PlanType;
   keepOpenOnSelect?: boolean;
+  showLbSelector?: boolean;
+  initialLb?: number | null;
   onSelect: (s: SupportCard) => void;
+  onSelectWithLb?: (s: SupportCard, lb: number | null) => void;
   onClose: () => void;
 }) {
   const { settings, theme } = useApp();
@@ -209,6 +215,11 @@ export function SupportPickerModal({
   const [query, setQuery] = useState('');
   const [attr, setAttr] = useState<'All' | AttrType>('All');
   const [plan, setPlan] = useState<'All' | PlanType>('All');
+  const [chosenLb, setChosenLb] = useState<number | null>(initialLb);
+
+  useEffect(() => {
+    if (visible) setChosenLb(initialLb);
+  }, [visible, initialLb]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -284,6 +295,49 @@ export function SupportPickerModal({
             ))}
           </ChipRail>
 
+          {/* Optional Limit Break / Level selector right inside Support Picker! */}
+          {showLbSelector ? (
+            <View style={[styles.lbBar, { backgroundColor: theme.surfaceElevated, borderColor: theme.borderHairline }]}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                <Text style={{ fontSize: 11, fontWeight: '800', color: theme.textPrimary }}>
+                  Your Card Uncap / Level (Optional)
+                </Text>
+                <SupportLbDiamonds lb={chosenLb === null ? 4 : chosenLb} compact />
+              </View>
+              <View style={{ flexDirection: 'row', gap: 5 }}>
+                {(
+                  [
+                    [null, 'Max'],
+                    [0, 'LB0'],
+                    [1, 'LB1'],
+                    [2, 'LB2'],
+                    [3, 'LB3'],
+                    [4, 'LB4'],
+                  ] as Array<[number | null, string]>
+                ).map(([val, lbl]) => {
+                  const active = chosenLb === val;
+                  return (
+                    <Pressable
+                      key={lbl}
+                      onPress={() => setChosenLb(val)}
+                      style={[
+                        styles.lbOptBtn,
+                        {
+                          backgroundColor: active ? theme.brand : theme.surfaceCard,
+                          borderColor: active ? theme.brand : theme.borderControl,
+                        },
+                      ]}
+                    >
+                      <Text style={{ fontSize: 10.5, fontWeight: '800', color: active ? '#FFF' : theme.textPrimary }}>
+                        {lbl}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            </View>
+          ) : null}
+
           <FlatList
             key="top-support-picker-list"
             data={filtered}
@@ -291,16 +345,19 @@ export function SupportPickerModal({
             keyboardShouldPersistTaps="handled"
             initialNumToRender={12}
             maxToRenderPerBatch={14}
-            style={{ flexGrow: 0, maxHeight: 440 }}
+            style={{ flexGrow: 0, maxHeight: showLbSelector ? 370 : 440 }}
             renderItem={({ item: s }) => {
               const uri = resolvePackImage(settings.hdPackBaseUrl, s.hdPath, s.artworkUrl);
               const tr = getSupportTier(s.id);
               const picked = selectedIds.includes(s.id);
               const offPlan = recommendedPlan && s.plan !== 'Free' && s.plan !== recommendedPlan;
+              const effLb = chosenLb === null ? 4 : chosenLb;
+              const effLv = s.lbLevels?.[effLb] ?? (s.rarity === 'SSR' ? 40 + effLb * 5 : 30 + effLb * 5);
               return (
                 <Pressable
                   onPress={() => {
-                    onSelect(s);
+                    if (onSelectWithLb) onSelectWithLb(s, chosenLb);
+                    else onSelect(s);
                     if (!keepOpenOnSelect) onClose();
                   }}
                   style={[
@@ -320,6 +377,7 @@ export function SupportPickerModal({
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, flexWrap: 'wrap' }}>
                       <AttrBadge type={s.type} />
                       <PlanBadge plan={s.plan} iconOnly />
+                      <Text style={{ fontSize: 10, fontWeight: '700', color: theme.textSecondary }}>Lv.{effLv}</Text>
                       {offPlan ? (
                         <Text style={{ fontSize: 10, fontWeight: '700', color: theme.neg }}>Off-Plan</Text>
                       ) : (
@@ -403,5 +461,19 @@ const styles = StyleSheet.create({
     height: 44,
     borderRadius: 8,
     backgroundColor: '#EAE6DF',
+  },
+  lbBar: {
+    borderRadius: 12,
+    borderWidth: 1,
+    padding: 9,
+    gap: 6,
+  },
+  lbOptBtn: {
+    flex: 1,
+    height: 28,
+    borderRadius: 8,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });
