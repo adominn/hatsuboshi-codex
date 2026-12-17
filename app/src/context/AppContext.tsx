@@ -66,6 +66,7 @@ export interface MissionCheckState {
   weekKey: string;
   daily: Record<string, boolean>;
   weekly: Record<string, boolean>;
+  event: Record<string, boolean>;
 }
 
 interface AppContextValue {
@@ -82,8 +83,8 @@ interface AppContextValue {
   saveRunSetup: (setup: SavedRunSetup) => void;
   deleteRunSetup: (id: string) => void;
   missionChecks: MissionCheckState;
-  toggleMission: (scope: 'daily' | 'weekly', id: string) => void;
-  resetMissions: (scope: 'daily' | 'weekly') => void;
+  toggleMission: (scope: 'daily' | 'weekly' | 'event', id: string) => void;
+  resetMissions: (scope: 'daily' | 'weekly' | 'event') => void;
   lightbox: LightboxPayload | null;
   openLightbox: (payload: LightboxPayload) => void;
   closeLightbox: () => void;
@@ -99,6 +100,7 @@ function normalizeMissionState(raw?: Partial<MissionCheckState>): MissionCheckSt
     weekKey: curWeek,
     daily: raw?.dayKey === curDay && raw.daily ? raw.daily : {},
     weekly: raw?.weekKey === curWeek && raw.weekly ? raw.weekly : {},
+    event: raw?.event ? raw.event : {},
   };
 }
 

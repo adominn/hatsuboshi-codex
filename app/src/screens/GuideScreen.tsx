@@ -69,6 +69,7 @@ export function GuideScreen({
   }, [settings.defaultScenario]);
   const [tierPlan, setTierPlan] = useState<'All' | PlanType>('All');
   const [tierAttr, setTierAttr] = useState<'All' | AttrType>('All');
+  const [tierQuery, setTierQuery] = useState('');
 
   // Best Builds state
   const defaultBuildId = useMemo(() => {
@@ -108,15 +109,28 @@ export function GuideScreen({
     [walkPhase],
   );
 
-  // Tier List sections
+  // Tier List sections (with instant card search!)
   const tierGroups = useMemo(() => {
+    const q = tierQuery.trim().toLowerCase();
     if (tierKind === 'pidols') {
       const src = tierMode === 'legend' ? TIERS.pIdols.legend : TIERS.pIdols.hif;
       return TIER_ORDER.map((tier) => {
         const items = (src[tier] || [])
           .map((id) => pIdolById.get(id))
           .filter((p): p is NonNullable<typeof p> => Boolean(p))
-          .filter((p) => tierPlan === 'All' || p.plan === tierPlan);
+          .filter((p) => tierPlan === 'All' || p.plan === tierPlan)
+          .filter((p) => {
+            if (!q) return true;
+            const idl = idolById.get(p.idolId);
+            return (
+              p.titleEn.toLowerCase().includes(q) ||
+              p.titleJp.toLowerCase().includes(q) ||
+              (idl?.en.toLowerCase().includes(q) ?? false) ||
+              (idl?.nameJp.toLowerCase().includes(q) ?? false) ||
+              p.recommendedEffect.toLowerCase().includes(q) ||
+              p.plan.toLowerCase().includes(q)
+            );
+          });
         return { tier, pIdols: items, supports: [] as typeof SUPPORT_CARDS };
       }).filter((g) => g.pIdols.length > 0);
     }
@@ -126,11 +140,21 @@ export function GuideScreen({
         const items = (src[tier] || [])
           .map((id) => supportById.get(id))
           .filter((s): s is NonNullable<typeof s> => Boolean(s))
-          .filter((s) => tierAttr === 'All' || s.type === tierAttr);
+          .filter((s) => tierAttr === 'All' || s.type === tierAttr)
+          .filter((s) => {
+            if (!q) return true;
+            return (
+              s.nameEn.toLowerCase().includes(q) ||
+              s.nameJp.toLowerCase().includes(q) ||
+              s.type.toLowerCase().includes(q) ||
+              s.plan.toLowerCase().includes(q) ||
+              s.metaTags.some((t) => t.toLowerCase().includes(q))
+            );
+          });
         return { tier, pIdols: [] as typeof P_IDOLS, supports: items };
       })
       .filter((g) => g.supports.length > 0);
-  }, [tierKind, tierMode, tierPlan, tierAttr]);
+  }, [tierKind, tierMode, tierPlan, tierAttr, tierQuery]);
 
   // Active Build Recommendation
   const selectedPIdol = pIdolById.get(buildPIdolId) || P_IDOLS[0];
@@ -216,8 +240,8 @@ export function GuideScreen({
       {/* ==================== 0B. INTERACTIVE VISUAL MECHANICS LAB ==================== */}
       {subTab === 'learn' ? <MechanicsLabView nav={nav} /> : null}
 
-      {/* ==================== 0C. DAILY & WEEKLY MISSIONS ==================== */}
-      {subTab === 'missions' ? <MissionsView /> : null}
+      {/* ==================== 0C. DAILY, WEEKLY & EVENT MISSIONS ==================== */}
+      {subTab === 'missions' ? <MissionsView nav={nav} /> : null}
 
       {/* ==================== 1. VISUAL STEP-BY-STEP WALKTHROUGH ==================== */}
       {subTab === 'walkthrough' ? (
@@ -367,6 +391,21 @@ export function GuideScreen({
             </View>
           </View>
 
+          <TextInput
+            value={tierQuery}
+            onChangeText={setTierQuery}
+            placeholder={
+              tierKind === 'pidols'
+                ? 'Search ranked P-Idol, character, or effect...'
+                : 'Search ranked Support Card or tag (SP Rate, Rest)...'
+            }
+            placeholderTextColor={theme.textMuted}
+            style={[
+              styles.searchInput,
+              { backgroundColor: theme.surfaceCard, borderColor: theme.borderControl, color: theme.textPrimary },
+            ]}
+          />
+
           {tierKind === 'pidols' ? (
             <ChipRail>
               <FilterChip label="All Plans" active={tierPlan === 'All'} onPress={() => setTierPlan('All')} />
@@ -376,7 +415,7 @@ export function GuideScreen({
                   label={pl}
                   active={tierPlan === pl}
                   onPress={() => setTierPlan(tierPlan === pl ? 'All' : pl)}
-                  left={<Image source={PLAN_LOGOS[pl]} style={{ width: 14, height: 14 }} contentFit="contain" />}
+                  left={<Image source={PLAN_LOGOS[pl]} cachePolicy="none" style={{ width: 14, height: 14 }} contentFit="contain" />}
                 />
               ))}
             </ChipRail>
@@ -387,6 +426,14 @@ export function GuideScreen({
               ))}
             </ChipRail>
           )}
+
+          {tierGroups.length === 0 ? (
+            <View style={[styles.card, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline, alignItems: 'center', paddingVertical: 22 }]}>
+              <Text style={{ fontSize: 13, color: theme.textMuted }}>
+                No ranked {tierKind === 'pidols' ? 'P-Idols' : 'Support Cards'} match "{tierQuery}".
+              </Text>
+            </View>
+          ) : null}
 
           {tierGroups.map((g) => {
             const meta = TIER_META[g.tier];
