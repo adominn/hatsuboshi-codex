@@ -194,31 +194,7 @@ export function RunAssistantView({
 
   // Real-time Suitability, Plan, Stat, SP, Rest & Optional LB Passive Analysis
   const analysis = useMemo(() => {
-    const activePreset = useMemo(
-    () => (activePresetId ? savedRunSetups.find((x) => x.id === activePresetId) ?? null : null),
-    [activePresetId, savedRunSetups],
-  );
-
-  const filteredSavedSetups = useMemo(() => {
-    const q = savedQuery.trim().toLowerCase();
-    return savedRunSetups.filter((st) => {
-      const sp = pIdolById.get(st.pIdolId);
-      if (savedPlan !== 'All' && sp && sp.plan !== savedPlan) return false;
-      if (!q) return true;
-      const idl = sp ? idolById.get(sp.idolId) : undefined;
-      return (
-        st.name.toLowerCase().includes(q) ||
-        (sp?.titleEn.toLowerCase().includes(q) ?? false) ||
-        (idl?.en.toLowerCase().includes(q) ?? false) ||
-        (sp?.plan.toLowerCase().includes(q) ?? false)
-      );
-    });
-  }, [savedRunSetups, savedQuery, savedPlan]);
-
-  const lbEditCard = lbEditSlot !== null && supportSlots[lbEditSlot] ? supportById.get(supportSlots[lbEditSlot]!) : null;
-  const lbEditVal = lbEditSlot !== null ? supportLbs[lbEditSlot] : null;
-
-  if (!pIdol || !buildRec) return null;
+    if (!pIdol || !buildRec) return null;
     const counts: Record<AttrType, number> = { Vocal: 0, Dance: 0, Visual: 0, Assist: 0 };
     const offPlan: SupportCard[] = [];
     const lbWarnings: string[] = [];
