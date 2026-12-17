@@ -1,6 +1,8 @@
+import { PlanType } from './gakumas';
+
 export type MainTab = 'home' | 'dex' | 'guide' | 'calc' | 'events' | 'settings';
 export type DexSubTab = 'pidols' | 'supports' | 'skills' | 'items' | 'drinks' | 'challenge';
-export type GuideSubTab = 'run' | 'walkthrough' | 'tiers' | 'builds' | 'tips';
+export type GuideSubTab = 'run' | 'learn' | 'missions' | 'walkthrough' | 'tiers' | 'builds' | 'tips';
 export type CalcSubTab = 'rank' | 'lesson' | 'memory' | 'contest';
 export type EventsSubTab = 'events' | 'banners' | 'contest' | 'road';
 export type ToolsSubTab = 'compare' | 'choices' | 'memories' | 'glossary';
@@ -20,4 +22,5 @@ export interface NavigationActions {
   openContestSim: (slotIdx: number) => void;
   openCompareWith: (supportId: string) => void;
   openBuildForPIdol: (pIdolId: number) => void;
+  openRunForContest: (plan: PlanType, criteria: [number, number, number], label: string) => void;
 }

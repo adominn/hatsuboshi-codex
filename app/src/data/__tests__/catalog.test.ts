@@ -6,6 +6,7 @@ import {
   EVENTS,
   IDOL_ROAD_STAGES,
   IDOLS,
+  MISSIONS,
   P_DRINKS,
   P_IDOLS,
   P_ITEMS,
@@ -51,10 +52,25 @@ describe('Complete Bilingual Gakumas MasterDB Catalog', () => {
     }
   });
 
-  it('enriches every Story Event with real chapters and guide tips', () => {
+  it('enriches every Story Event with real chapters, missions, and guide tips', () => {
     for (const ev of EVENTS) {
       expect((ev.chapters || []).length).toBeGreaterThan(0);
+      expect((ev.missions || []).length).toBeGreaterThan(0);
       expect((ev.guideTips || []).length).toBeGreaterThan(0);
+      for (const m of ev.missions || []) {
+        expect(m.titleEn).not.toContain('{threshold}');
+      }
+    }
+  });
+
+  it('includes real Daily and Weekly missions with resolved thresholds & milestones', () => {
+    expect(MISSIONS.daily.length).toBeGreaterThanOrEqual(7);
+    expect(MISSIONS.weekly.length).toBeGreaterThanOrEqual(7);
+    expect(MISSIONS.dailyMilestones.length).toBeGreaterThan(0);
+    expect(MISSIONS.weeklyMilestones.length).toBeGreaterThan(0);
+    for (const m of [...MISSIONS.daily, ...MISSIONS.weekly]) {
+      expect(m.titleEn).not.toContain('{threshold}');
+      expect(m.points).toBeGreaterThan(0);
     }
   });
 });

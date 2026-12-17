@@ -8,6 +8,7 @@ import {
   LangMode,
   LightboxPayload,
   OshiId,
+  SavedRunSetup,
   ThemeMode,
   TimezoneMode,
 } from '../types/gakumas';
@@ -42,6 +43,28 @@ const DEFAULT_SETTINGS: AppSettings = {
 
 const STORAGE_KEY = 'hatsuboshi_codex_state_v1';
 
+/** Returns JST Gakumas day key (rolls over at 05:00 JST = UTC+9 minus 5h = UTC+4) */
+export function getGakumasDayKey(now = new Date()): string {
+  const shifted = new Date(now.getTime() + 4 * 3600 * 1000);
+  return shifted.toISOString().slice(0, 10);
+}
+
+/** Returns JST Gakumas week key (Monday 05:00 JST rollover) */
+export function getGakumasWeekKey(now = new Date()): string {
+  const shifted = new Date(now.getTime() + 4 * 3600 * 1000);
+  const day = shifted.getUTCDay(); // 0=Sun..6=Sat
+  const diffToMon = (day + 6) % 7;
+  const mon = new Date(shifted.getTime() - diffToMon * 86400 * 1000);
+  return mon.toISOString().slice(0, 10);
+}
+
+export interface MissionCheckState {
+  dayKey: string;
+  weekKey: string;
+  daily: Record<string, boolean>;
+  weekly: Record<string, boolean>;
+}
+
 interface AppContextValue {
   settings: AppSettings;
   theme: ThemePalette;
@@ -52,6 +75,12 @@ interface AppContextValue {
   toggleTrueEnd: (key: string) => void;
   pinnedDeck: string[];
   togglePinDeck: (id: string) => void;
+  savedRunSetups: SavedRunSetup[];
+  saveRunSetup: (setup: SavedRunSetup) => void;
+  deleteRunSetup: (id: string) => void;
+  missionChecks: MissionCheckState;
+  toggleMission: (scope: 'daily' | 'weekly', id: string) => void;
+  resetMissions: (scope: 'daily' | 'weekly') => void;
   lightbox: LightboxPayload | null;
   openLightbox: (payload: LightboxPayload) => void;
   closeLightbox: () => void;
@@ -59,13 +88,23 @@ interface AppContextValue {
 
 const AppContext = createContext<AppContextValue | null>(null);
 
+function normalizeMissionState(raw?: Partial<MissionCheckState>): MissionCheckState {
+  const curDay = getGakumasDayKey();
+  const curWeek = getGakumasWeekKey();
+  return {
+    dayKey: curDay,
+    weekKey: curWeek,
+    daily: raw?.dayKey === curDay && raw.daily ? raw.daily : {},
+    weekly: raw?.weekKey === curWeek && raw.weekly ? raw.weekly : {},
+  };
+}
+
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [settings, setSettings] = useState<AppSettings>(DEFAULT_SETTINGS);
-  const [trueEndChecks, setTrueEndChecks] = useState<Record<string, boolean>>({
-    '1:0': true,
-    '1:1': true,
-  });
-  const [pinnedDeck, setPinnedDeck] = useState<string[]>(['pidol:66', 's_card-3-0000', 's_card-3-0001']);
+  const [trueEndChecks, setTrueEndChecks] = useState<Record<string, boolean>>({});
+  const [pinnedDeck, setPinnedDeck] = useState<string[]>([]);
+  const [savedRunSetups, setSavedRunSetups] = useState<SavedRunSetup[]>([]);
+  const [missionChecks, setMissionChecks] = useState<MissionCheckState>(() => normalizeMissionState());
   const [lightbox, setLightbox] = useState<LightboxPayload | null>(null);
   const [hydrated, setHydrated] = useState(false);
 
@@ -77,6 +116,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         if (parsed.settings) setSettings((prev) => ({ ...prev, ...parsed.settings }));
         if (parsed.trueEndChecks) setTrueEndChecks(parsed.trueEndChecks);
         if (Array.isArray(parsed.pinnedDeck)) setPinnedDeck(parsed.pinnedDeck);
+        if (Array.isArray(parsed.savedRunSetups)) setSavedRunSetups(parsed.savedRunSetups);
+        if (parsed.missionChecks) setMissionChecks(normalizeMissionState(parsed.missionChecks));
       })
       .catch(() => {})
       .finally(() => setHydrated(true));
@@ -84,8 +125,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!hydrated) return;
-    AsyncStorage.setItem(STORAGE_KEY, JSON.stringify({ settings, trueEndChecks, pinnedDeck })).catch(() => {});
-  }, [hydrated, settings, trueEndChecks, pinnedDeck]);
+    AsyncStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ settings, trueEndChecks, pinnedDeck, savedRunSetups, missionChecks }),
+    ).catch(() => {});
+  }, [hydrated, settings, trueEndChecks, pinnedDeck, savedRunSetups, missionChecks]);
 
   const theme = useMemo(() => buildTheme(settings.themeMode, settings.oshi), [settings.themeMode, settings.oshi]);
 
@@ -98,17 +142,40 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       resetProgress: () => {
         setTrueEndChecks({});
         setPinnedDeck([]);
+        setMissionChecks(normalizeMissionState());
       },
       trueEndChecks,
       toggleTrueEnd: (key) => setTrueEndChecks((prev) => ({ ...prev, [key]: !prev[key] })),
       pinnedDeck,
       togglePinDeck: (id) =>
         setPinnedDeck((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id])),
+      savedRunSetups,
+      saveRunSetup: (setup) =>
+        setSavedRunSetups((prev) => {
+          const exists = prev.some((x) => x.id === setup.id);
+          if (exists) return prev.map((x) => (x.id === setup.id ? setup : x));
+          return [setup, ...prev].slice(0, 12);
+        }),
+      deleteRunSetup: (id) => setSavedRunSetups((prev) => prev.filter((x) => x.id !== id)),
+      missionChecks,
+      toggleMission: (scope, id) =>
+        setMissionChecks((prev) => {
+          const fresh = normalizeMissionState(prev);
+          return {
+            ...fresh,
+            [scope]: { ...fresh[scope], [id]: !fresh[scope][id] },
+          };
+        }),
+      resetMissions: (scope) =>
+        setMissionChecks((prev) => ({
+          ...normalizeMissionState(prev),
+          [scope]: {},
+        })),
       lightbox,
       openLightbox: (payload) => setLightbox(payload),
       closeLightbox: () => setLightbox(null),
     }),
-    [settings, theme, trueEndChecks, pinnedDeck, lightbox],
+    [settings, theme, trueEndChecks, pinnedDeck, savedRunSetups, missionChecks, lightbox],
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

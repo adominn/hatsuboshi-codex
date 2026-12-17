@@ -708,6 +708,7 @@ export function EventDetailScreen({ id, nav }: { id: string; nav: NavigationActi
   const subJp = pickLangSub(settings.lang, ev.nameEn, ev.nameJp);
   const bannerUri = resolvePackImage(settings.hdPackBaseUrl, ev.hdBannerPath, '');
   const chapters = ev.chapters || [];
+  const missions = ev.missions || [];
   const featuredIdols = (ev.featuredIdolIds || [])
     .map((iid) => idolById.get(iid))
     .filter((x): x is NonNullable<typeof x> => Boolean(x));
@@ -801,6 +802,41 @@ export function EventDetailScreen({ id, nav }: { id: string; nav: NavigationActi
               <Text style={{ fontSize: 11, fontWeight: '700', color: theme.textSecondary }}>
                 {ch.reward || 'Jewels'}
               </Text>
+            </View>
+          ))}
+        </View>
+      ) : null}
+
+      {/* Real Event Missions */}
+      {missions.length > 0 ? (
+        <View style={[styles.card, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}>
+          <Text style={{ fontSize: 13.5, fontWeight: '800', color: theme.textPrimary }}>
+            Event Missions ({missions.length})
+          </Text>
+          {missions.map((m, idx) => (
+            <View
+              key={m.id}
+              style={[
+                styles.chapterRow,
+                idx > 0 && { borderTopWidth: 1, borderTopColor: theme.borderHairline },
+              ]}
+            >
+              <View style={[styles.chapterNum, { backgroundColor: theme.posTint }]}>
+                <Text style={{ fontSize: 10.5, fontWeight: '800', color: theme.pos }}>✓</Text>
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontSize: 12.5, fontWeight: '700', color: theme.textPrimary }}>
+                  {pickLangText(settings.lang, m.titleEn, m.titleJp)}
+                </Text>
+                {settings.lang === 'both' && m.titleJp && m.titleJp !== m.titleEn ? (
+                  <Text style={{ fontSize: 11, color: theme.textMuted }}>{m.titleJp}</Text>
+                ) : null}
+              </View>
+              {m.reward ? (
+                <Text style={{ fontSize: 10.5, fontWeight: '700', color: theme.brandInk, maxWidth: 96, textAlign: 'right' }}>
+                  {m.reward}
+                </Text>
+              ) : null}
             </View>
           ))}
         </View>

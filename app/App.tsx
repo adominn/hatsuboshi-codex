@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { BackHandler, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { ImageLightbox } from './src/components/ImageLightbox';
+import { ContestPrepTarget } from './src/components/RunAssistantView';
 import { AppProvider, useApp } from './src/context/AppContext';
 import { CalcScreen } from './src/screens/CalcScreen';
 import {
@@ -39,6 +40,7 @@ function HatsuboshiAppShell() {
   const [calcSub, setCalcSub] = useState<CalcSubTab>('rank');
   const [eventsSub, setEventsSub] = useState<EventsSubTab>('events');
   const [contestSlotIdx, setContestSlotIdx] = useState(0);
+  const [contestPrep, setContestPrep] = useState<ContestPrepTarget | null>(null);
   const [compareSupportId, setCompareSupportId] = useState<string | undefined>(undefined);
   const [stack, setStack] = useState<DetailRoute[]>([]);
 
@@ -49,7 +51,9 @@ function HatsuboshiAppShell() {
         if (sub) {
           if (nextTab === 'dex') setDexSub(sub as DexSubTab);
           if (nextTab === 'guide') {
-            if (sub === 'choices' || sub === 'compare' || sub === 'memories' || sub === 'glossary') {
+            if (sub === 'glossary') {
+              setGuideSub('learn');
+            } else if (sub === 'choices' || sub === 'compare' || sub === 'memories') {
               setGuideSub('tips');
               setTipsSub(sub as ToolsSubTab);
             } else {
@@ -80,6 +84,12 @@ function HatsuboshiAppShell() {
         setBuildPIdolId(pIdolId);
         setTab('guide');
         setGuideSub('builds');
+        setStack([]);
+      },
+      openRunForContest: (plan, criteria, label) => {
+        setContestPrep({ plan, criteria, label });
+        setTab('guide');
+        setGuideSub('run');
         setStack([]);
       },
     }),
@@ -126,6 +136,8 @@ function HatsuboshiAppShell() {
           initialBuildPIdolId={buildPIdolId}
           initialTipsTab={tipsSub}
           initialCompareA={compareSupportId}
+          contestTarget={contestPrep}
+          onDismissContestTarget={() => setContestPrep(null)}
           nav={nav}
         />
       );

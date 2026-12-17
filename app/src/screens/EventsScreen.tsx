@@ -1,10 +1,10 @@
 import { Image } from 'expo-image';
-import { ArrowUpDown, Settings, SlidersHorizontal, X } from 'lucide-react-native';
+import { ArrowUpDown, SlidersHorizontal, X } from 'lucide-react-native';
 import React, { useMemo, useState } from 'react';
 import { FlatList, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SwipeableBannerArt } from '../components/GakumasBannerArt';
 import { IdolAvatar, PlanBadge } from '../components/GakumasBadges';
-import { ChipRail, FilterChip, SegmentedControl } from '../components/SegmentedControl';
+import { ChipRail, FilterChip, SegmentedControl, UnderlineTabs } from '../components/SegmentedControl';
 import { SortSheetModal } from '../components/SortSheetModal';
 import { useApp } from '../context/AppContext';
 import {
@@ -108,31 +108,24 @@ export function EventsScreen({
   const headerBlock = (
     <View style={{ gap: 10, paddingBottom: 10 }}>
       <View style={styles.topRow}>
-        <View>
-          <Text style={[styles.title, { color: theme.textPrimary }]}>Events & Modes</Text>
-          <Text style={[styles.sub, { color: theme.textMuted }]}>Current Events, Gacha Banners, Contest & Idol Road</Text>
-        </View>
-        <Pressable
-          onPress={() => nav.switchTab('settings')}
-          style={[styles.gearBtn, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}
-        >
-          <Settings size={18} color={theme.textSecondary} />
-        </Pressable>
+        <Text style={[styles.title, { color: theme.textPrimary }]}>Events & Modes</Text>
       </View>
 
-      <SegmentedControl
-        value={subTab}
-        onChange={(v) => {
-          setQuery('');
-          onChangeSubTab(v);
-        }}
-        options={[
-          { value: 'events', label: 'Events' },
-          { value: 'banners', label: 'Banners' },
-          { value: 'contest', label: 'Contest' },
-          { value: 'road', label: 'Idol Road' },
-        ]}
-      />
+      <View style={{ marginHorizontal: -14 }}>
+        <UnderlineTabs<EventsSubTab>
+          value={subTab}
+          onChange={(v) => {
+            setQuery('');
+            onChangeSubTab(v);
+          }}
+          options={[
+            { value: 'events', label: 'Events' },
+            { value: 'banners', label: 'Banners' },
+            { value: 'contest', label: 'Contest' },
+            { value: 'road', label: 'Idol Road' },
+          ]}
+        />
+      </View>
 
       {subTab === 'events' ? (
         <>
@@ -562,9 +555,22 @@ export function EventsScreen({
                       <Text style={{ fontSize: 11, fontWeight: '700', color: theme.textSecondary }}>{st.totalTurns}T</Text>
                     </View>
                   </View>
-                  <Pressable onPress={() => nav.openContestSim(idx)}>
-                    <Text style={{ fontSize: 12.5, fontWeight: '700', color: theme.brandInk }}>Simulate →</Text>
-                  </Pressable>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                    <Pressable
+                      onPress={() =>
+                        nav.openRunForContest(
+                          st.plan,
+                          st.criteria,
+                          `Season ${activeSeason.season} · Slot ${st.stage ?? idx + 1}`,
+                        )
+                      }
+                    >
+                      <Text style={{ fontSize: 12, fontWeight: '700', color: theme.textSecondary }}>Farm Memory</Text>
+                    </Pressable>
+                    <Pressable onPress={() => nav.openContestSim(idx)}>
+                      <Text style={{ fontSize: 12.5, fontWeight: '700', color: theme.brandInk }}>Simulate →</Text>
+                    </Pressable>
+                  </View>
                 </View>
                 <View style={styles.trendBar}>
                   <View style={{ flex: st.criteria[0], backgroundColor: theme.vo }} />

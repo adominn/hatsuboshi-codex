@@ -1,11 +1,11 @@
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
-import { ArrowDown, ArrowUp, ArrowUpDown, Maximize2, RotateCcw, Settings, SlidersHorizontal, X } from 'lucide-react-native';
+import { ArrowDown, ArrowUp, ArrowUpDown, Maximize2, RotateCcw, SlidersHorizontal, X } from 'lucide-react-native';
 import React, { useMemo, useState } from 'react';
 import { FlatList, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { AttrBadge, AttrIcon, EffectBadge, GakumasSkillCardArt, PlanBadge, RarityBadge, SsrTopAccent } from '../components/GakumasBadges';
 import { RubyText } from '../components/RubyText';
-import { ChipRail, FilterChip, SegmentedControl } from '../components/SegmentedControl';
+import { ChipRail, FilterChip, SegmentedControl, UnderlineTabs } from '../components/SegmentedControl';
 import { SortSheetModal } from '../components/SortSheetModal';
 import { useApp } from '../context/AppContext';
 import {
@@ -311,14 +311,14 @@ export function DexScreen({
     <View style={{ gap: 9, paddingBottom: 10 }}>
       <View style={styles.topRow}>
         <View style={{ flex: 1 }}>
-          <Text style={[styles.title, { color: theme.textPrimary }]}>Hatsuboshi Dex</Text>
+          <Text style={[styles.title, { color: theme.textPrimary }]}>Dex</Text>
           <Text style={[styles.sub, { color: theme.textMuted }]}>
             {subTab === 'pidols'
               ? `${filteredPIdols.length} of ${P_IDOLS.length} P-Idols`
               : subTab === 'supports'
               ? `${filteredSupports.length} of ${SUPPORT_CARDS.length} Support Cards`
               : subTab === 'skills'
-              ? `${filteredSkills.length} Skill Cards (PLv.${settings.plv})`
+              ? `${filteredSkills.length} Skill Cards · PLv.${settings.plv}`
               : subTab === 'items'
               ? `${filteredItems.length} of ${P_ITEMS.length} P-Items`
               : subTab === 'drinks'
@@ -326,29 +326,24 @@ export function DexScreen({
               : 'Master & Legend Challenge Items'}
           </Text>
         </View>
-        <Pressable
-          onPress={() => nav.switchTab('settings')}
-          style={[styles.gearBtn, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}
-        >
-          <Settings size={18} color={theme.textSecondary} />
-        </Pressable>
       </View>
 
-      {/* Main Dex Sub-Tab Switcher */}
-      <ChipRail>
-        {(
-          [
-            ['pidols', `P-Idols (${P_IDOLS.length})`],
-            ['supports', `Supports (${SUPPORT_CARDS.length})`],
-            ['skills', `Skills (${BASE_SKILL_CARDS.length})`],
-            ['items', `P-Items (${P_ITEMS.length})`],
-            ['drinks', `P-Drinks (${P_DRINKS.length})`],
-            ['challenge', 'Challenge'],
-          ] as Array<[DexSubTab, string]>
-        ).map(([id, label]) => (
-          <FilterChip key={id} label={label} active={subTab === id} onPress={() => onChangeSubTab(id)} />
-        ))}
-      </ChipRail>
+      {/* Main Dex Sub-Tab Switcher (Clean Underline Tabs!) */}
+      <View style={{ marginHorizontal: -14 }}>
+        <UnderlineTabs<DexSubTab>
+          scrollable
+          value={subTab}
+          onChange={onChangeSubTab}
+          options={[
+            { value: 'pidols', label: `P-Idols` },
+            { value: 'supports', label: `Supports` },
+            { value: 'skills', label: `Skills` },
+            { value: 'items', label: `P-Items` },
+            { value: 'drinks', label: `P-Drinks` },
+            { value: 'challenge', label: `Challenge` },
+          ]}
+        />
+      </View>
 
       {/* Compact Search + Sort + Filter Bar (Single Row, No Stacked Chips!) */}
       {subTab !== 'challenge' ? (

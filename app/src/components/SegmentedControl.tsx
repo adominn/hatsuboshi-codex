@@ -2,6 +2,61 @@ import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useApp } from '../context/AppContext';
 
+export function UnderlineTabs<T extends string>({
+  options,
+  value,
+  onChange,
+  scrollable = false,
+}: {
+  options: Array<{ value: T; label: string }>;
+  value: T;
+  onChange: (v: T) => void;
+  scrollable?: boolean;
+}) {
+  const { theme } = useApp();
+  const content = options.map((opt) => {
+    const active = opt.value === value;
+    return (
+      <Pressable
+        key={opt.value}
+        onPress={() => onChange(opt.value)}
+        style={[
+          styles.uTabBtn,
+          !scrollable && { flex: 1 },
+          scrollable && { paddingHorizontal: 14 },
+        ]}
+      >
+        <Text
+          numberOfLines={1}
+          style={[
+            styles.uTabText,
+            { color: active ? theme.brand : theme.textMuted, fontWeight: active ? '800' : '600' },
+          ]}
+        >
+          {opt.label}
+        </Text>
+        <View style={[styles.uTabBar, { backgroundColor: active ? theme.brand : 'transparent' }]} />
+      </Pressable>
+    );
+  });
+
+  if (scrollable) {
+    return (
+      <View style={[styles.uTabWrap, { borderBottomColor: theme.borderHairline, backgroundColor: theme.bgCanvas }]}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 4 }}>
+          {content}
+        </ScrollView>
+      </View>
+    );
+  }
+
+  return (
+    <View style={[styles.uTabWrap, styles.uTabRow, { borderBottomColor: theme.borderHairline, backgroundColor: theme.bgCanvas }]}>
+      {content}
+    </View>
+  );
+}
+
 export function SegmentedControl<T extends string>({
   options,
   value,
@@ -118,5 +173,29 @@ const styles = StyleSheet.create({
   chipText: {
     fontSize: 12,
     fontWeight: '600',
+  },
+  uTabWrap: {
+    borderBottomWidth: 1,
+  },
+  uTabRow: {
+    flexDirection: 'row',
+  },
+  uTabBtn: {
+    height: 38,
+    alignItems: 'center',
+    justifyContent: 'center',
+    position: 'relative',
+  },
+  uTabText: {
+    fontSize: 13,
+    letterSpacing: -0.1,
+  },
+  uTabBar: {
+    position: 'absolute',
+    bottom: 0,
+    left: 10,
+    right: 10,
+    height: 2.5,
+    borderRadius: 2,
   },
 });

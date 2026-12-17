@@ -1,5 +1,5 @@
 import { Image } from 'expo-image';
-import { Settings, Sparkles } from 'lucide-react-native';
+import { Sparkles } from 'lucide-react-native';
 import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SwipeableBannerArt } from '../components/GakumasBannerArt';
@@ -109,13 +109,6 @@ export function HomeScreen({ nav }: { nav: NavigationActions }) {
             <Text style={[styles.langText, { color: theme.textSecondary }]}>
               {settings.lang === 'en' ? 'EN' : settings.lang === 'ruby' ? 'JP' : 'EN/JP'}
             </Text>
-          </Pressable>
-          <Pressable
-            onPress={() => nav.switchTab('settings')}
-            style={[styles.gearBtn, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}
-            accessibilityLabel="Settings"
-          >
-            <Settings size={18} color={theme.textSecondary} />
           </Pressable>
         </View>
       </View>
@@ -247,7 +240,7 @@ export function HomeScreen({ nav }: { nav: NavigationActions }) {
           {searchResults.guides.map((g) => (
             <Pressable
               key={g.id}
-              onPress={() => nav.switchTab('guide', 'glossary')}
+              onPress={() => nav.switchTab('guide', 'learn')}
               style={[styles.rowItem, { borderTopColor: theme.borderHairline }]}
             >
               <View style={{ flex: 1 }}>
@@ -348,12 +341,12 @@ export function HomeScreen({ nav }: { nav: NavigationActions }) {
           <Text style={[styles.secTitle, { color: theme.textPrimary }]}>Quick Launch</Text>
           <View style={styles.grid2}>
             {[
-              { title: '1-Run Helper', tag: 'Setup + Live', sub: 'Check deck fit & live in-run choices', tab: 'guide' as const, subTab: 'run', bg: theme.brandTint, fg: theme.brandInk },
-              { title: 'PlayRun Guide', tag: 'Walkthrough', sub: 'Step-by-step run flow & screenshots', tab: 'guide' as const, subTab: 'walkthrough', bg: theme.daTint, fg: theme.daInk },
+              { title: 'Run Helper', tag: 'Setup + Live', sub: 'Save decks, check fit & live run choices', tab: 'guide' as const, subTab: 'run', bg: theme.brandTint, fg: theme.brandInk },
+              { title: 'Mechanics Lab', tag: 'Visual', sub: 'Interactive Logic, Sense & Anomaly guides', tab: 'guide' as const, subTab: 'learn', bg: theme.daTint, fg: theme.daInk },
+              { title: 'Daily Missions', tag: '05:00 JST', sub: 'Track daily & weekly Jewel missions', tab: 'guide' as const, subTab: 'missions', bg: theme.asTint, fg: theme.asInk },
               { title: 'Tier Rankings', tag: 'SS / S / A', sub: 'P-Idol & Support Card meta tiers', tab: 'guide' as const, subTab: 'tiers', bg: theme.voTint, fg: theme.voInk },
               { title: 'Best Builds', tag: 'Loadouts', sub: 'Best Supports, Skills & Drinks per idol', tab: 'guide' as const, subTab: 'builds', bg: theme.viTint, fg: theme.viInk },
               { title: 'Rank Calculator', tag: 'Score', sub: 'Hajime, Legend, N.I.A & H.I.F', tab: 'calc' as const, subTab: 'rank', bg: theme.lrTint, fg: theme.lr },
-              { title: 'Events & Road', tag: `${BANNERS.length + EVENTS.length}`, sub: 'Banners, Story Events, Contest & 14 Roads', tab: 'events' as const, subTab: 'banners', bg: theme.asTint, fg: theme.asInk },
             ].map((tile) => (
               <Pressable
                 key={tile.title}

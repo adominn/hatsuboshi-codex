@@ -1,12 +1,13 @@
 import { Image } from 'expo-image';
-import { ArrowRight, ChevronDown, Play, Settings, Sparkles } from 'lucide-react-native';
+import { ArrowRight, ChevronDown, Play, Sparkles } from 'lucide-react-native';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { PIdolPickerModal, SupportPickerModal } from '../components/CardPickerModals';
 import { AttrBadge, EffectBadge, GakumasSkillCardArt, IdolAvatar, PlanBadge, RarityBadge, TierBadge } from '../components/GakumasBadges';
-import { RubyText } from '../components/RubyText';
-import { RunAssistantView } from '../components/RunAssistantView';
-import { ChipRail, FilterChip, SegmentedControl } from '../components/SegmentedControl';
+import { MechanicsLabView } from '../components/MechanicsLabView';
+import { MissionsView } from '../components/MissionsView';
+import { ContestPrepTarget, RunAssistantView } from '../components/RunAssistantView';
+import { ChipRail, FilterChip, SegmentedControl, UnderlineTabs } from '../components/SegmentedControl';
 import { useApp } from '../context/AppContext';
 import { IDOL_ICONS, pickLangText, PLAN_LOGOS, resolvePackImage } from '../data/assets';
 import {
@@ -20,7 +21,7 @@ import {
   TIERS,
   TierRank,
 } from '../data/catalog';
-import { EVENT_CHOICES, GLOSSARY, SCENARIOS } from '../data/curated';
+import { EVENT_CHOICES } from '../data/curated';
 import { buildRecommendationForPIdol, WALKTHROUGH_STEPS } from '../data/guideData';
 import { AttrType, PlanType } from '../types/gakumas';
 import { GuideSubTab, NavigationActions, ToolsSubTab } from '../types/navigation';
@@ -40,6 +41,8 @@ export function GuideScreen({
   initialBuildPIdolId,
   initialTipsTab = 'choices',
   initialCompareA,
+  contestTarget,
+  onDismissContestTarget,
   nav,
 }: {
   subTab: GuideSubTab;
@@ -47,6 +50,8 @@ export function GuideScreen({
   initialBuildPIdolId?: number;
   initialTipsTab?: ToolsSubTab;
   initialCompareA?: string;
+  contestTarget?: ContestPrepTarget | null;
+  onDismissContestTarget?: () => void;
   nav: NavigationActions;
 }) {
   const { settings, theme, openLightbox, pinnedDeck, togglePinDeck } = useApp();
@@ -97,7 +102,6 @@ export function GuideScreen({
   const [choiceQuery, setChoiceQuery] = useState('');
   const [onlyDeck, setOnlyDeck] = useState(false);
   const [deckModalOpen, setDeckModalOpen] = useState(false);
-  const [glossaryQuery, setGlossaryQuery] = useState('');
 
   const visibleSteps = useMemo(
     () => WALKTHROUGH_STEPS.filter((s) => s.phase === walkPhase),
@@ -172,62 +176,48 @@ export function GuideScreen({
       .slice(0, 50);
   }, [allEventEntries, choiceQuery, onlyDeck, pinnedDeck]);
 
-  const filteredGlossary = useMemo(() => {
-    const q = glossaryQuery.trim().toLowerCase();
-    return GLOSSARY.filter((g) => !q || g.title.toLowerCase().includes(q) || g.body.toLowerCase().includes(q));
-  }, [glossaryQuery]);
-
   return (
     <View style={{ flex: 1, backgroundColor: theme.bgCanvas }}>
-      {/* Sticky Top Header */}
-      <View
-        style={[
-          styles.stickyHead,
-          { backgroundColor: theme.bgCanvas, borderBottomColor: theme.borderHairline },
-        ]}
-      >
-        <View style={{ flex: 1 }}>
-          <Text style={[styles.title, { color: theme.textPrimary }]}>Producer Guide</Text>
-          <Text style={[styles.sub, { color: theme.textMuted }]}>
-            1-Run Helper, PlayRun Walkthrough, Tiers & Builds
-          </Text>
-        </View>
-        <Pressable
-          onPress={() => nav.switchTab('settings')}
-          style={[styles.gearBtn, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}
-        >
-          <Settings size={18} color={theme.textSecondary} />
-        </Pressable>
+      {/* Clean Sticky Header + Level-2 Underline Tabs (No duplicate gear or stacked pills!) */}
+      <View style={[styles.stickyHead, { backgroundColor: theme.bgCanvas }]}>
+        <Text style={[styles.title, { color: theme.textPrimary }]}>Guide</Text>
       </View>
+
+      <UnderlineTabs<GuideSubTab>
+        scrollable
+        value={subTab}
+        onChange={onChangeSubTab}
+        options={[
+          { value: 'run', label: 'Run' },
+          { value: 'learn', label: 'Learn' },
+          { value: 'missions', label: 'Missions' },
+          { value: 'walkthrough', label: 'Walkthrough' },
+          { value: 'tiers', label: 'Tiers' },
+          { value: 'builds', label: 'Builds' },
+          { value: 'tips', label: 'Tools' },
+        ]}
+      />
 
       <ScrollView
         style={{ flex: 1 }}
         contentContainerStyle={styles.container}
         showsVerticalScrollIndicator={false}
       >
-
-      {/* Main Guide Switcher */}
-      <ChipRail>
-        {(
-          [
-            { value: 'run', label: 'Run Helper' },
-            { value: 'walkthrough', label: 'PlayRun' },
-            { value: 'tiers', label: 'Tier List' },
-            { value: 'builds', label: 'Builds' },
-            { value: 'tips', label: 'Tools' },
-          ] as Array<{ value: GuideSubTab; label: string }>
-        ).map((opt) => (
-          <FilterChip
-            key={opt.value}
-            label={opt.label}
-            active={subTab === opt.value}
-            onPress={() => onChangeSubTab(opt.value)}
-          />
-        ))}
-      </ChipRail>
-
       {/* ==================== 0. CENTRALIZED 1-RUN HELPER ==================== */}
-      {subTab === 'run' ? <RunAssistantView initialPIdolId={buildPIdolId} nav={nav} /> : null}
+      {subTab === 'run' ? (
+        <RunAssistantView
+          initialPIdolId={buildPIdolId}
+          contestTarget={contestTarget}
+          onDismissContestTarget={onDismissContestTarget}
+          nav={nav}
+        />
+      ) : null}
+
+      {/* ==================== 0B. INTERACTIVE VISUAL MECHANICS LAB ==================== */}
+      {subTab === 'learn' ? <MechanicsLabView nav={nav} /> : null}
+
+      {/* ==================== 0C. DAILY & WEEKLY MISSIONS ==================== */}
+      {subTab === 'missions' ? <MissionsView /> : null}
 
       {/* ==================== 1. VISUAL STEP-BY-STEP WALKTHROUGH ==================== */}
       {subTab === 'walkthrough' ? (
@@ -718,7 +708,6 @@ export function GuideScreen({
               { value: 'choices', label: 'Choices' },
               { value: 'compare', label: 'Compare' },
               { value: 'memories', label: 'True End' },
-              { value: 'glossary', label: 'Glossary' },
             ]}
           />
 
@@ -893,41 +882,6 @@ export function GuideScreen({
               })}
             </View>
           ) : null}
-
-          {tipsSub === 'glossary' ? (
-            <>
-              <TextInput
-                value={glossaryQuery}
-                onChangeText={setGlossaryQuery}
-                placeholder="Search Anomaly, Rest Meta, Legend, True End..."
-                placeholderTextColor={theme.textMuted}
-                style={[
-                  styles.searchInput,
-                  { backgroundColor: theme.surfaceCard, borderColor: theme.borderControl, color: theme.textPrimary },
-                ]}
-              />
-              <View style={[styles.cardTight, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}>
-                {SCENARIOS.map((sc, i) => (
-                  <View
-                    key={sc.id}
-                    style={[{ padding: 12, gap: 4 }, i > 0 && { borderTopWidth: 1, borderTopColor: theme.borderHairline }]}
-                  >
-                    <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <Text style={{ fontSize: 13, fontWeight: '700', color: theme.textPrimary }}>{sc.name}</Text>
-                      <Text style={{ fontSize: 11.5, fontWeight: '700', color: theme.brandInk }}>Cap {sc.cap}</Text>
-                    </View>
-                    <Text style={{ fontSize: 12, color: theme.textSecondary, lineHeight: 17 }}>{sc.highlights}</Text>
-                  </View>
-                ))}
-              </View>
-              {filteredGlossary.map((g) => (
-                <View key={g.id} style={[styles.card, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline, gap: 6 }]}>
-                  <RubyText en={g.title} ruby={g.ruby} style={{ fontSize: 13.5, fontWeight: '700', color: theme.textPrimary }} />
-                  <Text style={{ fontSize: 12.5, color: theme.textSecondary, lineHeight: 18 }}>{g.body}</Text>
-                </View>
-              ))}
-            </>
-          ) : null}
         </>
       ) : null}
 
@@ -971,15 +925,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: 8,
     paddingHorizontal: 14,
-    paddingVertical: 10,
-    borderBottomWidth: 1,
+    paddingTop: 10,
+    paddingBottom: 4,
   },
   container: { padding: 14, paddingBottom: 30, gap: 11 },
-  title: { fontSize: 19, fontWeight: '800', letterSpacing: -0.3 },
-  sub: { fontSize: 11.5, marginTop: 1 },
-  gearBtn: { width: 34, height: 34, borderRadius: 10, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  title: { fontSize: 20, fontWeight: '800', letterSpacing: -0.3 },
   card: { borderRadius: 16, borderWidth: 1, padding: 13, gap: 9 },
   cardTight: { borderRadius: 16, borderWidth: 1, overflow: 'hidden' },
   stepPill: { paddingHorizontal: 9, paddingVertical: 4, borderRadius: 999 },

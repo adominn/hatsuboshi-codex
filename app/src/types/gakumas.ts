@@ -270,6 +270,45 @@ export interface GameEventChapter {
   reward?: string;
 }
 
+export interface GameEventMission {
+  id: string;
+  titleEn: string;
+  titleJp: string;
+  reward?: string;
+}
+
+export interface MissionEntry {
+  id: string;
+  titleEn: string;
+  titleJp: string;
+  threshold: number;
+  points: number;
+  reward: string;
+}
+
+export interface MissionMilestone {
+  points: number;
+  reward: string;
+}
+
+export interface MissionsData {
+  daily: MissionEntry[];
+  dailyMilestones: MissionMilestone[];
+  weekly: MissionEntry[];
+  weeklyMilestones: MissionMilestone[];
+}
+
+export interface SavedRunSetup {
+  id: string;
+  name: string;
+  pIdolId: number;
+  supportSlots: Array<string | null>;
+  /** Optional Limit Break override per slot (0..4, or null = Max/Auto) */
+  supportLbs: Array<number | null>;
+  memoryTraits: string[];
+  updatedAt: number;
+}
+
 export interface GameEvent {
   id: string;
   status: 'current' | 'upcoming' | 'ended';
@@ -285,6 +324,7 @@ export interface GameEvent {
   chapters?: GameEventChapter[];
   featuredIdolIds?: number[];
   guideTips?: string[];
+  missions?: GameEventMission[];
 }
 
 export interface GachaBanner {

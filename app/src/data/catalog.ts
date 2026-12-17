@@ -11,6 +11,7 @@ import stagesRaw from './generated/stages.json';
 import idolRoadRaw from './generated/idol_road.json';
 import manifestRaw from './generated/manifest.json';
 import tiersRaw from './generated/tiers.json';
+import missionsRaw from './generated/missions.json';
 
 import {
   CardCustomization,
@@ -18,6 +19,7 @@ import {
   GameEvent,
   Idol,
   IdolRoadStage,
+  MissionsData,
   PDrink,
   PIdol,
   PItem,
@@ -59,6 +61,7 @@ export interface TierDatabase {
 }
 
 export const TIERS = tiersRaw as TierDatabase;
+export const MISSIONS = missionsRaw as MissionsData;
 
 export function getPIdolTier(id: number): TierRank | null {
   return TIERS.pIdolTierById[String(id)] ?? null;
