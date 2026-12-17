@@ -1,14 +1,15 @@
 import { Image } from 'expo-image';
-import { ArrowRight, ChevronDown, Settings, Sparkles, X } from 'lucide-react-native';
+import { ArrowRight, ChevronDown, Play, Settings, Sparkles } from 'lucide-react-native';
 import React, { useEffect, useMemo, useState } from 'react';
-import { FlatList, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { PIdolPickerModal, SupportPickerModal } from '../components/CardPickerModals';
 import { AttrBadge, EffectBadge, GakumasSkillCardArt, IdolAvatar, PlanBadge, RarityBadge, TierBadge } from '../components/GakumasBadges';
 import { RubyText } from '../components/RubyText';
+import { RunAssistantView } from '../components/RunAssistantView';
 import { ChipRail, FilterChip, SegmentedControl } from '../components/SegmentedControl';
 import { useApp } from '../context/AppContext';
 import { IDOL_ICONS, pickLangText, PLAN_LOGOS, resolvePackImage } from '../data/assets';
 import {
-  getPIdolTier,
   getSupportTier,
   idolById,
   IDOLS,
@@ -66,7 +67,6 @@ export function GuideScreen({
   }, [initialBuildPIdolId]);
   const [buildPIdolId, setBuildPIdolId] = useState<number>(defaultBuildId);
   const [buildPickerOpen, setBuildPickerOpen] = useState(false);
-  const [buildPickerQuery, setBuildPickerQuery] = useState('');
 
   useEffect(() => {
     if (initialBuildPIdolId) setBuildPIdolId(initialBuildPIdolId);
@@ -89,7 +89,6 @@ export function GuideScreen({
   const [lbA, setLbA] = useState(4);
   const [lbB, setLbB] = useState(4);
   const [pickSlot, setPickSlot] = useState<'A' | 'B' | null>(null);
-  const [pickQuery, setPickQuery] = useState('');
   const [choiceQuery, setChoiceQuery] = useState('');
   const [onlyDeck, setOnlyDeck] = useState(false);
   const [deckModalOpen, setDeckModalOpen] = useState(false);
@@ -130,42 +129,10 @@ export function GuideScreen({
     () => (selectedPIdol ? buildRecommendationForPIdol(selectedPIdol) : null),
     [selectedPIdol],
   );
-  const quickPickPIdols = useMemo(
-    () =>
-      (TIERS.pIdols.legend.SS || [])
-        .slice(0, 8)
-        .map((id) => pIdolById.get(id))
-        .filter((p): p is NonNullable<typeof p> => Boolean(p)),
-    [],
-  );
-  const filteredBuildPIdols = useMemo(() => {
-    const q = buildPickerQuery.trim().toLowerCase();
-    if (!q) return P_IDOLS.slice(0, 60);
-    return P_IDOLS.filter((p) => {
-      const idl = idolById.get(p.idolId);
-      return (
-        p.titleEn.toLowerCase().includes(q) ||
-        p.titleJp.toLowerCase().includes(q) ||
-        (idl?.en.toLowerCase().includes(q) ?? false) ||
-        (idl?.nameJp.toLowerCase().includes(q) ?? false) ||
-        p.plan.toLowerCase().includes(q)
-      );
-    }).slice(0, 60);
-  }, [buildPickerQuery]);
 
   // Tips & Tools data
   const cardA = supportById.get(cmpA) || SUPPORT_CARDS[0];
   const cardB = supportById.get(cmpB) || SUPPORT_CARDS[1] || SUPPORT_CARDS[0];
-  const filteredPickerSupports = useMemo(() => {
-    const q = pickQuery.trim().toLowerCase();
-    if (!q) return SUPPORT_CARDS.slice(0, 50);
-    return SUPPORT_CARDS.filter(
-      (s) =>
-        s.nameEn.toLowerCase().includes(q) ||
-        s.nameJp.toLowerCase().includes(q) ||
-        s.type.toLowerCase().includes(q),
-    ).slice(0, 50);
-  }, [pickQuery]);
 
   const allEventEntries = useMemo(() => {
     const scEvents = SUPPORT_CARDS.flatMap((s) =>
@@ -216,7 +183,7 @@ export function GuideScreen({
         <View style={{ flex: 1 }}>
           <Text style={[styles.title, { color: theme.textPrimary }]}>Producer Guide</Text>
           <Text style={[styles.sub, { color: theme.textMuted }]}>
-            Walkthrough, Tier Rankings, Best Builds & Tips
+            1-Run Helper, PlayRun Walkthrough, Tiers & Builds
           </Text>
         </View>
         <Pressable
@@ -228,16 +195,27 @@ export function GuideScreen({
       </View>
 
       {/* Main Guide Switcher */}
-      <SegmentedControl
-        value={subTab}
-        onChange={onChangeSubTab}
-        options={[
-          { value: 'walkthrough', label: 'PlayRun' },
-          { value: 'tiers', label: 'Tier List' },
-          { value: 'builds', label: 'Builds' },
-          { value: 'tips', label: 'Tips' },
-        ]}
-      />
+      <ChipRail>
+        {(
+          [
+            { value: 'run', label: 'Run Helper' },
+            { value: 'walkthrough', label: 'PlayRun' },
+            { value: 'tiers', label: 'Tier List' },
+            { value: 'builds', label: 'Builds' },
+            { value: 'tips', label: 'Tools' },
+          ] as Array<{ value: GuideSubTab; label: string }>
+        ).map((opt) => (
+          <FilterChip
+            key={opt.value}
+            label={opt.label}
+            active={subTab === opt.value}
+            onPress={() => onChangeSubTab(opt.value)}
+          />
+        ))}
+      </ChipRail>
+
+      {/* ==================== 0. CENTRALIZED 1-RUN HELPER ==================== */}
+      {subTab === 'run' ? <RunAssistantView initialPIdolId={buildPIdolId} nav={nav} /> : null}
 
       {/* ==================== 1. VISUAL STEP-BY-STEP WALKTHROUGH ==================== */}
       {subTab === 'walkthrough' ? (
@@ -502,12 +480,9 @@ export function GuideScreen({
       {/* ==================== 3. BEST BUILDS / WHAT TO EQUIP PER IDOL ==================== */}
       {subTab === 'builds' && buildRec ? (
         <>
-          {/* Selected Idol Selector */}
+          {/* Selected Idol Selector (with REAL variation portrait art) */}
           <Pressable
-            onPress={() => {
-              setBuildPickerQuery('');
-              setBuildPickerOpen(true);
-            }}
+            onPress={() => setBuildPickerOpen(true)}
             style={[
               styles.card,
               {
@@ -521,10 +496,22 @@ export function GuideScreen({
           >
             {(() => {
               const idl = idolById.get(buildRec.pIdol.idolId);
+              const portraitUri = resolvePackImage(
+                settings.hdPackBaseUrl,
+                buildRec.pIdol.hdBasePath,
+                buildRec.pIdol.portraitUrl,
+              );
               return (
                 <>
-                  <IdolAvatar idolId={buildRec.pIdol.idolId} color={idl?.color} size={46} />
-                  <View style={{ flex: 1, gap: 2 }}>
+                  <Image
+                    source={{ uri: portraitUri }}
+                    placeholder={IDOL_ICONS[buildRec.pIdol.idolId]}
+                    style={[styles.buildPortrait, { borderColor: idl?.color || theme.borderHairline }]}
+                    contentFit="cover"
+                    contentPosition="top"
+                    cachePolicy="memory-disk"
+                  />
+                  <View style={{ flex: 1, gap: 3 }}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, flexWrap: 'wrap' }}>
                       <RarityBadge rarity={buildRec.pIdol.rarity} />
                       <PlanBadge plan={buildRec.pIdol.plan} />
@@ -535,7 +522,7 @@ export function GuideScreen({
                       {pickLangText(settings.lang, buildRec.pIdol.titleEn, buildRec.pIdol.titleJp)}
                     </Text>
                     <Text style={{ fontSize: 11.5, color: theme.textSecondary }}>
-                      {idl ? pickLangText(settings.lang, idl.en, idl.nameJp) : ''} · {buildRec.pIdol.recommendedEffect}
+                      {idl ? pickLangText(settings.lang, idl.en, idl.nameJp) : ''}
                     </Text>
                   </View>
                   <View style={[styles.swapPill, { backgroundColor: theme.brandTint }]}>
@@ -547,22 +534,16 @@ export function GuideScreen({
             })()}
           </Pressable>
 
-          {/* Quick-Switch Top Meta P-Idols */}
-          <ChipRail>
-            {quickPickPIdols.map((p) => {
-              const idl = idolById.get(p.idolId);
-              const active = p.id === buildRec.pIdol.id;
-              return (
-                <FilterChip
-                  key={p.id}
-                  label={`${idl ? idl.en.split(' ')[0] : ''} · ${p.titleEn.slice(0, 12)}`}
-                  active={active}
-                  onPress={() => setBuildPIdolId(p.id)}
-                  left={IDOL_ICONS[p.idolId] ? <Image source={IDOL_ICONS[p.idolId]} style={styles.chipFace} contentFit="cover" /> : undefined}
-                />
-              );
-            })}
-          </ChipRail>
+          {/* Direct Launch into Centralized 1-Run Helper with this Idol */}
+          <Pressable
+            onPress={() => onChangeSubTab('run')}
+            style={[styles.runLaunchBtn, { backgroundColor: theme.brand }]}
+          >
+            <Play size={14} color="#FFFFFF" fill="#FFFFFF" />
+            <Text style={{ color: '#FFFFFF', fontSize: 12.5, fontWeight: '800' }}>
+              Test Deck & Assist Live Run with This Idol →
+            </Text>
+          </Pressable>
 
           {/* Stat Priority & Deck Formula */}
           <View style={[styles.card, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline, gap: 7 }]}>
@@ -731,6 +712,15 @@ export function GuideScreen({
 
           {tipsSub === 'choices' ? (
             <>
+              <Pressable
+                onPress={() => onChangeSubTab('run')}
+                style={[styles.flowStrip, { backgroundColor: theme.brandTint, justifyContent: 'space-between' }]}
+              >
+                <Text style={{ fontSize: 11.5, fontWeight: '700', color: theme.brandInk, flex: 1 }}>
+                  Want choices auto-filtered for your exact 6-card Produce Run?
+                </Text>
+                <Text style={{ fontSize: 11.5, fontWeight: '800', color: theme.brand }}>Run Helper →</Text>
+              </Pressable>
               <View style={{ flexDirection: 'row', gap: 8 }}>
                 <TextInput
                   value={choiceQuery}
@@ -776,10 +766,7 @@ export function GuideScreen({
             <>
               <View style={styles.row2}>
                 <Pressable
-                  onPress={() => {
-                    setPickQuery('');
-                    setPickSlot('A');
-                  }}
+                  onPress={() => setPickSlot('A')}
                   style={[styles.pickCard, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}
                 >
                   <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -794,10 +781,7 @@ export function GuideScreen({
                   </Text>
                 </Pressable>
                 <Pressable
-                  onPress={() => {
-                    setPickQuery('');
-                    setPickSlot('B');
-                  }}
+                  onPress={() => setPickSlot('B')}
                   style={[styles.pickCard, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}
                 >
                   <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -935,136 +919,36 @@ export function GuideScreen({
         </>
       ) : null}
 
-      {/* P-Idol Picker Modal for Best Builds */}
-      <Modal visible={buildPickerOpen} transparent animationType="slide" onRequestClose={() => setBuildPickerOpen(false)}>
-        <Pressable style={styles.sheetBackdrop} onPress={() => setBuildPickerOpen(false)}>
-          <Pressable style={[styles.sheetBody, { backgroundColor: theme.surfaceCard }]} onPress={() => {}}>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-              <Text style={{ fontSize: 16, fontWeight: '800', color: theme.textPrimary }}>Pick P-Idol for Build Guide</Text>
-              <Pressable onPress={() => setBuildPickerOpen(false)}>
-                <X size={18} color={theme.textSecondary} />
-              </Pressable>
-            </View>
-            <TextInput
-              value={buildPickerQuery}
-              onChangeText={setBuildPickerQuery}
-              placeholder="Search idol, card title, or plan..."
-              placeholderTextColor={theme.textMuted}
-              style={[
-                styles.searchInput,
-                { backgroundColor: theme.surfaceElevated, borderColor: theme.borderControl, color: theme.textPrimary },
-              ]}
-            />
-            <FlatList
-              key="guide-pidol-picker"
-              data={filteredBuildPIdols}
-              keyExtractor={(p) => String(p.id)}
-              renderItem={({ item: p }) => {
-                const idl = idolById.get(p.idolId);
-                const tr = getPIdolTier(p.id);
-                return (
-                  <Pressable
-                    onPress={() => {
-                      setBuildPIdolId(p.id);
-                      setBuildPickerOpen(false);
-                    }}
-                    style={[styles.rowItem, { borderTopWidth: 1, borderTopColor: theme.borderHairline }]}
-                  >
-                    <IdolAvatar idolId={p.idolId} color={idl?.color} size={34} />
-                    <View style={{ flex: 1 }}>
-                      <Text style={{ fontSize: 13, fontWeight: '700', color: theme.textPrimary }} numberOfLines={1}>
-                        {pickLangText(settings.lang, p.titleEn, p.titleJp)}
-                      </Text>
-                      <Text style={{ fontSize: 11, color: theme.textMuted }}>
-                        {idl ? pickLangText(settings.lang, idl.en, idl.nameJp) : ''} · {p.plan} · {p.recommendedEffect}
-                      </Text>
-                    </View>
-                    {tr ? <TierBadge tier={tr} /> : <RarityBadge rarity={p.rarity} />}
-                  </Pressable>
-                );
-              }}
-            />
-          </Pressable>
-        </Pressable>
-      </Modal>
+      {/* Top-Aligned P-Idol Picker Modal (Real Variation Portraits + Filters) */}
+      <PIdolPickerModal
+        visible={buildPickerOpen}
+        title="Pick P-Idol for Build Guide"
+        selectedId={buildPIdolId}
+        onSelect={(p) => setBuildPIdolId(p.id)}
+        onClose={() => setBuildPickerOpen(false)}
+      />
 
-      {/* Support Compare Picker Modal */}
-      <Modal visible={pickSlot !== null} transparent animationType="slide" onRequestClose={() => setPickSlot(null)}>
-        <Pressable style={styles.sheetBackdrop} onPress={() => setPickSlot(null)}>
-          <Pressable style={[styles.sheetBody, { backgroundColor: theme.surfaceCard }]} onPress={() => {}}>
-            <Text style={{ fontSize: 16, fontWeight: '800', color: theme.textPrimary }}>Pick Support Card {pickSlot}</Text>
-            <TextInput
-              value={pickQuery}
-              onChangeText={setPickQuery}
-              placeholder="Filter by name or stat type..."
-              placeholderTextColor={theme.textMuted}
-              style={[
-                styles.searchInput,
-                { backgroundColor: theme.surfaceElevated, borderColor: theme.borderControl, color: theme.textPrimary },
-              ]}
-            />
-            <FlatList
-              key="guide-support-picker"
-              data={filteredPickerSupports}
-              keyExtractor={(s) => s.id}
-              renderItem={({ item: s }) => (
-                <Pressable
-                  onPress={() => {
-                    if (pickSlot === 'A') setCmpA(s.id);
-                    else setCmpB(s.id);
-                    setPickSlot(null);
-                  }}
-                  style={[styles.rowItem, { borderTopWidth: 1, borderTopColor: theme.borderHairline }]}
-                >
-                  <AttrBadge type={s.type} />
-                  <Text style={{ flex: 1, fontSize: 13, fontWeight: '700', color: theme.textPrimary }} numberOfLines={1}>
-                    {pickLangText(settings.lang, s.nameEn, s.nameJp)}
-                  </Text>
-                  <RarityBadge rarity={s.rarity} />
-                </Pressable>
-              )}
-            />
-          </Pressable>
-        </Pressable>
-      </Modal>
+      {/* Top-Aligned Support Compare Picker Modal */}
+      <SupportPickerModal
+        visible={pickSlot !== null}
+        title={`Pick Support Card ${pickSlot ?? ''}`}
+        selectedIds={[pickSlot === 'A' ? cmpA : cmpB]}
+        onSelect={(s) => {
+          if (pickSlot === 'A') setCmpA(s.id);
+          else setCmpB(s.id);
+        }}
+        onClose={() => setPickSlot(null)}
+      />
 
-      {/* Active Deck Pinner Modal */}
-      <Modal visible={deckModalOpen} transparent animationType="slide" onRequestClose={() => setDeckModalOpen(false)}>
-        <Pressable style={styles.sheetBackdrop} onPress={() => setDeckModalOpen(false)}>
-          <Pressable style={[styles.sheetBody, { backgroundColor: theme.surfaceCard }]} onPress={() => {}}>
-            <Text style={{ fontSize: 16, fontWeight: '800', color: theme.textPrimary }}>Active Produce Deck</Text>
-            <FlatList
-              key="guide-deck-picker"
-              data={SUPPORT_CARDS.slice(0, 60).map((s) => ({
-                id: s.id,
-                label: `${s.rarity} · ${pickLangText(settings.lang, s.nameEn, s.nameJp)}`,
-              }))}
-              keyExtractor={(item) => item.id}
-              ItemSeparatorComponent={() => <View style={{ height: 7 }} />}
-              renderItem={({ item }) => {
-                const on = pinnedDeck.includes(item.id);
-                return (
-                  <Pressable
-                    onPress={() => togglePinDeck(item.id)}
-                    style={[
-                      styles.deckRow,
-                      {
-                        backgroundColor: on ? theme.brandTint : theme.surfaceElevated,
-                        borderColor: on ? theme.brand : theme.borderHairline,
-                      },
-                    ]}
-                  >
-                    <Text style={{ fontSize: 13, fontWeight: '700', color: on ? theme.brandInk : theme.textPrimary }}>
-                      {on ? '✓ ' : '○ '}
-                      {item.label}
-                    </Text>
-                  </Pressable>
-                );
-              }}
-            />
-          </Pressable>
-        </Pressable>
-      </Modal>
+      {/* Top-Aligned Active Deck Pinner Modal */}
+      <SupportPickerModal
+        visible={deckModalOpen}
+        title={`Active Produce Deck (${pinnedDeck.length})`}
+        selectedIds={pinnedDeck}
+        keepOpenOnSelect
+        onSelect={(s) => togglePinDeck(s.id)}
+        onClose={() => setDeckModalOpen(false)}
+      />
     </ScrollView>
   );
 }
@@ -1112,7 +996,21 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: 999,
   },
-  chipFace: { width: 16, height: 16, borderRadius: 8 },
+  buildPortrait: {
+    width: 54,
+    height: 74,
+    borderRadius: 10,
+    borderWidth: 1.5,
+    backgroundColor: '#EAE6DF',
+  },
+  runLaunchBtn: {
+    height: 42,
+    borderRadius: 13,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 7,
+  },
   roleTag: { paddingHorizontal: 7, paddingVertical: 2, borderRadius: 999 },
   skillRecRow: {
     flexDirection: 'row',
@@ -1131,7 +1029,4 @@ const styles = StyleSheet.create({
   deckBtn: { height: 39, paddingHorizontal: 12, borderRadius: 12, borderWidth: 1, justifyContent: 'center' },
   choiceBox: { borderRadius: 11, padding: 10 },
   rowItem: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12, paddingVertical: 10 },
-  sheetBackdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'flex-end' },
-  sheetBody: { borderTopLeftRadius: 22, borderTopRightRadius: 22, padding: 18, gap: 10, maxHeight: '78%' },
-  deckRow: { padding: 12, borderRadius: 12, borderWidth: 1 },
 });

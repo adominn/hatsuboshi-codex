@@ -33,7 +33,7 @@ function HatsuboshiAppShell() {
   const { theme, lightbox, closeLightbox } = useApp();
   const [tab, setTab] = useState<MainTab>('home');
   const [dexSub, setDexSub] = useState<DexSubTab>('pidols');
-  const [guideSub, setGuideSub] = useState<GuideSubTab>('walkthrough');
+  const [guideSub, setGuideSub] = useState<GuideSubTab>('run');
   const [tipsSub, setTipsSub] = useState<ToolsSubTab>('choices');
   const [buildPIdolId, setBuildPIdolId] = useState<number | undefined>(undefined);
   const [calcSub, setCalcSub] = useState<CalcSubTab>('rank');

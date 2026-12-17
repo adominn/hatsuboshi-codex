@@ -1,6 +1,6 @@
 export type MainTab = 'home' | 'dex' | 'guide' | 'calc' | 'events';
 export type DexSubTab = 'pidols' | 'supports' | 'skills' | 'items' | 'drinks' | 'challenge';
-export type GuideSubTab = 'walkthrough' | 'tiers' | 'builds' | 'tips';
+export type GuideSubTab = 'run' | 'walkthrough' | 'tiers' | 'builds' | 'tips';
 export type CalcSubTab = 'rank' | 'lesson' | 'memory' | 'contest';
 export type EventsSubTab = 'events' | 'banners' | 'contest' | 'road';
 export type ToolsSubTab = 'compare' | 'choices' | 'memories' | 'glossary';

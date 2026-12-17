@@ -685,13 +685,18 @@ export function SkillDetailScreen({ id, nav }: { id: number; nav: NavigationActi
   );
 }
 
-// ==================== EVENT DETAIL ====================
+// ==================== EVENT DETAIL (Full Chapters, Featured Idols & Event Strategy!) ====================
 export function EventDetailScreen({ id, nav }: { id: string; nav: NavigationActions }) {
   const { settings, theme, openLightbox } = useApp();
   const ev = EVENTS.find((e) => e.id === id) || EVENTS[0];
   const title = pickLangText(settings.lang, ev.nameEn, ev.nameJp);
   const subJp = pickLangSub(settings.lang, ev.nameEn, ev.nameJp);
   const bannerUri = resolvePackImage(settings.hdPackBaseUrl, ev.hdBannerPath, '');
+  const chapters = ev.chapters || [];
+  const featuredIdols = (ev.featuredIdolIds || [])
+    .map((iid) => idolById.get(iid))
+    .filter((x): x is NonNullable<typeof x> => Boolean(x));
+  const tips = ev.guideTips || [];
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: theme.bgCanvas }} contentContainerStyle={styles.container}>
@@ -710,27 +715,108 @@ export function EventDetailScreen({ id, nav }: { id: string; nav: NavigationActi
           </Pressable>
         ) : null}
         <View style={{ padding: 13, gap: 8 }}>
-          <View style={{ flexDirection: 'row', gap: 6, alignItems: 'center' }}>
+          <View style={{ flexDirection: 'row', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
             <View style={[styles.miniPill, { backgroundColor: ev.accent }]}>
               <Text style={{ color: '#FFF', fontSize: 11, fontWeight: '700' }}>{ev.type}</Text>
             </View>
-            <Text style={{ fontSize: 11.5, color: theme.textMuted }}>{ev.badge}</Text>
+            <Text style={{ fontSize: 11.5, fontWeight: '700', color: theme.textMuted }}>{ev.badge}</Text>
+            {chapters.length > 0 ? (
+              <View style={[styles.miniPill, { backgroundColor: theme.brandTint }]}>
+                <Text style={{ fontSize: 10.5, fontWeight: '800', color: theme.brandInk }}>{chapters.length} Episodes</Text>
+              </View>
+            ) : null}
           </View>
           <Text style={{ fontSize: 18, fontWeight: '800', color: theme.textPrimary }}>{title}</Text>
           {subJp ? <Text style={{ fontSize: 12.5, color: theme.textMuted }}>{subJp}</Text> : null}
           <Text style={{ fontSize: 13, color: theme.textSecondary, lineHeight: 19 }}>{ev.summaryEn}</Text>
         </View>
       </View>
+
+      {/* Featured Characters */}
+      {featuredIdols.length > 0 ? (
+        <View style={[styles.card, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}>
+          <Text style={{ fontSize: 13.5, fontWeight: '800', color: theme.textPrimary }}>
+            Featured Idols ({featuredIdols.length})
+          </Text>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+            {featuredIdols.map((idl) => (
+              <View
+                key={idl.id}
+                style={[
+                  styles.featuredChip,
+                  { backgroundColor: theme.surfaceElevated, borderColor: theme.borderHairline },
+                ]}
+              >
+                <IdolAvatar idolId={idl.id} color={idl.color} size={28} />
+                <Text style={{ fontSize: 12, fontWeight: '700', color: theme.textPrimary }}>
+                  {pickLangText(settings.lang, idl.en, idl.nameJp)}
+                </Text>
+              </View>
+            ))}
+          </View>
+        </View>
+      ) : null}
+
+      {/* Real Event Story Chapters */}
+      {chapters.length > 0 ? (
+        <View style={[styles.card, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}>
+          <Text style={{ fontSize: 13.5, fontWeight: '800', color: theme.textPrimary }}>
+            Story Episodes ({chapters.length})
+          </Text>
+          {chapters.map((ch, idx) => (
+            <View
+              key={ch.id}
+              style={[
+                styles.chapterRow,
+                idx > 0 && { borderTopWidth: 1, borderTopColor: theme.borderHairline },
+              ]}
+            >
+              <View style={[styles.chapterNum, { backgroundColor: theme.brandTint }]}>
+                <Text style={{ fontSize: 10.5, fontWeight: '800', color: theme.brandInk }}>{idx + 1}</Text>
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontSize: 13, fontWeight: '700', color: theme.textPrimary }}>
+                  {pickLangText(settings.lang, ch.titleEn, ch.titleJp)}
+                </Text>
+                {settings.lang === 'both' && ch.titleJp && ch.titleJp !== ch.titleEn ? (
+                  <Text style={{ fontSize: 11, color: theme.textMuted }}>{ch.titleJp}</Text>
+                ) : null}
+              </View>
+              <Text style={{ fontSize: 11, fontWeight: '700', color: theme.textSecondary }}>
+                {ch.reward || 'Jewels'}
+              </Text>
+            </View>
+          ))}
+        </View>
+      ) : null}
+
+      {/* How This Event Works & Rewards Priority */}
+      {tips.length > 0 ? (
+        <View style={[styles.card, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}>
+          <Text style={{ fontSize: 13.5, fontWeight: '800', color: theme.textPrimary }}>
+            How to Farm & Reward Priority
+          </Text>
+          {tips.map((tip, i) => (
+            <View key={i} style={[styles.effectWell, { backgroundColor: theme.surfaceElevated }]}>
+              <Text style={{ fontSize: 12, color: theme.textPrimary, lineHeight: 18 }}>• {tip}</Text>
+            </View>
+          ))}
+        </View>
+      ) : null}
     </ScrollView>
   );
 }
 
-// ==================== BANNER DETAIL (Swipeable Featured Gallery + Tap-to-Open Cards!) ====================
+// ==================== BANNER DETAIL (Rates, Spark, Real Variation Cards, Stats, Skills & Pull Value!) ====================
 export function BannerDetailScreen({ id, nav }: { id: string; nav: NavigationActions }) {
   const { settings, theme, openLightbox } = useApp();
   const b = BANNERS.find((x) => x.id === id) || BANNERS[0];
   const title = pickLangText(settings.lang, b.nameEn, b.nameJp);
   const subJp = pickLangSub(settings.lang, b.nameEn, b.nameJp);
+
+  const isFes = b.type === 'Fes';
+  const isLimited = b.type === 'Limited' || b.type === 'Birthday' || isFes;
+  const sparkJewels = (b.spark || 200) * 250;
 
   const bannerEntries = [
     ...b.featuredPIdolIds
@@ -787,64 +873,140 @@ export function BannerDetailScreen({ id, nav }: { id: string; nav: NavigationAct
           subtitle={`${b.rate} · Spark ${b.spark} pts · ${b.startDate}`}
           onPressSlide={(idx) => openLightbox({ title, initialIndex: idx, images: lightboxSlides })}
         />
-        <View style={{ padding: 13, gap: 9 }}>
+        <View style={{ padding: 13, gap: 10 }}>
           {subJp ? <Text style={{ fontSize: 12, color: theme.textMuted }}>{subJp}</Text> : null}
-          <Text style={{ fontSize: 12.5, color: theme.textSecondary }}>{b.notesEn}</Text>
-          {b.featuredPIdolIds.length > 0 ? (
-            <>
-              <Text style={{ fontSize: 13.5, fontWeight: '700', color: theme.textPrimary, marginTop: 4 }}>
-                Featured Pickup P-Idols ({b.featuredPIdolIds.length})
-              </Text>
-              {b.featuredPIdolIds.map((pid) => {
-                const p = pIdolById.get(pid);
-                const idl = p ? idolById.get(p.idolId) : undefined;
-                return p ? (
-                  <Pressable
-                    key={pid}
-                    onPress={() => nav.push({ name: 'pIdol', id: pid })}
-                    style={[styles.featuredRow, { backgroundColor: theme.surfaceElevated, borderColor: theme.borderHairline }]}
-                  >
-                    <IdolAvatar idolId={p.idolId} color={idl?.color} size={36} />
-                    <View style={{ flex: 1 }}>
-                      <Text style={{ fontSize: 13, fontWeight: '700', color: theme.textPrimary }}>
-                        {pickLangText(settings.lang, p.titleEn, p.titleJp)}
-                      </Text>
-                      <Text style={{ fontSize: 11.5, color: theme.textSecondary }}>
-                        {idl ? pickLangText(settings.lang, idl.en, idl.nameJp) : ''} · {p.plan} · {p.recommendedEffect}
-                      </Text>
-                    </View>
-                    <RarityBadge rarity={p.rarity} />
-                  </Pressable>
-                ) : null;
-              })}
-            </>
-          ) : null}
+          <Text style={{ fontSize: 12.5, color: theme.textSecondary, lineHeight: 18 }}>{b.notesEn}</Text>
 
-          {b.featuredSupportIds && b.featuredSupportIds.length > 0 ? (
-            <>
-              <Text style={{ fontSize: 13.5, fontWeight: '700', color: theme.textPrimary, marginTop: 4 }}>
-                Featured Support Cards ({b.featuredSupportIds.length})
+          {/* Gacha Rates & Spark Pity Breakdown */}
+          <View style={styles.statGrid}>
+            <View style={[styles.statBox, { backgroundColor: theme.surfaceElevated, borderColor: theme.borderHairline }]}>
+              <Text style={{ fontSize: 10, fontWeight: '700', color: theme.textMuted }}>SSR RATE</Text>
+              <Text style={{ fontSize: 14, fontWeight: '800', color: theme.brandInk }}>{isFes ? '7.5%' : '5.0%'}</Text>
+              <Text style={{ fontSize: 9.5, color: theme.textMuted }}>{isFes ? '1.5× Fes' : '0.75% Pickup'}</Text>
+            </View>
+            <View style={[styles.statBox, { backgroundColor: theme.surfaceElevated, borderColor: theme.borderHairline }]}>
+              <Text style={{ fontSize: 10, fontWeight: '700', color: theme.textMuted }}>SPARK</Text>
+              <Text style={{ fontSize: 14, fontWeight: '800', color: theme.textPrimary }}>{b.spark} pts</Text>
+              <Text style={{ fontSize: 9.5, color: theme.textMuted }}>{sparkJewels.toLocaleString()} Jewels</Text>
+            </View>
+            <View style={[styles.statBox, { backgroundColor: theme.surfaceElevated, borderColor: theme.borderHairline }]}>
+              <Text style={{ fontSize: 10, fontWeight: '700', color: theme.textMuted }}>POOL</Text>
+              <Text style={{ fontSize: 13.5, fontWeight: '800', color: isLimited ? '#E84D4D' : theme.pos }}>
+                {isLimited ? b.type : 'Permanent'}
               </Text>
-              {b.featuredSupportIds.map((sid) => {
-                const sc = supportById.get(sid);
-                return sc ? (
-                  <Pressable
-                    key={sid}
-                    onPress={() => nav.push({ name: 'support', id: sid })}
-                    style={[styles.featuredRow, { backgroundColor: theme.surfaceElevated, borderColor: theme.borderHairline }]}
-                  >
-                    <AttrBadge type={sc.type} />
-                    <Text style={{ flex: 1, fontSize: 13, fontWeight: '700', color: theme.textPrimary }} numberOfLines={1}>
-                      {pickLangText(settings.lang, sc.nameEn, sc.nameJp)}
-                    </Text>
-                    <RarityBadge rarity={sc.rarity} />
-                  </Pressable>
-                ) : null;
-              })}
-            </>
-          ) : null}
+              <Text style={{ fontSize: 9.5, color: theme.textMuted }}>{isLimited ? 'Time-Limited' : 'Joins Platina'}</Text>
+            </View>
+          </View>
         </View>
       </View>
+
+      {/* Featured Pickup P-Idols with REAL Variation Card Art, Stats, Tier & Unique Skill! */}
+      {b.featuredPIdolIds.length > 0 ? (
+        <View style={[styles.card, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}>
+          <Text style={{ fontSize: 14, fontWeight: '800', color: theme.textPrimary }}>
+            Featured Pickup P-Idols ({b.featuredPIdolIds.length})
+          </Text>
+          {b.featuredPIdolIds.map((pid) => {
+            const p = pIdolById.get(pid);
+            const idl = p ? idolById.get(p.idolId) : undefined;
+            if (!p) return null;
+            const pTier = getPIdolTier(p.id);
+            const cardUri = resolvePackImage(settings.hdPackBaseUrl, p.hdBasePath, p.portraitUrl);
+            const sigSk = p.uniqueSkillBaseId ? skillById.get(p.uniqueSkillBaseId) : undefined;
+            return (
+              <View
+                key={pid}
+                style={[styles.bannerFeaturedCard, { backgroundColor: theme.surfaceElevated, borderColor: theme.borderHairline }]}
+              >
+                <Pressable onPress={() => nav.push({ name: 'pIdol', id: pid })} style={{ flexDirection: 'row', gap: 11 }}>
+                  <Image
+                    source={{ uri: cardUri }}
+                    placeholder={IDOL_ICONS[p.idolId]}
+                    style={styles.bannerVarPortrait}
+                    contentFit="cover"
+                    contentPosition="top"
+                    cachePolicy="memory-disk"
+                  />
+                  <View style={{ flex: 1, gap: 4 }}>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, flexWrap: 'wrap' }}>
+                      <RarityBadge rarity={p.rarity} />
+                      <PlanBadge plan={p.plan} iconOnly />
+                      <EffectBadge effect={p.recommendedEffect} compact />
+                      {pTier ? <TierBadge tier={pTier} /> : null}
+                    </View>
+                    <Text style={{ fontSize: 14, fontWeight: '800', color: theme.textPrimary }} numberOfLines={1}>
+                      {pickLangText(settings.lang, p.titleEn, p.titleJp)}
+                    </Text>
+                    <Text style={{ fontSize: 11.5, color: theme.textSecondary }}>
+                      {idl ? pickLangText(settings.lang, idl.en, idl.nameJp) : ''}
+                    </Text>
+                    {p.stats ? (
+                      <Text style={{ fontSize: 11, fontWeight: '700', color: theme.textMuted }}>
+                        Vo {p.stats.vo} (+{p.stats.voGrowth}%) · Da {p.stats.da} (+{p.stats.daGrowth}%) · Vi {p.stats.vi} (+{p.stats.viGrowth}%)
+                      </Text>
+                    ) : null}
+                    {sigSk ? (
+                      <Text style={{ fontSize: 11, color: theme.brandInk, fontWeight: '600' }} numberOfLines={1}>
+                        Signature: {pickLangText(settings.lang, sigSk.nameEn, sigSk.nameJp)}
+                      </Text>
+                    ) : null}
+                  </View>
+                </Pressable>
+                <View style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>
+                  <Pressable
+                    onPress={() => nav.push({ name: 'pIdol', id: pid })}
+                    style={[styles.miniCta, { backgroundColor: theme.surfaceCard, borderColor: theme.borderControl }]}
+                  >
+                    <Text style={{ fontSize: 11.5, fontWeight: '700', color: theme.textPrimary }}>Full Details</Text>
+                  </Pressable>
+                  <Pressable
+                    onPress={() => nav.openBuildForPIdol(pid)}
+                    style={[styles.miniCta, { backgroundColor: theme.brand, borderColor: theme.brand }]}
+                  >
+                    <Text style={{ fontSize: 11.5, fontWeight: '700', color: '#FFFFFF' }}>Best Build →</Text>
+                  </Pressable>
+                </View>
+              </View>
+            );
+          })}
+        </View>
+      ) : null}
+
+      {/* Featured Support Cards with Real Landscape Art & Tier */}
+      {b.featuredSupportIds && b.featuredSupportIds.length > 0 ? (
+        <View style={[styles.card, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}>
+          <Text style={{ fontSize: 14, fontWeight: '800', color: theme.textPrimary }}>
+            Featured Support Cards ({b.featuredSupportIds.length})
+          </Text>
+          {b.featuredSupportIds.map((sid) => {
+            const sc = supportById.get(sid);
+            if (!sc) return null;
+            const sTier = getSupportTier(sc.id);
+            const sUri = resolvePackImage(settings.hdPackBaseUrl, sc.hdPath, sc.artworkUrl);
+            return (
+              <Pressable
+                key={sid}
+                onPress={() => nav.push({ name: 'support', id: sid })}
+                style={[styles.featuredRow, { backgroundColor: theme.surfaceElevated, borderColor: theme.borderHairline }]}
+              >
+                <Image source={{ uri: sUri }} style={styles.bannerSupThumb} contentFit="cover" cachePolicy="memory-disk" />
+                <View style={{ flex: 1, gap: 2 }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+                    <AttrBadge type={sc.type} />
+                    {sTier ? <TierBadge tier={sTier} /> : <RarityBadge rarity={sc.rarity} />}
+                  </View>
+                  <Text style={{ fontSize: 13, fontWeight: '700', color: theme.textPrimary }} numberOfLines={1}>
+                    {pickLangText(settings.lang, sc.nameEn, sc.nameJp)}
+                  </Text>
+                  <Text style={{ fontSize: 11, color: theme.textMuted }} numberOfLines={1}>
+                    {sc.metaTags.slice(0, 3).join(' · ')}
+                  </Text>
+                </View>
+              </Pressable>
+            );
+          })}
+        </View>
+      ) : null}
     </ScrollView>
   );
 }
@@ -863,6 +1025,54 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   heroCard: { borderRadius: 16, borderWidth: 1, overflow: 'hidden' },
+  featuredChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 7,
+    paddingLeft: 5,
+    paddingRight: 10,
+    paddingVertical: 5,
+    borderRadius: 999,
+    borderWidth: 1,
+  },
+  chapterRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    paddingVertical: 9,
+  },
+  chapterNum: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  bannerFeaturedCard: {
+    borderRadius: 14,
+    borderWidth: 1,
+    padding: 10,
+  },
+  bannerVarPortrait: {
+    width: 62,
+    height: 86,
+    borderRadius: 10,
+    backgroundColor: '#EAE6DF',
+  },
+  bannerSupThumb: {
+    width: 72,
+    height: 44,
+    borderRadius: 8,
+    backgroundColor: '#EAE6DF',
+  },
+  miniCta: {
+    flex: 1,
+    height: 34,
+    borderRadius: 10,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   limBadge: {
     backgroundColor: '#E84D4D',
     paddingHorizontal: 8,

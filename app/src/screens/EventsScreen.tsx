@@ -591,9 +591,14 @@ export function EventsScreen({
             {roadIdols.map((idl) => (
               <FilterChip
                 key={idl.id}
-                label={settings.lang === 'ruby' ? idl.nameJp : idl.en.split(' ')[0]}
+                label={settings.lang === 'ruby' ? idl.nameJp.split(' ').pop() || idl.nameJp : idl.en.split(' ')[0]}
                 active={roadIdolId === idl.id}
                 onPress={() => setRoadIdolId(idl.id)}
+                left={
+                  IDOL_ICONS[idl.id] ? (
+                    <Image source={IDOL_ICONS[idl.id]} style={{ width: 17, height: 17, borderRadius: 8.5 }} contentFit="cover" />
+                  ) : undefined
+                }
               />
             ))}
           </ChipRail>
@@ -608,21 +613,24 @@ export function EventsScreen({
                     borderColor: theme.borderHairline,
                     borderLeftWidth: 4,
                     borderLeftColor: idol.color,
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                    gap: 10,
+                    gap: 8,
                   },
                 ]}
               >
-                <IdolAvatar idolId={idol.id} color={idol.color} size={44} />
-                <View style={{ flex: 1 }}>
-                  <Text style={{ fontSize: 14, fontWeight: '800', color: theme.textPrimary }}>
-                    {pickLangText(settings.lang, idol.en, idol.nameJp)} — Idol Road
-                  </Text>
-                  <Text style={{ fontSize: 11.5, color: theme.textMuted }}>
-                    Solo progression stages · Jewels, Pieces & Titles
-                  </Text>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                  <IdolAvatar idolId={idol.id} color={idol.color} size={44} />
+                  <View style={{ flex: 1 }}>
+                    <Text style={{ fontSize: 14, fontWeight: '800', color: theme.textPrimary }}>
+                      {pickLangText(settings.lang, idol.en, idol.nameJp)} — Idol Road
+                    </Text>
+                    <Text style={{ fontSize: 11.5, color: theme.textMuted }}>
+                      Unlock: Producer Mission #60 + {idol.en.split(' ')[0]} True End
+                    </Text>
+                  </View>
                 </View>
+                <Text style={{ fontSize: 11.5, color: theme.textSecondary, lineHeight: 16 }}>
+                  Milestones: Stage 10 / 15 / 25 unlock Hajime outfits · Jewels, Producer EXP & Master Notes.
+                </Text>
               </View>
             ) : null;
           })()}
@@ -633,10 +641,22 @@ export function EventsScreen({
                 key={`${st.stageId}-${idx}`}
                 style={[styles.card, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline, gap: 7 }]}
               >
-                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <Text style={{ fontSize: 13.5, fontWeight: '800', color: theme.textPrimary }}>Stage {idx + 1}</Text>
-                  <View style={[styles.miniPill, { backgroundColor: theme.brandTint }]}>
-                    <Text style={{ fontSize: 11, fontWeight: '700', color: theme.brandInk }}>{st.totalTurns} Turns</Text>
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                    <Text style={{ fontSize: 13.5, fontWeight: '800', color: theme.textPrimary }}>Stage {idx + 1}</Text>
+                    {st.plan ? <PlanBadge plan={st.plan} iconOnly /> : null}
+                  </View>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                    {st.targetScore ? (
+                      <View style={[styles.miniPill, { backgroundColor: theme.surfaceElevated }]}>
+                        <Text style={{ fontSize: 10.5, fontWeight: '800', color: theme.textSecondary }}>
+                          Target {st.targetScore}
+                        </Text>
+                      </View>
+                    ) : null}
+                    <View style={[styles.miniPill, { backgroundColor: theme.brandTint }]}>
+                      <Text style={{ fontSize: 11, fontWeight: '700', color: theme.brandInk }}>{st.totalTurns}T</Text>
+                    </View>
                   </View>
                 </View>
                 <View style={styles.trendBar}>
@@ -649,7 +669,7 @@ export function EventsScreen({
                 </Text>
                 {desc ? (
                   <View style={[styles.effectWell, { backgroundColor: theme.surfaceElevated }]}>
-                    <Text style={{ fontSize: 11.5, color: theme.textPrimary }}>{desc}</Text>
+                    <Text style={{ fontSize: 11.5, color: theme.textPrimary, lineHeight: 16 }}>{desc}</Text>
                   </View>
                 ) : null}
               </View>

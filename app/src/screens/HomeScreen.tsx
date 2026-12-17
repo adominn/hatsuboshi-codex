@@ -3,7 +3,7 @@ import { Settings, Sparkles } from 'lucide-react-native';
 import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SwipeableBannerArt } from '../components/GakumasBannerArt';
-import { EffectBadge, GakumasSkillCardArt, IdolAvatar, PlanBadge, RarityBadge } from '../components/GakumasBadges';
+import { EffectBadge, GakumasSkillCardArt, PlanBadge, RarityBadge } from '../components/GakumasBadges';
 import { useApp } from '../context/AppContext';
 import {
   IDOL_ICONS,
@@ -139,13 +139,21 @@ export function HomeScreen({ nav }: { nav: NavigationActions }) {
           {searchResults.pIdols.map((p) => {
             const idol = idolById.get(p.idolId);
             const title = pickLangText(settings.lang, p.titleEn, p.titleJp);
+            const portraitUri = resolvePackImage(settings.hdPackBaseUrl, p.hdBasePath, p.portraitUrl);
             return (
               <Pressable
                 key={`p-${p.id}`}
                 onPress={() => nav.push({ name: 'pIdol', id: p.id })}
                 style={[styles.rowItem, { borderTopColor: theme.borderHairline }]}
               >
-                <IdolAvatar idolId={p.idolId} color={idol?.color} size={38} />
+                <Image
+                  source={{ uri: portraitUri }}
+                  placeholder={IDOL_ICONS[p.idolId]}
+                  style={[styles.miniPortrait, { borderColor: idol?.color || theme.borderHairline }]}
+                  contentFit="cover"
+                  contentPosition="top"
+                  cachePolicy="memory-disk"
+                />
                 <View style={{ flex: 1 }}>
                   <Text style={[styles.rowTitle, { color: theme.textPrimary }]} numberOfLines={1}>
                     {title}
@@ -333,12 +341,12 @@ export function HomeScreen({ nav }: { nav: NavigationActions }) {
           <Text style={[styles.secTitle, { color: theme.textPrimary }]}>Quick Launch</Text>
           <View style={styles.grid2}>
             {[
-              { title: 'PlayRun Guide', tag: 'Walkthrough', sub: 'Step-by-step run flow & screenshots', tab: 'guide' as const, subTab: 'walkthrough', bg: theme.brandTint, fg: theme.brandInk },
+              { title: '1-Run Helper', tag: 'Setup + Live', sub: 'Check deck fit & live in-run choices', tab: 'guide' as const, subTab: 'run', bg: theme.brandTint, fg: theme.brandInk },
+              { title: 'PlayRun Guide', tag: 'Walkthrough', sub: 'Step-by-step run flow & screenshots', tab: 'guide' as const, subTab: 'walkthrough', bg: theme.daTint, fg: theme.daInk },
               { title: 'Tier Rankings', tag: 'SS / S / A', sub: 'P-Idol & Support Card meta tiers', tab: 'guide' as const, subTab: 'tiers', bg: theme.voTint, fg: theme.voInk },
               { title: 'Best Builds', tag: 'Loadouts', sub: 'Best Supports, Skills & Drinks per idol', tab: 'guide' as const, subTab: 'builds', bg: theme.viTint, fg: theme.viInk },
               { title: 'Rank Calculator', tag: 'Score', sub: 'Hajime, Legend, N.I.A & H.I.F', tab: 'calc' as const, subTab: 'rank', bg: theme.lrTint, fg: theme.lr },
-              { title: 'P-Idol Dex', tag: `${P_IDOLS.length}`, sub: 'Stats, artwork, skills & True End', tab: 'dex' as const, subTab: 'pidols', bg: theme.daTint, fg: theme.daInk },
-              { title: 'Events & Banners', tag: `${BANNERS.length + EVENTS.length}`, sub: 'Current & past banners, Contest & Road', tab: 'events' as const, subTab: 'banners', bg: theme.asTint, fg: theme.asInk },
+              { title: 'Events & Road', tag: `${BANNERS.length + EVENTS.length}`, sub: 'Banners, Story Events, Contest & 14 Roads', tab: 'events' as const, subTab: 'banners', bg: theme.asTint, fg: theme.asInk },
             ].map((tile) => (
               <Pressable
                 key={tile.title}
@@ -389,7 +397,14 @@ export function HomeScreen({ nav }: { nav: NavigationActions }) {
                       })
                     }
                   >
-                    <IdolAvatar idolId={p.idolId} color={idol?.color} size={42} />
+                    <Image
+                      source={{ uri: baseUri }}
+                      placeholder={IDOL_ICONS[p.idolId]}
+                      style={[styles.miniPortrait, { borderColor: idol?.color || theme.borderHairline }]}
+                      contentFit="cover"
+                      contentPosition="top"
+                      cachePolicy="memory-disk"
+                    />
                   </Pressable>
                   <View style={{ flex: 1 }}>
                     <Text style={[styles.rowTitle, { color: theme.textPrimary }]} numberOfLines={1}>
@@ -445,4 +460,5 @@ const styles = StyleSheet.create({
   rowTitle: { fontSize: 13, fontWeight: '700' },
   rowSub: { fontSize: 11.5, marginTop: 1 },
   miniThumb: { width: 42, height: 42, borderRadius: 9, backgroundColor: '#EAE6DF' },
+  miniPortrait: { width: 40, height: 52, borderRadius: 8, borderWidth: 1.5, backgroundColor: '#EAE6DF' },
 });

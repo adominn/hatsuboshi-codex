@@ -183,9 +183,11 @@ export interface IdolRoadStage {
   stageId: number;
   idolId: number;
   name: string;
+  plan?: PlanType;
   criteria: [number, number, number];
   totalTurns: number;
   turnCounts: number[];
+  targetScore?: string;
   description: string;
   descriptionEn?: string;
   descriptionJp?: string;
@@ -243,6 +245,13 @@ export interface ChallengeItem {
   };
 }
 
+export interface GameEventChapter {
+  id: string;
+  titleEn: string;
+  titleJp: string;
+  reward?: string;
+}
+
 export interface GameEvent {
   id: string;
   status: 'current' | 'upcoming' | 'ended';
@@ -255,6 +264,9 @@ export interface GameEvent {
   bannerAsset?: string;
   hdBannerPath?: string;
   summaryEn: string;
+  chapters?: GameEventChapter[];
+  featuredIdolIds?: number[];
+  guideTips?: string[];
 }
 
 export interface GachaBanner {

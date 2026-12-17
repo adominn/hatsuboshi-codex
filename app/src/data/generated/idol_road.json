@@ -1,1 +1,2942 @@
-[{"stageId":196,"idolId":1,"name":"STAGE 1","criteria":[27,32,41],"totalTurns":12,"turnCounts":[3,4,5],"description":"","descriptionEn":"","descriptionJp":""},{"stageId":197,"idolId":1,"name":"STAGE 2","criteria":[27,32,41],"totalTurns":8,"turnCounts":[2,3,3],"description":"","descriptionEn":"","descriptionJp":""},{"stageId":198,"idolId":1,"name":"STAGE 3","criteria":[27,32,41],"totalTurns":20,"turnCounts":[6,6,8],"description":"","descriptionEn":"","descriptionJp":""},{"stageId":199,"idolId":1,"name":"STAGE 4","criteria":[27,32,41],"totalTurns":14,"turnCounts":[4,4,6],"description":"","descriptionEn":"","descriptionJp":""},{"stageId":200,"idolId":1,"name":"STAGE 5","criteria":[27,32,41],"totalTurns":10,"turnCounts":[3,3,4],"description":"","descriptionEn":"","descriptionJp":""},{"stageId":201,"idolId":1,"name":"STAGE 6","criteria":[27,32,41],"totalTurns":12,"turnCounts":[3,4,5],"description":"","descriptionEn":"","descriptionJp":""},{"stageId":202,"idolId":1,"name":"STAGE 7","criteria":[27,32,41],"totalTurns":8,"turnCounts":[2,3,3],"description":"","descriptionEn":"","descriptionJp":""},{"stageId":203,"idolId":1,"name":"STAGE 8","criteria":[27,32,41],"totalTurns":14,"turnCounts":[4,4,6],"description":"","descriptionEn":"","descriptionJp":""},{"stageId":204,"idolId":1,"name":"STAGE 9","criteria":[27,32,41],"totalTurns":16,"turnCounts":[4,5,7],"description":"","descriptionEn":"","descriptionJp":""},{"stageId":207,"idolId":1,"name":"STAGE 10","criteria":[27,32,41],"totalTurns":18,"turnCounts":[5,6,7],"description":"","descriptionEn":"","descriptionJp":""},{"stageId":208,"idolId":12,"name":"STAGE 1","criteria":[45,22,33],"totalTurns":8,"turnCounts":[4,2,2],"description":"","descriptionEn":"","descriptionJp":""},{"stageId":209,"idolId":12,"name":"STAGE 2","criteria":[45,22,33],"totalTurns":14,"turnCounts":[6,3,5],"description":"","descriptionEn":"","descriptionJp":""},{"stageId":210,"idolId":12,"name":"STAGE 3","criteria":[45,22,33],"totalTurns":12,"turnCounts":[6,3,3],"description":"","descriptionEn":"","descriptionJp":""},{"stageId":211,"idolId":12,"name":"STAGE 4","criteria":[45,22,33],"totalTurns":20,"turnCounts":[9,5,6],"description":"","descriptionEn":"","descriptionJp":""},{"stageId":212,"idolId":12,"name":"STAGE 5","criteria":[45,22,33],"totalTurns":12,"turnCounts":[6,3,3],"description":"","descriptionEn":"","descriptionJp":""},{"stageId":213,"idolId":12,"name":"STAGE 6","criteria":[45,22,33],"totalTurns":8,"turnCounts":[4,2,2],"description":"","descriptionEn":"","descriptionJp":""},{"stageId":214,"idolId":12,"name":"STAGE 7","criteria":[45,22,33],"totalTurns":16,"turnCounts":[7,4,5],"description":"","descriptionEn":"","descriptionJp":""},{"stageId":215,"idolId":12,"name":"STAGE 8","criteria":[45,22,33],"totalTurns":12,"turnCounts":[6,3,3],"description":"","descriptionEn":"","descriptionJp":""},{"stageId":216,"idolId":12,"name":"STAGE 9","criteria":[45,22,33],"totalTurns":14,"turnCounts":[6,3,5],"description":"","descriptionEn":"","descriptionJp":""},{"stageId":217,"idolId":12,"name":"STAGE 10","criteria":[45,22,33],"totalTurns":25,"turnCounts":[11,6,8],"description":"","descriptionEn":"","descriptionJp":""}]
+[
+  {
+    "stageId": 196,
+    "idolId": 1,
+    "name": "STAGE 1",
+    "criteria": [
+      27,
+      32,
+      41
+    ],
+    "totalTurns": 12,
+    "turnCounts": [
+      3,
+      4,
+      5
+    ],
+    "description": "Turn 4: If Good Condition ≥ 3T → Concentration +3/turn · Turn 7: Avoid Slump by holding ≥ 5T Good Condition.",
+    "descriptionEn": "Turn 4: If Good Condition ≥ 3T → Concentration +3/turn · Turn 7: Avoid Slump by holding ≥ 5T Good Condition.",
+    "descriptionJp": "",
+    "plan": "Sense",
+    "targetScore": "7,100+"
+  },
+  {
+    "stageId": 197,
+    "idolId": 1,
+    "name": "STAGE 2",
+    "criteria": [
+      27,
+      32,
+      41
+    ],
+    "totalTurns": 8,
+    "turnCounts": [
+      2,
+      3,
+      3
+    ],
+    "description": "Short 8-turn sprint — open with Good Condition + Extra Play cards immediately on Main Stat turns.",
+    "descriptionEn": "Short 8-turn sprint — open with Good Condition + Extra Play cards immediately on Main Stat turns.",
+    "descriptionJp": "",
+    "plan": "Sense",
+    "targetScore": "9,500+"
+  },
+  {
+    "stageId": 198,
+    "idolId": 1,
+    "name": "STAGE 3",
+    "criteria": [
+      27,
+      32,
+      41
+    ],
+    "totalTurns": 20,
+    "turnCounts": [
+      6,
+      6,
+      8
+    ],
+    "description": "Long 20-turn endurance stage — bring Stamina recovery & scaling Concentration buffs to sustain.",
+    "descriptionEn": "Long 20-turn endurance stage — bring Stamina recovery & scaling Concentration buffs to sustain.",
+    "descriptionJp": "",
+    "plan": "Sense",
+    "targetScore": "24,000+"
+  },
+  {
+    "stageId": 199,
+    "idolId": 1,
+    "name": "STAGE 4",
+    "criteria": [
+      27,
+      32,
+      41
+    ],
+    "totalTurns": 14,
+    "turnCounts": [
+      4,
+      4,
+      6
+    ],
+    "description": "Keep Good Condition active past mid-stage to trigger Param +20% Cheer bonus.",
+    "descriptionEn": "Keep Good Condition active past mid-stage to trigger Param +20% Cheer bonus.",
+    "descriptionJp": "",
+    "plan": "Sense",
+    "targetScore": "16,500+"
+  },
+  {
+    "stageId": 200,
+    "idolId": 1,
+    "name": "STAGE 5",
+    "criteria": [
+      27,
+      32,
+      41
+    ],
+    "totalTurns": 10,
+    "turnCounts": [
+      3,
+      3,
+      4
+    ],
+    "description": "10-turn burst stage — prioritize upgraded Active appeals during Main Stat turns.",
+    "descriptionEn": "10-turn burst stage — prioritize upgraded Active appeals during Main Stat turns.",
+    "descriptionJp": "",
+    "plan": "Sense",
+    "targetScore": "14,000+"
+  },
+  {
+    "stageId": 201,
+    "idolId": 1,
+    "name": "STAGE 6",
+    "criteria": [
+      27,
+      32,
+      41
+    ],
+    "totalTurns": 12,
+    "turnCounts": [
+      3,
+      4,
+      5
+    ],
+    "description": "Weave Mental buffs early then chain Active cards on the final 4 turns to trigger stage Cheer.",
+    "descriptionEn": "Weave Mental buffs early then chain Active cards on the final 4 turns to trigger stage Cheer.",
+    "descriptionJp": "",
+    "plan": "Sense",
+    "targetScore": "19,500+"
+  },
+  {
+    "stageId": 202,
+    "idolId": 1,
+    "name": "STAGE 7",
+    "criteria": [
+      27,
+      32,
+      41
+    ],
+    "totalTurns": 8,
+    "turnCounts": [
+      2,
+      3,
+      3
+    ],
+    "description": "High-tempo 8-turn stage — frontload Good Condition & Concentration on Turn 1–2.",
+    "descriptionEn": "High-tempo 8-turn stage — frontload Good Condition & Concentration on Turn 1–2.",
+    "descriptionJp": "",
+    "plan": "Sense",
+    "targetScore": "18,000+"
+  },
+  {
+    "stageId": 203,
+    "idolId": 1,
+    "name": "STAGE 8",
+    "criteria": [
+      27,
+      32,
+      41
+    ],
+    "totalTurns": 14,
+    "turnCounts": [
+      4,
+      4,
+      6
+    ],
+    "description": "Watch mid-exam Slump trouble; maintain ≥ 6T Good Condition to clear cleanly.",
+    "descriptionEn": "Watch mid-exam Slump trouble; maintain ≥ 6T Good Condition to clear cleanly.",
+    "descriptionJp": "",
+    "plan": "Sense",
+    "targetScore": "26,000+"
+  },
+  {
+    "stageId": 204,
+    "idolId": 1,
+    "name": "STAGE 9",
+    "criteria": [
+      27,
+      32,
+      41
+    ],
+    "totalTurns": 16,
+    "turnCounts": [
+      4,
+      5,
+      7
+    ],
+    "description": "Bring 2 Sub Memories with non-overlapping Rainbow skills to maximize late-stage burst.",
+    "descriptionEn": "Bring 2 Sub Memories with non-overlapping Rainbow skills to maximize late-stage burst.",
+    "descriptionJp": "",
+    "plan": "Sense",
+    "targetScore": "31,000+"
+  },
+  {
+    "stageId": 207,
+    "idolId": 1,
+    "name": "STAGE 10",
+    "criteria": [
+      27,
+      32,
+      41
+    ],
+    "totalTurns": 18,
+    "turnCounts": [
+      5,
+      6,
+      7
+    ],
+    "description": "Milestone Stage 10 (Unlocks Hajime Outfit) — Chain Mental early for Concentration, then unload Active finishers.",
+    "descriptionEn": "Milestone Stage 10 (Unlocks Hajime Outfit) — Chain Mental early for Concentration, then unload Active finishers.",
+    "descriptionJp": "",
+    "plan": "Sense",
+    "targetScore": "35,000+"
+  },
+  {
+    "stageId": 1000,
+    "idolId": 2,
+    "name": "STAGE 1",
+    "plan": "Sense",
+    "criteria": [
+      53,
+      35,
+      12
+    ],
+    "totalTurns": 12,
+    "turnCounts": [
+      6,
+      4,
+      2
+    ],
+    "targetScore": "9,200+",
+    "description": "Stack Concentration early (Turn 1–4) so every Active hit multiplies into late-stage turns.",
+    "descriptionEn": "Stack Concentration early (Turn 1–4) so every Active hit multiplies into late-stage turns.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1001,
+    "idolId": 2,
+    "name": "STAGE 2",
+    "plan": "Sense",
+    "criteria": [
+      53,
+      35,
+      12
+    ],
+    "totalTurns": 8,
+    "turnCounts": [
+      4,
+      3,
+      1
+    ],
+    "targetScore": "11,000+",
+    "description": "Fast 8-turn stage — pair 1st-Turn Hand Concentration starters with multi-hit Active appeals.",
+    "descriptionEn": "Fast 8-turn stage — pair 1st-Turn Hand Concentration starters with multi-hit Active appeals.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1002,
+    "idolId": 2,
+    "name": "STAGE 3",
+    "plan": "Sense",
+    "criteria": [
+      53,
+      35,
+      12
+    ],
+    "totalTurns": 18,
+    "turnCounts": [
+      10,
+      6,
+      2
+    ],
+    "targetScore": "25,000+",
+    "description": "Long battle — trigger Mental-to-Concentration Cheer bonuses while managing Stamina.",
+    "descriptionEn": "Long battle — trigger Mental-to-Concentration Cheer bonuses while managing Stamina.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1003,
+    "idolId": 2,
+    "name": "STAGE 4",
+    "plan": "Sense",
+    "criteria": [
+      53,
+      35,
+      12
+    ],
+    "totalTurns": 14,
+    "turnCounts": [
+      7,
+      5,
+      2
+    ],
+    "targetScore": "18,000+",
+    "description": "Maintain Concentration thresholds before mid-stage to avoid Param debuff trouble.",
+    "descriptionEn": "Maintain Concentration thresholds before mid-stage to avoid Param debuff trouble.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1004,
+    "idolId": 2,
+    "name": "STAGE 5",
+    "plan": "Sense",
+    "criteria": [
+      53,
+      35,
+      12
+    ],
+    "totalTurns": 10,
+    "turnCounts": [
+      5,
+      4,
+      1
+    ],
+    "targetScore": "15,500+",
+    "description": "10-turn burst — stack Concentration + Good Condition by Turn 4, burst on Main Stat turns.",
+    "descriptionEn": "10-turn burst — stack Concentration + Good Condition by Turn 4, burst on Main Stat turns.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1005,
+    "idolId": 2,
+    "name": "STAGE 6",
+    "plan": "Sense",
+    "criteria": [
+      53,
+      35,
+      12
+    ],
+    "totalTurns": 12,
+    "turnCounts": [
+      6,
+      4,
+      2
+    ],
+    "targetScore": "21,000+",
+    "description": "High Concentration scaling rewards multi-hit Active cards and Extra Card Play triggers.",
+    "descriptionEn": "High Concentration scaling rewards multi-hit Active cards and Extra Card Play triggers.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1006,
+    "idolId": 2,
+    "name": "STAGE 7",
+    "plan": "Sense",
+    "criteria": [
+      53,
+      35,
+      12
+    ],
+    "totalTurns": 8,
+    "turnCounts": [
+      4,
+      3,
+      1
+    ],
+    "targetScore": "19,500+",
+    "description": "Short burst sprint — open with Concentration + Good Condition, finish with rainbow appeals.",
+    "descriptionEn": "Short burst sprint — open with Concentration + Good Condition, finish with rainbow appeals.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1007,
+    "idolId": 2,
+    "name": "STAGE 8",
+    "plan": "Sense",
+    "criteria": [
+      53,
+      35,
+      12
+    ],
+    "totalTurns": 14,
+    "turnCounts": [
+      7,
+      5,
+      2
+    ],
+    "targetScore": "28,000+",
+    "description": "Use Deck Reserve order & Main+Sub Memory pairing to guarantee key Concentration enablers.",
+    "descriptionEn": "Use Deck Reserve order & Main+Sub Memory pairing to guarantee key Concentration enablers.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1008,
+    "idolId": 2,
+    "name": "STAGE 9",
+    "plan": "Sense",
+    "criteria": [
+      53,
+      35,
+      12
+    ],
+    "totalTurns": 16,
+    "turnCounts": [
+      8,
+      6,
+      2
+    ],
+    "targetScore": "33,000+",
+    "description": "2 Sub Memory slots available — stack Concentration multiplier P-Items & upgraded Active cards.",
+    "descriptionEn": "2 Sub Memory slots available — stack Concentration multiplier P-Items & upgraded Active cards.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1009,
+    "idolId": 2,
+    "name": "STAGE 10",
+    "plan": "Sense",
+    "criteria": [
+      53,
+      35,
+      12
+    ],
+    "totalTurns": 18,
+    "turnCounts": [
+      10,
+      6,
+      2
+    ],
+    "targetScore": "37,500+",
+    "description": "Milestone Stage 10 (Unlocks Hajime Outfit) — Build Concentration stack via Mental cards, then unleash multi-hit burst.",
+    "descriptionEn": "Milestone Stage 10 (Unlocks Hajime Outfit) — Build Concentration stack via Mental cards, then unleash multi-hit burst.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1010,
+    "idolId": 3,
+    "name": "STAGE 1",
+    "plan": "Logic",
+    "criteria": [
+      12,
+      39,
+      49
+    ],
+    "totalTurns": 12,
+    "turnCounts": [
+      1,
+      5,
+      6
+    ],
+    "targetScore": "11,000+",
+    "description": "Stack Good Impression every turn from Turn 1 — let turn-end Impression ticks snowball.",
+    "descriptionEn": "Stack Good Impression every turn from Turn 1 — let turn-end Impression ticks snowball.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1011,
+    "idolId": 3,
+    "name": "STAGE 2",
+    "plan": "Logic",
+    "criteria": [
+      12,
+      39,
+      49
+    ],
+    "totalTurns": 10,
+    "turnCounts": [
+      1,
+      4,
+      5
+    ],
+    "targetScore": "13,000+",
+    "description": "Focus purely on Good Impression stacking & Impression-% appeals (avoid diluting with Motivation).",
+    "descriptionEn": "Focus purely on Good Impression stacking & Impression-% appeals (avoid diluting with Motivation).",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1012,
+    "idolId": 3,
+    "name": "STAGE 3",
+    "plan": "Logic",
+    "criteria": [
+      12,
+      39,
+      49
+    ],
+    "totalTurns": 18,
+    "turnCounts": [
+      2,
+      7,
+      9
+    ],
+    "targetScore": "28,000+",
+    "description": "Long 18-turn stage — Impression snowballs massively; bring Stamina/Shield sustain for late turns.",
+    "descriptionEn": "Long 18-turn stage — Impression snowballs massively; bring Stamina/Shield sustain for late turns.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1013,
+    "idolId": 3,
+    "name": "STAGE 4",
+    "plan": "Logic",
+    "criteria": [
+      12,
+      39,
+      49
+    ],
+    "totalTurns": 14,
+    "turnCounts": [
+      2,
+      5,
+      7
+    ],
+    "targetScore": "20,000+",
+    "description": "Hit mid-stage Good Impression threshold to trigger Cheer boost (+Impression per turn).",
+    "descriptionEn": "Hit mid-stage Good Impression threshold to trigger Cheer boost (+Impression per turn).",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1014,
+    "idolId": 3,
+    "name": "STAGE 5",
+    "plan": "Logic",
+    "criteria": [
+      12,
+      39,
+      49
+    ],
+    "totalTurns": 10,
+    "turnCounts": [
+      1,
+      4,
+      5
+    ],
+    "targetScore": "17,000+",
+    "description": "Prioritize Extra Card Play + Impression-scaling burst appeals on closing Main Stat turns.",
+    "descriptionEn": "Prioritize Extra Card Play + Impression-scaling burst appeals on closing Main Stat turns.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1015,
+    "idolId": 3,
+    "name": "STAGE 6",
+    "plan": "Logic",
+    "criteria": [
+      12,
+      39,
+      49
+    ],
+    "totalTurns": 12,
+    "turnCounts": [
+      1,
+      5,
+      6
+    ],
+    "targetScore": "23,000+",
+    "description": "Pair Main + Sub Memories with non-duplicate Impression finishers to avoid card drop.",
+    "descriptionEn": "Pair Main + Sub Memories with non-duplicate Impression finishers to avoid card drop.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1016,
+    "idolId": 3,
+    "name": "STAGE 7",
+    "plan": "Logic",
+    "criteria": [
+      12,
+      39,
+      49
+    ],
+    "totalTurns": 8,
+    "turnCounts": [
+      1,
+      3,
+      4
+    ],
+    "targetScore": "18,500+",
+    "description": "Fast 8-turn stage — burst early with high-stack Impression cards & Extra Card Play.",
+    "descriptionEn": "Fast 8-turn stage — burst early with high-stack Impression cards & Extra Card Play.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1017,
+    "idolId": 3,
+    "name": "STAGE 8",
+    "plan": "Logic",
+    "criteria": [
+      12,
+      39,
+      49
+    ],
+    "totalTurns": 14,
+    "turnCounts": [
+      2,
+      5,
+      7
+    ],
+    "targetScore": "29,000+",
+    "description": "Watch trouble turns that punish low Impression; stack aggressively in Turns 1–5.",
+    "descriptionEn": "Watch trouble turns that punish low Impression; stack aggressively in Turns 1–5.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1018,
+    "idolId": 3,
+    "name": "STAGE 9",
+    "plan": "Logic",
+    "criteria": [
+      12,
+      39,
+      49
+    ],
+    "totalTurns": 16,
+    "turnCounts": [
+      2,
+      6,
+      8
+    ],
+    "targetScore": "34,000+",
+    "description": "2 Sub Memories — stack Impression-amplifying P-Items and closing-turn scaling appeals.",
+    "descriptionEn": "2 Sub Memories — stack Impression-amplifying P-Items and closing-turn scaling appeals.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1019,
+    "idolId": 3,
+    "name": "STAGE 10",
+    "plan": "Logic",
+    "criteria": [
+      12,
+      39,
+      49
+    ],
+    "totalTurns": 18,
+    "turnCounts": [
+      2,
+      7,
+      9
+    ],
+    "targetScore": "40,000+",
+    "description": "Milestone Stage 10 (Unlocks Hajime Outfit) — Maintain high Impression stack and chain scaling burst on Main Stat turns.",
+    "descriptionEn": "Milestone Stage 10 (Unlocks Hajime Outfit) — Maintain high Impression stack and chain scaling burst on Main Stat turns.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1020,
+    "idolId": 4,
+    "name": "STAGE 1",
+    "plan": "Sense",
+    "criteria": [
+      48,
+      12,
+      40
+    ],
+    "totalTurns": 12,
+    "turnCounts": [
+      6,
+      1,
+      5
+    ],
+    "targetScore": "7,100+",
+    "description": "Turn 4: If Good Condition ≥ 3T → Concentration +3/turn · Turn 7: Avoid Slump by holding ≥ 5T Good Condition.",
+    "descriptionEn": "Turn 4: If Good Condition ≥ 3T → Concentration +3/turn · Turn 7: Avoid Slump by holding ≥ 5T Good Condition.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1021,
+    "idolId": 4,
+    "name": "STAGE 2",
+    "plan": "Sense",
+    "criteria": [
+      48,
+      12,
+      40
+    ],
+    "totalTurns": 8,
+    "turnCounts": [
+      4,
+      1,
+      3
+    ],
+    "targetScore": "9,500+",
+    "description": "Short 8-turn sprint — open with Good Condition + Extra Play cards immediately on Main Stat turns.",
+    "descriptionEn": "Short 8-turn sprint — open with Good Condition + Extra Play cards immediately on Main Stat turns.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1022,
+    "idolId": 4,
+    "name": "STAGE 3",
+    "plan": "Sense",
+    "criteria": [
+      48,
+      12,
+      40
+    ],
+    "totalTurns": 20,
+    "turnCounts": [
+      10,
+      2,
+      8
+    ],
+    "targetScore": "24,000+",
+    "description": "Long 20-turn endurance stage — bring Stamina recovery & scaling Concentration buffs to sustain.",
+    "descriptionEn": "Long 20-turn endurance stage — bring Stamina recovery & scaling Concentration buffs to sustain.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1023,
+    "idolId": 4,
+    "name": "STAGE 4",
+    "plan": "Sense",
+    "criteria": [
+      48,
+      12,
+      40
+    ],
+    "totalTurns": 14,
+    "turnCounts": [
+      7,
+      2,
+      5
+    ],
+    "targetScore": "16,500+",
+    "description": "Keep Good Condition active past mid-stage to trigger Param +20% Cheer bonus.",
+    "descriptionEn": "Keep Good Condition active past mid-stage to trigger Param +20% Cheer bonus.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1024,
+    "idolId": 4,
+    "name": "STAGE 5",
+    "plan": "Sense",
+    "criteria": [
+      48,
+      12,
+      40
+    ],
+    "totalTurns": 10,
+    "turnCounts": [
+      5,
+      1,
+      4
+    ],
+    "targetScore": "14,000+",
+    "description": "10-turn burst stage — prioritize upgraded Active appeals during Main Stat turns.",
+    "descriptionEn": "10-turn burst stage — prioritize upgraded Active appeals during Main Stat turns.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1025,
+    "idolId": 4,
+    "name": "STAGE 6",
+    "plan": "Sense",
+    "criteria": [
+      48,
+      12,
+      40
+    ],
+    "totalTurns": 12,
+    "turnCounts": [
+      6,
+      1,
+      5
+    ],
+    "targetScore": "19,500+",
+    "description": "Weave Mental buffs early then chain Active cards on the final 4 turns to trigger stage Cheer.",
+    "descriptionEn": "Weave Mental buffs early then chain Active cards on the final 4 turns to trigger stage Cheer.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1026,
+    "idolId": 4,
+    "name": "STAGE 7",
+    "plan": "Sense",
+    "criteria": [
+      48,
+      12,
+      40
+    ],
+    "totalTurns": 8,
+    "turnCounts": [
+      4,
+      1,
+      3
+    ],
+    "targetScore": "18,000+",
+    "description": "High-tempo 8-turn stage — frontload Good Condition & Concentration on Turn 1–2.",
+    "descriptionEn": "High-tempo 8-turn stage — frontload Good Condition & Concentration on Turn 1–2.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1027,
+    "idolId": 4,
+    "name": "STAGE 8",
+    "plan": "Sense",
+    "criteria": [
+      48,
+      12,
+      40
+    ],
+    "totalTurns": 14,
+    "turnCounts": [
+      7,
+      2,
+      5
+    ],
+    "targetScore": "26,000+",
+    "description": "Watch mid-exam Slump trouble; maintain ≥ 6T Good Condition to clear cleanly.",
+    "descriptionEn": "Watch mid-exam Slump trouble; maintain ≥ 6T Good Condition to clear cleanly.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1028,
+    "idolId": 4,
+    "name": "STAGE 9",
+    "plan": "Sense",
+    "criteria": [
+      48,
+      12,
+      40
+    ],
+    "totalTurns": 16,
+    "turnCounts": [
+      8,
+      2,
+      6
+    ],
+    "targetScore": "31,000+",
+    "description": "Bring 2 Sub Memories with non-overlapping Rainbow skills to maximize late-stage burst.",
+    "descriptionEn": "Bring 2 Sub Memories with non-overlapping Rainbow skills to maximize late-stage burst.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1029,
+    "idolId": 4,
+    "name": "STAGE 10",
+    "plan": "Sense",
+    "criteria": [
+      48,
+      12,
+      40
+    ],
+    "totalTurns": 18,
+    "turnCounts": [
+      9,
+      2,
+      7
+    ],
+    "targetScore": "35,000+",
+    "description": "Milestone Stage 10 (Unlocks Hajime Outfit) — Chain Mental early for Concentration, then unload Active finishers.",
+    "descriptionEn": "Milestone Stage 10 (Unlocks Hajime Outfit) — Chain Mental early for Concentration, then unload Active finishers.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1030,
+    "idolId": 5,
+    "name": "STAGE 1",
+    "plan": "Logic",
+    "criteria": [
+      29,
+      34,
+      37
+    ],
+    "totalTurns": 12,
+    "turnCounts": [
+      3,
+      4,
+      5
+    ],
+    "targetScore": "11,000+",
+    "description": "Stack Good Impression every turn from Turn 1 — let turn-end Impression ticks snowball.",
+    "descriptionEn": "Stack Good Impression every turn from Turn 1 — let turn-end Impression ticks snowball.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1031,
+    "idolId": 5,
+    "name": "STAGE 2",
+    "plan": "Logic",
+    "criteria": [
+      29,
+      34,
+      37
+    ],
+    "totalTurns": 10,
+    "turnCounts": [
+      3,
+      3,
+      4
+    ],
+    "targetScore": "13,000+",
+    "description": "Focus purely on Good Impression stacking & Impression-% appeals (avoid diluting with Motivation).",
+    "descriptionEn": "Focus purely on Good Impression stacking & Impression-% appeals (avoid diluting with Motivation).",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1032,
+    "idolId": 5,
+    "name": "STAGE 3",
+    "plan": "Logic",
+    "criteria": [
+      29,
+      34,
+      37
+    ],
+    "totalTurns": 18,
+    "turnCounts": [
+      5,
+      6,
+      7
+    ],
+    "targetScore": "28,000+",
+    "description": "Long 18-turn stage — Impression snowballs massively; bring Stamina/Shield sustain for late turns.",
+    "descriptionEn": "Long 18-turn stage — Impression snowballs massively; bring Stamina/Shield sustain for late turns.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1033,
+    "idolId": 5,
+    "name": "STAGE 4",
+    "plan": "Logic",
+    "criteria": [
+      29,
+      34,
+      37
+    ],
+    "totalTurns": 14,
+    "turnCounts": [
+      4,
+      5,
+      5
+    ],
+    "targetScore": "20,000+",
+    "description": "Hit mid-stage Good Impression threshold to trigger Cheer boost (+Impression per turn).",
+    "descriptionEn": "Hit mid-stage Good Impression threshold to trigger Cheer boost (+Impression per turn).",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1034,
+    "idolId": 5,
+    "name": "STAGE 5",
+    "plan": "Logic",
+    "criteria": [
+      29,
+      34,
+      37
+    ],
+    "totalTurns": 10,
+    "turnCounts": [
+      3,
+      3,
+      4
+    ],
+    "targetScore": "17,000+",
+    "description": "Prioritize Extra Card Play + Impression-scaling burst appeals on closing Main Stat turns.",
+    "descriptionEn": "Prioritize Extra Card Play + Impression-scaling burst appeals on closing Main Stat turns.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1035,
+    "idolId": 5,
+    "name": "STAGE 6",
+    "plan": "Logic",
+    "criteria": [
+      29,
+      34,
+      37
+    ],
+    "totalTurns": 12,
+    "turnCounts": [
+      3,
+      4,
+      5
+    ],
+    "targetScore": "23,000+",
+    "description": "Pair Main + Sub Memories with non-duplicate Impression finishers to avoid card drop.",
+    "descriptionEn": "Pair Main + Sub Memories with non-duplicate Impression finishers to avoid card drop.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1036,
+    "idolId": 5,
+    "name": "STAGE 7",
+    "plan": "Logic",
+    "criteria": [
+      29,
+      34,
+      37
+    ],
+    "totalTurns": 8,
+    "turnCounts": [
+      2,
+      3,
+      3
+    ],
+    "targetScore": "18,500+",
+    "description": "Fast 8-turn stage — burst early with high-stack Impression cards & Extra Card Play.",
+    "descriptionEn": "Fast 8-turn stage — burst early with high-stack Impression cards & Extra Card Play.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1037,
+    "idolId": 5,
+    "name": "STAGE 8",
+    "plan": "Logic",
+    "criteria": [
+      29,
+      34,
+      37
+    ],
+    "totalTurns": 14,
+    "turnCounts": [
+      4,
+      5,
+      5
+    ],
+    "targetScore": "29,000+",
+    "description": "Watch trouble turns that punish low Impression; stack aggressively in Turns 1–5.",
+    "descriptionEn": "Watch trouble turns that punish low Impression; stack aggressively in Turns 1–5.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1038,
+    "idolId": 5,
+    "name": "STAGE 9",
+    "plan": "Logic",
+    "criteria": [
+      29,
+      34,
+      37
+    ],
+    "totalTurns": 16,
+    "turnCounts": [
+      5,
+      5,
+      6
+    ],
+    "targetScore": "34,000+",
+    "description": "2 Sub Memories — stack Impression-amplifying P-Items and closing-turn scaling appeals.",
+    "descriptionEn": "2 Sub Memories — stack Impression-amplifying P-Items and closing-turn scaling appeals.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1039,
+    "idolId": 5,
+    "name": "STAGE 10",
+    "plan": "Logic",
+    "criteria": [
+      29,
+      34,
+      37
+    ],
+    "totalTurns": 18,
+    "turnCounts": [
+      5,
+      6,
+      7
+    ],
+    "targetScore": "40,000+",
+    "description": "Milestone Stage 10 (Unlocks Hajime Outfit) — Maintain high Impression stack and chain scaling burst on Main Stat turns.",
+    "descriptionEn": "Milestone Stage 10 (Unlocks Hajime Outfit) — Maintain high Impression stack and chain scaling burst on Main Stat turns.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1040,
+    "idolId": 6,
+    "name": "STAGE 1",
+    "plan": "Logic",
+    "criteria": [
+      19,
+      45,
+      36
+    ],
+    "totalTurns": 12,
+    "turnCounts": [
+      2,
+      5,
+      5
+    ],
+    "targetScore": "11,000+",
+    "description": "Stack Good Impression every turn from Turn 1 — let turn-end Impression ticks snowball.",
+    "descriptionEn": "Stack Good Impression every turn from Turn 1 — let turn-end Impression ticks snowball.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1041,
+    "idolId": 6,
+    "name": "STAGE 2",
+    "plan": "Logic",
+    "criteria": [
+      19,
+      45,
+      36
+    ],
+    "totalTurns": 10,
+    "turnCounts": [
+      2,
+      4,
+      4
+    ],
+    "targetScore": "13,000+",
+    "description": "Focus purely on Good Impression stacking & Impression-% appeals (avoid diluting with Motivation).",
+    "descriptionEn": "Focus purely on Good Impression stacking & Impression-% appeals (avoid diluting with Motivation).",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1042,
+    "idolId": 6,
+    "name": "STAGE 3",
+    "plan": "Logic",
+    "criteria": [
+      19,
+      45,
+      36
+    ],
+    "totalTurns": 18,
+    "turnCounts": [
+      3,
+      8,
+      7
+    ],
+    "targetScore": "28,000+",
+    "description": "Long 18-turn stage — Impression snowballs massively; bring Stamina/Shield sustain for late turns.",
+    "descriptionEn": "Long 18-turn stage — Impression snowballs massively; bring Stamina/Shield sustain for late turns.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1043,
+    "idolId": 6,
+    "name": "STAGE 4",
+    "plan": "Logic",
+    "criteria": [
+      19,
+      45,
+      36
+    ],
+    "totalTurns": 14,
+    "turnCounts": [
+      3,
+      6,
+      5
+    ],
+    "targetScore": "20,000+",
+    "description": "Hit mid-stage Good Impression threshold to trigger Cheer boost (+Impression per turn).",
+    "descriptionEn": "Hit mid-stage Good Impression threshold to trigger Cheer boost (+Impression per turn).",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1044,
+    "idolId": 6,
+    "name": "STAGE 5",
+    "plan": "Logic",
+    "criteria": [
+      19,
+      45,
+      36
+    ],
+    "totalTurns": 10,
+    "turnCounts": [
+      2,
+      4,
+      4
+    ],
+    "targetScore": "17,000+",
+    "description": "Prioritize Extra Card Play + Impression-scaling burst appeals on closing Main Stat turns.",
+    "descriptionEn": "Prioritize Extra Card Play + Impression-scaling burst appeals on closing Main Stat turns.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1045,
+    "idolId": 6,
+    "name": "STAGE 6",
+    "plan": "Logic",
+    "criteria": [
+      19,
+      45,
+      36
+    ],
+    "totalTurns": 12,
+    "turnCounts": [
+      2,
+      5,
+      5
+    ],
+    "targetScore": "23,000+",
+    "description": "Pair Main + Sub Memories with non-duplicate Impression finishers to avoid card drop.",
+    "descriptionEn": "Pair Main + Sub Memories with non-duplicate Impression finishers to avoid card drop.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1046,
+    "idolId": 6,
+    "name": "STAGE 7",
+    "plan": "Logic",
+    "criteria": [
+      19,
+      45,
+      36
+    ],
+    "totalTurns": 8,
+    "turnCounts": [
+      2,
+      4,
+      2
+    ],
+    "targetScore": "18,500+",
+    "description": "Fast 8-turn stage — burst early with high-stack Impression cards & Extra Card Play.",
+    "descriptionEn": "Fast 8-turn stage — burst early with high-stack Impression cards & Extra Card Play.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1047,
+    "idolId": 6,
+    "name": "STAGE 8",
+    "plan": "Logic",
+    "criteria": [
+      19,
+      45,
+      36
+    ],
+    "totalTurns": 14,
+    "turnCounts": [
+      3,
+      6,
+      5
+    ],
+    "targetScore": "29,000+",
+    "description": "Watch trouble turns that punish low Impression; stack aggressively in Turns 1–5.",
+    "descriptionEn": "Watch trouble turns that punish low Impression; stack aggressively in Turns 1–5.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1048,
+    "idolId": 6,
+    "name": "STAGE 9",
+    "plan": "Logic",
+    "criteria": [
+      19,
+      45,
+      36
+    ],
+    "totalTurns": 16,
+    "turnCounts": [
+      3,
+      7,
+      6
+    ],
+    "targetScore": "34,000+",
+    "description": "2 Sub Memories — stack Impression-amplifying P-Items and closing-turn scaling appeals.",
+    "descriptionEn": "2 Sub Memories — stack Impression-amplifying P-Items and closing-turn scaling appeals.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1049,
+    "idolId": 6,
+    "name": "STAGE 10",
+    "plan": "Logic",
+    "criteria": [
+      19,
+      45,
+      36
+    ],
+    "totalTurns": 18,
+    "turnCounts": [
+      3,
+      8,
+      7
+    ],
+    "targetScore": "40,000+",
+    "description": "Milestone Stage 10 (Unlocks Hajime Outfit) — Maintain high Impression stack and chain scaling burst on Main Stat turns.",
+    "descriptionEn": "Milestone Stage 10 (Unlocks Hajime Outfit) — Maintain high Impression stack and chain scaling burst on Main Stat turns.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1050,
+    "idolId": 7,
+    "name": "STAGE 1",
+    "plan": "Sense",
+    "criteria": [
+      18,
+      42,
+      40
+    ],
+    "totalTurns": 12,
+    "turnCounts": [
+      2,
+      5,
+      5
+    ],
+    "targetScore": "9,200+",
+    "description": "Stack Concentration early (Turn 1–4) so every Active hit multiplies into late-stage turns.",
+    "descriptionEn": "Stack Concentration early (Turn 1–4) so every Active hit multiplies into late-stage turns.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1051,
+    "idolId": 7,
+    "name": "STAGE 2",
+    "plan": "Sense",
+    "criteria": [
+      18,
+      42,
+      40
+    ],
+    "totalTurns": 8,
+    "turnCounts": [
+      1,
+      3,
+      4
+    ],
+    "targetScore": "11,000+",
+    "description": "Fast 8-turn stage — pair 1st-Turn Hand Concentration starters with multi-hit Active appeals.",
+    "descriptionEn": "Fast 8-turn stage — pair 1st-Turn Hand Concentration starters with multi-hit Active appeals.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1052,
+    "idolId": 7,
+    "name": "STAGE 3",
+    "plan": "Sense",
+    "criteria": [
+      18,
+      42,
+      40
+    ],
+    "totalTurns": 18,
+    "turnCounts": [
+      3,
+      8,
+      7
+    ],
+    "targetScore": "25,000+",
+    "description": "Long battle — trigger Mental-to-Concentration Cheer bonuses while managing Stamina.",
+    "descriptionEn": "Long battle — trigger Mental-to-Concentration Cheer bonuses while managing Stamina.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1053,
+    "idolId": 7,
+    "name": "STAGE 4",
+    "plan": "Sense",
+    "criteria": [
+      18,
+      42,
+      40
+    ],
+    "totalTurns": 14,
+    "turnCounts": [
+      3,
+      6,
+      5
+    ],
+    "targetScore": "18,000+",
+    "description": "Maintain Concentration thresholds before mid-stage to avoid Param debuff trouble.",
+    "descriptionEn": "Maintain Concentration thresholds before mid-stage to avoid Param debuff trouble.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1054,
+    "idolId": 7,
+    "name": "STAGE 5",
+    "plan": "Sense",
+    "criteria": [
+      18,
+      42,
+      40
+    ],
+    "totalTurns": 10,
+    "turnCounts": [
+      2,
+      4,
+      4
+    ],
+    "targetScore": "15,500+",
+    "description": "10-turn burst — stack Concentration + Good Condition by Turn 4, burst on Main Stat turns.",
+    "descriptionEn": "10-turn burst — stack Concentration + Good Condition by Turn 4, burst on Main Stat turns.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1055,
+    "idolId": 7,
+    "name": "STAGE 6",
+    "plan": "Sense",
+    "criteria": [
+      18,
+      42,
+      40
+    ],
+    "totalTurns": 12,
+    "turnCounts": [
+      2,
+      5,
+      5
+    ],
+    "targetScore": "21,000+",
+    "description": "High Concentration scaling rewards multi-hit Active cards and Extra Card Play triggers.",
+    "descriptionEn": "High Concentration scaling rewards multi-hit Active cards and Extra Card Play triggers.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1056,
+    "idolId": 7,
+    "name": "STAGE 7",
+    "plan": "Sense",
+    "criteria": [
+      18,
+      42,
+      40
+    ],
+    "totalTurns": 8,
+    "turnCounts": [
+      1,
+      3,
+      4
+    ],
+    "targetScore": "19,500+",
+    "description": "Short burst sprint — open with Concentration + Good Condition, finish with rainbow appeals.",
+    "descriptionEn": "Short burst sprint — open with Concentration + Good Condition, finish with rainbow appeals.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1057,
+    "idolId": 7,
+    "name": "STAGE 8",
+    "plan": "Sense",
+    "criteria": [
+      18,
+      42,
+      40
+    ],
+    "totalTurns": 14,
+    "turnCounts": [
+      3,
+      6,
+      5
+    ],
+    "targetScore": "28,000+",
+    "description": "Use Deck Reserve order & Main+Sub Memory pairing to guarantee key Concentration enablers.",
+    "descriptionEn": "Use Deck Reserve order & Main+Sub Memory pairing to guarantee key Concentration enablers.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1058,
+    "idolId": 7,
+    "name": "STAGE 9",
+    "plan": "Sense",
+    "criteria": [
+      18,
+      42,
+      40
+    ],
+    "totalTurns": 16,
+    "turnCounts": [
+      3,
+      7,
+      6
+    ],
+    "targetScore": "33,000+",
+    "description": "2 Sub Memory slots available — stack Concentration multiplier P-Items & upgraded Active cards.",
+    "descriptionEn": "2 Sub Memory slots available — stack Concentration multiplier P-Items & upgraded Active cards.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1059,
+    "idolId": 7,
+    "name": "STAGE 10",
+    "plan": "Sense",
+    "criteria": [
+      18,
+      42,
+      40
+    ],
+    "totalTurns": 18,
+    "turnCounts": [
+      3,
+      8,
+      7
+    ],
+    "targetScore": "37,500+",
+    "description": "Milestone Stage 10 (Unlocks Hajime Outfit) — Build Concentration stack via Mental cards, then unleash multi-hit burst.",
+    "descriptionEn": "Milestone Stage 10 (Unlocks Hajime Outfit) — Build Concentration stack via Mental cards, then unleash multi-hit burst.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1060,
+    "idolId": 8,
+    "name": "STAGE 1",
+    "plan": "Logic",
+    "criteria": [
+      45,
+      36,
+      19
+    ],
+    "totalTurns": 8,
+    "turnCounts": [
+      4,
+      3,
+      1
+    ],
+    "targetScore": "8,500+",
+    "description": "Stack Motivation + Shield rapidly in Turns 1–4, then fire Shield-% burst appeals.",
+    "descriptionEn": "Stack Motivation + Shield rapidly in Turns 1–4, then fire Shield-% burst appeals.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1061,
+    "idolId": 8,
+    "name": "STAGE 2",
+    "plan": "Logic",
+    "criteria": [
+      45,
+      36,
+      19
+    ],
+    "totalTurns": 14,
+    "turnCounts": [
+      6,
+      5,
+      3
+    ],
+    "targetScore": "16,000+",
+    "description": "Build huge Shield reserves on off-stat turns; avoid spending Shield before Main Stat burst.",
+    "descriptionEn": "Build huge Shield reserves on off-stat turns; avoid spending Shield before Main Stat burst.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1062,
+    "idolId": 8,
+    "name": "STAGE 3",
+    "plan": "Logic",
+    "criteria": [
+      45,
+      36,
+      19
+    ],
+    "totalTurns": 16,
+    "turnCounts": [
+      7,
+      6,
+      3
+    ],
+    "targetScore": "24,000+",
+    "description": "Long Motivation stage — Shield snowballs safely while absorbing Stamina costs.",
+    "descriptionEn": "Long Motivation stage — Shield snowballs safely while absorbing Stamina costs.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1063,
+    "idolId": 8,
+    "name": "STAGE 4",
+    "plan": "Logic",
+    "criteria": [
+      45,
+      36,
+      19
+    ],
+    "totalTurns": 12,
+    "turnCounts": [
+      5,
+      4,
+      3
+    ],
+    "targetScore": "18,000+",
+    "description": "Hit Motivation stack milestone early to trigger stage Cheer (+Shield & Param boost).",
+    "descriptionEn": "Hit Motivation stack milestone early to trigger stage Cheer (+Shield & Param boost).",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1064,
+    "idolId": 8,
+    "name": "STAGE 5",
+    "plan": "Logic",
+    "criteria": [
+      45,
+      36,
+      19
+    ],
+    "totalTurns": 10,
+    "turnCounts": [
+      4,
+      4,
+      2
+    ],
+    "targetScore": "16,500+",
+    "description": "10-turn burst — pair Motivation starters with double Shield-scaling finishers.",
+    "descriptionEn": "10-turn burst — pair Motivation starters with double Shield-scaling finishers.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1065,
+    "idolId": 8,
+    "name": "STAGE 6",
+    "plan": "Logic",
+    "criteria": [
+      45,
+      36,
+      19
+    ],
+    "totalTurns": 14,
+    "turnCounts": [
+      6,
+      5,
+      3
+    ],
+    "targetScore": "22,000+",
+    "description": "Combine Main + Sub Memories from same idol/Plan for dual Signature Motivation items.",
+    "descriptionEn": "Combine Main + Sub Memories from same idol/Plan for dual Signature Motivation items.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1066,
+    "idolId": 8,
+    "name": "STAGE 7",
+    "plan": "Logic",
+    "criteria": [
+      45,
+      36,
+      19
+    ],
+    "totalTurns": 8,
+    "turnCounts": [
+      4,
+      3,
+      1
+    ],
+    "targetScore": "17,500+",
+    "description": "Fast 8-turn sprint — open with high-Motivation Mental cards, cash out Shield on Turns 6–8.",
+    "descriptionEn": "Fast 8-turn sprint — open with high-Motivation Mental cards, cash out Shield on Turns 6–8.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1067,
+    "idolId": 8,
+    "name": "STAGE 8",
+    "plan": "Logic",
+    "criteria": [
+      45,
+      36,
+      19
+    ],
+    "totalTurns": 16,
+    "turnCounts": [
+      7,
+      6,
+      3
+    ],
+    "targetScore": "28,000+",
+    "description": "Avoid trouble turns that nullify Shield by banking Motivation & bursting around the debuff.",
+    "descriptionEn": "Avoid trouble turns that nullify Shield by banking Motivation & bursting around the debuff.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1068,
+    "idolId": 8,
+    "name": "STAGE 9",
+    "plan": "Logic",
+    "criteria": [
+      45,
+      36,
+      19
+    ],
+    "totalTurns": 16,
+    "turnCounts": [
+      7,
+      6,
+      3
+    ],
+    "targetScore": "33,000+",
+    "description": "2 Sub Memories — maximize Shield gain & Shield-consuming rainbow appeals on final turns.",
+    "descriptionEn": "2 Sub Memories — maximize Shield gain & Shield-consuming rainbow appeals on final turns.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1069,
+    "idolId": 8,
+    "name": "STAGE 10",
+    "plan": "Logic",
+    "criteria": [
+      45,
+      36,
+      19
+    ],
+    "totalTurns": 18,
+    "turnCounts": [
+      8,
+      6,
+      4
+    ],
+    "targetScore": "38,000+",
+    "description": "Milestone Stage 10 (Unlocks Hajime Outfit) — Stack Motivation & Shield cleanly, then unload back-to-back burst.",
+    "descriptionEn": "Milestone Stage 10 (Unlocks Hajime Outfit) — Stack Motivation & Shield cleanly, then unload back-to-back burst.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1070,
+    "idolId": 9,
+    "name": "STAGE 1",
+    "plan": "Sense",
+    "criteria": [
+      22,
+      37,
+      41
+    ],
+    "totalTurns": 12,
+    "turnCounts": [
+      3,
+      4,
+      5
+    ],
+    "targetScore": "7,100+",
+    "description": "Turn 4: If Good Condition ≥ 3T → Concentration +3/turn · Turn 7: Avoid Slump by holding ≥ 5T Good Condition.",
+    "descriptionEn": "Turn 4: If Good Condition ≥ 3T → Concentration +3/turn · Turn 7: Avoid Slump by holding ≥ 5T Good Condition.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1071,
+    "idolId": 9,
+    "name": "STAGE 2",
+    "plan": "Sense",
+    "criteria": [
+      22,
+      37,
+      41
+    ],
+    "totalTurns": 8,
+    "turnCounts": [
+      2,
+      3,
+      3
+    ],
+    "targetScore": "9,500+",
+    "description": "Short 8-turn sprint — open with Good Condition + Extra Play cards immediately on Main Stat turns.",
+    "descriptionEn": "Short 8-turn sprint — open with Good Condition + Extra Play cards immediately on Main Stat turns.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1072,
+    "idolId": 9,
+    "name": "STAGE 3",
+    "plan": "Sense",
+    "criteria": [
+      22,
+      37,
+      41
+    ],
+    "totalTurns": 20,
+    "turnCounts": [
+      4,
+      7,
+      9
+    ],
+    "targetScore": "24,000+",
+    "description": "Long 20-turn endurance stage — bring Stamina recovery & scaling Concentration buffs to sustain.",
+    "descriptionEn": "Long 20-turn endurance stage — bring Stamina recovery & scaling Concentration buffs to sustain.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1073,
+    "idolId": 9,
+    "name": "STAGE 4",
+    "plan": "Sense",
+    "criteria": [
+      22,
+      37,
+      41
+    ],
+    "totalTurns": 14,
+    "turnCounts": [
+      3,
+      5,
+      6
+    ],
+    "targetScore": "16,500+",
+    "description": "Keep Good Condition active past mid-stage to trigger Param +20% Cheer bonus.",
+    "descriptionEn": "Keep Good Condition active past mid-stage to trigger Param +20% Cheer bonus.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1074,
+    "idolId": 9,
+    "name": "STAGE 5",
+    "plan": "Sense",
+    "criteria": [
+      22,
+      37,
+      41
+    ],
+    "totalTurns": 10,
+    "turnCounts": [
+      2,
+      4,
+      4
+    ],
+    "targetScore": "14,000+",
+    "description": "10-turn burst stage — prioritize upgraded Active appeals during Main Stat turns.",
+    "descriptionEn": "10-turn burst stage — prioritize upgraded Active appeals during Main Stat turns.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1075,
+    "idolId": 9,
+    "name": "STAGE 6",
+    "plan": "Sense",
+    "criteria": [
+      22,
+      37,
+      41
+    ],
+    "totalTurns": 12,
+    "turnCounts": [
+      3,
+      4,
+      5
+    ],
+    "targetScore": "19,500+",
+    "description": "Weave Mental buffs early then chain Active cards on the final 4 turns to trigger stage Cheer.",
+    "descriptionEn": "Weave Mental buffs early then chain Active cards on the final 4 turns to trigger stage Cheer.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1076,
+    "idolId": 9,
+    "name": "STAGE 7",
+    "plan": "Sense",
+    "criteria": [
+      22,
+      37,
+      41
+    ],
+    "totalTurns": 8,
+    "turnCounts": [
+      2,
+      3,
+      3
+    ],
+    "targetScore": "18,000+",
+    "description": "High-tempo 8-turn stage — frontload Good Condition & Concentration on Turn 1–2.",
+    "descriptionEn": "High-tempo 8-turn stage — frontload Good Condition & Concentration on Turn 1–2.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1077,
+    "idolId": 9,
+    "name": "STAGE 8",
+    "plan": "Sense",
+    "criteria": [
+      22,
+      37,
+      41
+    ],
+    "totalTurns": 14,
+    "turnCounts": [
+      3,
+      5,
+      6
+    ],
+    "targetScore": "26,000+",
+    "description": "Watch mid-exam Slump trouble; maintain ≥ 6T Good Condition to clear cleanly.",
+    "descriptionEn": "Watch mid-exam Slump trouble; maintain ≥ 6T Good Condition to clear cleanly.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1078,
+    "idolId": 9,
+    "name": "STAGE 9",
+    "plan": "Sense",
+    "criteria": [
+      22,
+      37,
+      41
+    ],
+    "totalTurns": 16,
+    "turnCounts": [
+      4,
+      6,
+      6
+    ],
+    "targetScore": "31,000+",
+    "description": "Bring 2 Sub Memories with non-overlapping Rainbow skills to maximize late-stage burst.",
+    "descriptionEn": "Bring 2 Sub Memories with non-overlapping Rainbow skills to maximize late-stage burst.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1079,
+    "idolId": 9,
+    "name": "STAGE 10",
+    "plan": "Sense",
+    "criteria": [
+      22,
+      37,
+      41
+    ],
+    "totalTurns": 18,
+    "turnCounts": [
+      4,
+      7,
+      7
+    ],
+    "targetScore": "35,000+",
+    "description": "Milestone Stage 10 (Unlocks Hajime Outfit) — Chain Mental early for Concentration, then unload Active finishers.",
+    "descriptionEn": "Milestone Stage 10 (Unlocks Hajime Outfit) — Chain Mental early for Concentration, then unload Active finishers.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1080,
+    "idolId": 10,
+    "name": "STAGE 1",
+    "plan": "Logic",
+    "criteria": [
+      35,
+      41,
+      24
+    ],
+    "totalTurns": 8,
+    "turnCounts": [
+      3,
+      3,
+      2
+    ],
+    "targetScore": "8,500+",
+    "description": "Stack Motivation + Shield rapidly in Turns 1–4, then fire Shield-% burst appeals.",
+    "descriptionEn": "Stack Motivation + Shield rapidly in Turns 1–4, then fire Shield-% burst appeals.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1081,
+    "idolId": 10,
+    "name": "STAGE 2",
+    "plan": "Logic",
+    "criteria": [
+      35,
+      41,
+      24
+    ],
+    "totalTurns": 14,
+    "turnCounts": [
+      5,
+      6,
+      3
+    ],
+    "targetScore": "16,000+",
+    "description": "Build huge Shield reserves on off-stat turns; avoid spending Shield before Main Stat burst.",
+    "descriptionEn": "Build huge Shield reserves on off-stat turns; avoid spending Shield before Main Stat burst.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1082,
+    "idolId": 10,
+    "name": "STAGE 3",
+    "plan": "Logic",
+    "criteria": [
+      35,
+      41,
+      24
+    ],
+    "totalTurns": 16,
+    "turnCounts": [
+      6,
+      7,
+      3
+    ],
+    "targetScore": "24,000+",
+    "description": "Long Motivation stage — Shield snowballs safely while absorbing Stamina costs.",
+    "descriptionEn": "Long Motivation stage — Shield snowballs safely while absorbing Stamina costs.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1083,
+    "idolId": 10,
+    "name": "STAGE 4",
+    "plan": "Logic",
+    "criteria": [
+      35,
+      41,
+      24
+    ],
+    "totalTurns": 12,
+    "turnCounts": [
+      4,
+      5,
+      3
+    ],
+    "targetScore": "18,000+",
+    "description": "Hit Motivation stack milestone early to trigger stage Cheer (+Shield & Param boost).",
+    "descriptionEn": "Hit Motivation stack milestone early to trigger stage Cheer (+Shield & Param boost).",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1084,
+    "idolId": 10,
+    "name": "STAGE 5",
+    "plan": "Logic",
+    "criteria": [
+      35,
+      41,
+      24
+    ],
+    "totalTurns": 10,
+    "turnCounts": [
+      4,
+      4,
+      2
+    ],
+    "targetScore": "16,500+",
+    "description": "10-turn burst — pair Motivation starters with double Shield-scaling finishers.",
+    "descriptionEn": "10-turn burst — pair Motivation starters with double Shield-scaling finishers.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1085,
+    "idolId": 10,
+    "name": "STAGE 6",
+    "plan": "Logic",
+    "criteria": [
+      35,
+      41,
+      24
+    ],
+    "totalTurns": 14,
+    "turnCounts": [
+      5,
+      6,
+      3
+    ],
+    "targetScore": "22,000+",
+    "description": "Combine Main + Sub Memories from same idol/Plan for dual Signature Motivation items.",
+    "descriptionEn": "Combine Main + Sub Memories from same idol/Plan for dual Signature Motivation items.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1086,
+    "idolId": 10,
+    "name": "STAGE 7",
+    "plan": "Logic",
+    "criteria": [
+      35,
+      41,
+      24
+    ],
+    "totalTurns": 8,
+    "turnCounts": [
+      3,
+      3,
+      2
+    ],
+    "targetScore": "17,500+",
+    "description": "Fast 8-turn sprint — open with high-Motivation Mental cards, cash out Shield on Turns 6–8.",
+    "descriptionEn": "Fast 8-turn sprint — open with high-Motivation Mental cards, cash out Shield on Turns 6–8.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1087,
+    "idolId": 10,
+    "name": "STAGE 8",
+    "plan": "Logic",
+    "criteria": [
+      35,
+      41,
+      24
+    ],
+    "totalTurns": 16,
+    "turnCounts": [
+      6,
+      7,
+      3
+    ],
+    "targetScore": "28,000+",
+    "description": "Avoid trouble turns that nullify Shield by banking Motivation & bursting around the debuff.",
+    "descriptionEn": "Avoid trouble turns that nullify Shield by banking Motivation & bursting around the debuff.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1088,
+    "idolId": 10,
+    "name": "STAGE 9",
+    "plan": "Logic",
+    "criteria": [
+      35,
+      41,
+      24
+    ],
+    "totalTurns": 16,
+    "turnCounts": [
+      6,
+      7,
+      3
+    ],
+    "targetScore": "33,000+",
+    "description": "2 Sub Memories — maximize Shield gain & Shield-consuming rainbow appeals on final turns.",
+    "descriptionEn": "2 Sub Memories — maximize Shield gain & Shield-consuming rainbow appeals on final turns.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1089,
+    "idolId": 10,
+    "name": "STAGE 10",
+    "plan": "Logic",
+    "criteria": [
+      35,
+      41,
+      24
+    ],
+    "totalTurns": 18,
+    "turnCounts": [
+      6,
+      7,
+      5
+    ],
+    "targetScore": "38,000+",
+    "description": "Milestone Stage 10 (Unlocks Hajime Outfit) — Stack Motivation & Shield cleanly, then unload back-to-back burst.",
+    "descriptionEn": "Milestone Stage 10 (Unlocks Hajime Outfit) — Stack Motivation & Shield cleanly, then unload back-to-back burst.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1090,
+    "idolId": 11,
+    "name": "STAGE 1",
+    "plan": "Anomaly",
+    "criteria": [
+      32,
+      17,
+      51
+    ],
+    "totalTurns": 12,
+    "turnCounts": [
+      4,
+      2,
+      6
+    ],
+    "targetScore": "4,500+",
+    "description": "Alternate Preservation ↔ Strength stances to trigger Growth stacks and charge Full Power.",
+    "descriptionEn": "Alternate Preservation ↔ Strength stances to trigger Growth stacks and charge Full Power.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1091,
+    "idolId": 11,
+    "name": "STAGE 2",
+    "plan": "Anomaly",
+    "criteria": [
+      32,
+      17,
+      51
+    ],
+    "totalTurns": 10,
+    "turnCounts": [
+      3,
+      2,
+      5
+    ],
+    "targetScore": "10,000+",
+    "description": "Time Full Power activation (10 Full Power pts) directly onto a Main Stat burst turn.",
+    "descriptionEn": "Time Full Power activation (10 Full Power pts) directly onto a Main Stat burst turn.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1092,
+    "idolId": 11,
+    "name": "STAGE 3",
+    "plan": "Anomaly",
+    "criteria": [
+      32,
+      17,
+      51
+    ],
+    "totalTurns": 18,
+    "turnCounts": [
+      6,
+      3,
+      9
+    ],
+    "targetScore": "24,000+",
+    "description": "Long 18-turn Anomaly stage — cycle Stance swaps to grow key Active cards repeatedly.",
+    "descriptionEn": "Long 18-turn Anomaly stage — cycle Stance swaps to grow key Active cards repeatedly.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1093,
+    "idolId": 11,
+    "name": "STAGE 4",
+    "plan": "Anomaly",
+    "criteria": [
+      32,
+      17,
+      51
+    ],
+    "totalTurns": 14,
+    "turnCounts": [
+      4,
+      2,
+      8
+    ],
+    "targetScore": "18,000+",
+    "description": "Enter Preservation before heavy-cost turns to protect Stamina and prep Hold Deck.",
+    "descriptionEn": "Enter Preservation before heavy-cost turns to protect Stamina and prep Hold Deck.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1094,
+    "idolId": 11,
+    "name": "STAGE 5",
+    "plan": "Anomaly",
+    "criteria": [
+      32,
+      17,
+      51
+    ],
+    "totalTurns": 10,
+    "turnCounts": [
+      3,
+      2,
+      5
+    ],
+    "targetScore": "16,000+",
+    "description": "10-turn burst — stack Full Power points early and unload Hold Deck on closing turns.",
+    "descriptionEn": "10-turn burst — stack Full Power points early and unload Hold Deck on closing turns.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1095,
+    "idolId": 11,
+    "name": "STAGE 6",
+    "plan": "Anomaly",
+    "criteria": [
+      32,
+      17,
+      51
+    ],
+    "totalTurns": 12,
+    "turnCounts": [
+      4,
+      2,
+      6
+    ],
+    "targetScore": "21,000+",
+    "description": "Trigger Cheer bonuses tied to Stance swaps and Strength-tagged cards.",
+    "descriptionEn": "Trigger Cheer bonuses tied to Stance swaps and Strength-tagged cards.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1096,
+    "idolId": 11,
+    "name": "STAGE 7",
+    "plan": "Anomaly",
+    "criteria": [
+      32,
+      17,
+      51
+    ],
+    "totalTurns": 8,
+    "turnCounts": [
+      3,
+      1,
+      4
+    ],
+    "targetScore": "17,000+",
+    "description": "Fast 8-turn sprint — open in Strength/Full Power generation and burst on Main Stat turns.",
+    "descriptionEn": "Fast 8-turn sprint — open in Strength/Full Power generation and burst on Main Stat turns.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1097,
+    "idolId": 11,
+    "name": "STAGE 8",
+    "plan": "Anomaly",
+    "criteria": [
+      32,
+      17,
+      51
+    ],
+    "totalTurns": 14,
+    "turnCounts": [
+      4,
+      2,
+      8
+    ],
+    "targetScore": "27,000+",
+    "description": "Avoid Stance-lock trouble turns by positioning into Strength right before burst window.",
+    "descriptionEn": "Avoid Stance-lock trouble turns by positioning into Strength right before burst window.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1098,
+    "idolId": 11,
+    "name": "STAGE 9",
+    "plan": "Anomaly",
+    "criteria": [
+      32,
+      17,
+      51
+    ],
+    "totalTurns": 16,
+    "turnCounts": [
+      5,
+      3,
+      8
+    ],
+    "targetScore": "32,000+",
+    "description": "2 Sub Memories — stack Stance-switch triggers and Full Power scaling finishers.",
+    "descriptionEn": "2 Sub Memories — stack Stance-switch triggers and Full Power scaling finishers.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1099,
+    "idolId": 11,
+    "name": "STAGE 10",
+    "plan": "Anomaly",
+    "criteria": [
+      32,
+      17,
+      51
+    ],
+    "totalTurns": 18,
+    "turnCounts": [
+      6,
+      3,
+      9
+    ],
+    "targetScore": "36,000+",
+    "description": "Milestone Stage 10 (Unlocks Hajime Outfit) — Maximize Growth swaps + Full Power burst on final turns.",
+    "descriptionEn": "Milestone Stage 10 (Unlocks Hajime Outfit) — Maximize Growth swaps + Full Power burst on final turns.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 208,
+    "idolId": 12,
+    "name": "STAGE 1",
+    "criteria": [
+      45,
+      22,
+      33
+    ],
+    "totalTurns": 8,
+    "turnCounts": [
+      4,
+      2,
+      2
+    ],
+    "description": "Stack Motivation + Shield rapidly in Turns 1–4, then fire Shield-% burst appeals.",
+    "descriptionEn": "Stack Motivation + Shield rapidly in Turns 1–4, then fire Shield-% burst appeals.",
+    "descriptionJp": "",
+    "plan": "Logic",
+    "targetScore": "8,500+"
+  },
+  {
+    "stageId": 209,
+    "idolId": 12,
+    "name": "STAGE 2",
+    "criteria": [
+      45,
+      22,
+      33
+    ],
+    "totalTurns": 14,
+    "turnCounts": [
+      6,
+      3,
+      5
+    ],
+    "description": "Build huge Shield reserves on off-stat turns; avoid spending Shield before Main Stat burst.",
+    "descriptionEn": "Build huge Shield reserves on off-stat turns; avoid spending Shield before Main Stat burst.",
+    "descriptionJp": "",
+    "plan": "Logic",
+    "targetScore": "16,000+"
+  },
+  {
+    "stageId": 210,
+    "idolId": 12,
+    "name": "STAGE 3",
+    "criteria": [
+      45,
+      22,
+      33
+    ],
+    "totalTurns": 12,
+    "turnCounts": [
+      6,
+      3,
+      3
+    ],
+    "description": "Long Motivation stage — Shield snowballs safely while absorbing Stamina costs.",
+    "descriptionEn": "Long Motivation stage — Shield snowballs safely while absorbing Stamina costs.",
+    "descriptionJp": "",
+    "plan": "Logic",
+    "targetScore": "24,000+"
+  },
+  {
+    "stageId": 211,
+    "idolId": 12,
+    "name": "STAGE 4",
+    "criteria": [
+      45,
+      22,
+      33
+    ],
+    "totalTurns": 20,
+    "turnCounts": [
+      9,
+      5,
+      6
+    ],
+    "description": "Hit Motivation stack milestone early to trigger stage Cheer (+Shield & Param boost).",
+    "descriptionEn": "Hit Motivation stack milestone early to trigger stage Cheer (+Shield & Param boost).",
+    "descriptionJp": "",
+    "plan": "Logic",
+    "targetScore": "18,000+"
+  },
+  {
+    "stageId": 212,
+    "idolId": 12,
+    "name": "STAGE 5",
+    "criteria": [
+      45,
+      22,
+      33
+    ],
+    "totalTurns": 12,
+    "turnCounts": [
+      6,
+      3,
+      3
+    ],
+    "description": "10-turn burst — pair Motivation starters with double Shield-scaling finishers.",
+    "descriptionEn": "10-turn burst — pair Motivation starters with double Shield-scaling finishers.",
+    "descriptionJp": "",
+    "plan": "Logic",
+    "targetScore": "16,500+"
+  },
+  {
+    "stageId": 213,
+    "idolId": 12,
+    "name": "STAGE 6",
+    "criteria": [
+      45,
+      22,
+      33
+    ],
+    "totalTurns": 8,
+    "turnCounts": [
+      4,
+      2,
+      2
+    ],
+    "description": "Combine Main + Sub Memories from same idol/Plan for dual Signature Motivation items.",
+    "descriptionEn": "Combine Main + Sub Memories from same idol/Plan for dual Signature Motivation items.",
+    "descriptionJp": "",
+    "plan": "Logic",
+    "targetScore": "22,000+"
+  },
+  {
+    "stageId": 214,
+    "idolId": 12,
+    "name": "STAGE 7",
+    "criteria": [
+      45,
+      22,
+      33
+    ],
+    "totalTurns": 16,
+    "turnCounts": [
+      7,
+      4,
+      5
+    ],
+    "description": "Fast 8-turn sprint — open with high-Motivation Mental cards, cash out Shield on Turns 6–8.",
+    "descriptionEn": "Fast 8-turn sprint — open with high-Motivation Mental cards, cash out Shield on Turns 6–8.",
+    "descriptionJp": "",
+    "plan": "Logic",
+    "targetScore": "17,500+"
+  },
+  {
+    "stageId": 215,
+    "idolId": 12,
+    "name": "STAGE 8",
+    "criteria": [
+      45,
+      22,
+      33
+    ],
+    "totalTurns": 12,
+    "turnCounts": [
+      6,
+      3,
+      3
+    ],
+    "description": "Avoid trouble turns that nullify Shield by banking Motivation & bursting around the debuff.",
+    "descriptionEn": "Avoid trouble turns that nullify Shield by banking Motivation & bursting around the debuff.",
+    "descriptionJp": "",
+    "plan": "Logic",
+    "targetScore": "28,000+"
+  },
+  {
+    "stageId": 216,
+    "idolId": 12,
+    "name": "STAGE 9",
+    "criteria": [
+      45,
+      22,
+      33
+    ],
+    "totalTurns": 14,
+    "turnCounts": [
+      6,
+      3,
+      5
+    ],
+    "description": "2 Sub Memories — maximize Shield gain & Shield-consuming rainbow appeals on final turns.",
+    "descriptionEn": "2 Sub Memories — maximize Shield gain & Shield-consuming rainbow appeals on final turns.",
+    "descriptionJp": "",
+    "plan": "Logic",
+    "targetScore": "33,000+"
+  },
+  {
+    "stageId": 217,
+    "idolId": 12,
+    "name": "STAGE 10",
+    "criteria": [
+      45,
+      22,
+      33
+    ],
+    "totalTurns": 25,
+    "turnCounts": [
+      11,
+      6,
+      8
+    ],
+    "description": "Milestone Stage 10 (Unlocks Hajime Outfit) — Stack Motivation & Shield cleanly, then unload back-to-back burst.",
+    "descriptionEn": "Milestone Stage 10 (Unlocks Hajime Outfit) — Stack Motivation & Shield cleanly, then unload back-to-back burst.",
+    "descriptionJp": "",
+    "plan": "Logic",
+    "targetScore": "38,000+"
+  },
+  {
+    "stageId": 1100,
+    "idolId": 13,
+    "name": "STAGE 1",
+    "plan": "Sense",
+    "criteria": [
+      33,
+      40,
+      27
+    ],
+    "totalTurns": 12,
+    "turnCounts": [
+      4,
+      5,
+      3
+    ],
+    "targetScore": "9,200+",
+    "description": "Stack Concentration early (Turn 1–4) so every Active hit multiplies into late-stage turns.",
+    "descriptionEn": "Stack Concentration early (Turn 1–4) so every Active hit multiplies into late-stage turns.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1101,
+    "idolId": 13,
+    "name": "STAGE 2",
+    "plan": "Sense",
+    "criteria": [
+      33,
+      40,
+      27
+    ],
+    "totalTurns": 8,
+    "turnCounts": [
+      3,
+      3,
+      2
+    ],
+    "targetScore": "11,000+",
+    "description": "Fast 8-turn stage — pair 1st-Turn Hand Concentration starters with multi-hit Active appeals.",
+    "descriptionEn": "Fast 8-turn stage — pair 1st-Turn Hand Concentration starters with multi-hit Active appeals.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1102,
+    "idolId": 13,
+    "name": "STAGE 3",
+    "plan": "Sense",
+    "criteria": [
+      33,
+      40,
+      27
+    ],
+    "totalTurns": 18,
+    "turnCounts": [
+      6,
+      7,
+      5
+    ],
+    "targetScore": "25,000+",
+    "description": "Long battle — trigger Mental-to-Concentration Cheer bonuses while managing Stamina.",
+    "descriptionEn": "Long battle — trigger Mental-to-Concentration Cheer bonuses while managing Stamina.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1103,
+    "idolId": 13,
+    "name": "STAGE 4",
+    "plan": "Sense",
+    "criteria": [
+      33,
+      40,
+      27
+    ],
+    "totalTurns": 14,
+    "turnCounts": [
+      5,
+      6,
+      3
+    ],
+    "targetScore": "18,000+",
+    "description": "Maintain Concentration thresholds before mid-stage to avoid Param debuff trouble.",
+    "descriptionEn": "Maintain Concentration thresholds before mid-stage to avoid Param debuff trouble.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1104,
+    "idolId": 13,
+    "name": "STAGE 5",
+    "plan": "Sense",
+    "criteria": [
+      33,
+      40,
+      27
+    ],
+    "totalTurns": 10,
+    "turnCounts": [
+      3,
+      4,
+      3
+    ],
+    "targetScore": "15,500+",
+    "description": "10-turn burst — stack Concentration + Good Condition by Turn 4, burst on Main Stat turns.",
+    "descriptionEn": "10-turn burst — stack Concentration + Good Condition by Turn 4, burst on Main Stat turns.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1105,
+    "idolId": 13,
+    "name": "STAGE 6",
+    "plan": "Sense",
+    "criteria": [
+      33,
+      40,
+      27
+    ],
+    "totalTurns": 12,
+    "turnCounts": [
+      4,
+      5,
+      3
+    ],
+    "targetScore": "21,000+",
+    "description": "High Concentration scaling rewards multi-hit Active cards and Extra Card Play triggers.",
+    "descriptionEn": "High Concentration scaling rewards multi-hit Active cards and Extra Card Play triggers.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1106,
+    "idolId": 13,
+    "name": "STAGE 7",
+    "plan": "Sense",
+    "criteria": [
+      33,
+      40,
+      27
+    ],
+    "totalTurns": 8,
+    "turnCounts": [
+      3,
+      3,
+      2
+    ],
+    "targetScore": "19,500+",
+    "description": "Short burst sprint — open with Concentration + Good Condition, finish with rainbow appeals.",
+    "descriptionEn": "Short burst sprint — open with Concentration + Good Condition, finish with rainbow appeals.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1107,
+    "idolId": 13,
+    "name": "STAGE 8",
+    "plan": "Sense",
+    "criteria": [
+      33,
+      40,
+      27
+    ],
+    "totalTurns": 14,
+    "turnCounts": [
+      5,
+      6,
+      3
+    ],
+    "targetScore": "28,000+",
+    "description": "Use Deck Reserve order & Main+Sub Memory pairing to guarantee key Concentration enablers.",
+    "descriptionEn": "Use Deck Reserve order & Main+Sub Memory pairing to guarantee key Concentration enablers.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1108,
+    "idolId": 13,
+    "name": "STAGE 9",
+    "plan": "Sense",
+    "criteria": [
+      33,
+      40,
+      27
+    ],
+    "totalTurns": 16,
+    "turnCounts": [
+      5,
+      6,
+      5
+    ],
+    "targetScore": "33,000+",
+    "description": "2 Sub Memory slots available — stack Concentration multiplier P-Items & upgraded Active cards.",
+    "descriptionEn": "2 Sub Memory slots available — stack Concentration multiplier P-Items & upgraded Active cards.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1109,
+    "idolId": 13,
+    "name": "STAGE 10",
+    "plan": "Sense",
+    "criteria": [
+      33,
+      40,
+      27
+    ],
+    "totalTurns": 18,
+    "turnCounts": [
+      6,
+      7,
+      5
+    ],
+    "targetScore": "37,500+",
+    "description": "Milestone Stage 10 (Unlocks Hajime Outfit) — Build Concentration stack via Mental cards, then unleash multi-hit burst.",
+    "descriptionEn": "Milestone Stage 10 (Unlocks Hajime Outfit) — Build Concentration stack via Mental cards, then unleash multi-hit burst.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1110,
+    "idolId": 15,
+    "name": "STAGE 1",
+    "plan": "Sense",
+    "criteria": [
+      39,
+      21,
+      40
+    ],
+    "totalTurns": 12,
+    "turnCounts": [
+      5,
+      3,
+      4
+    ],
+    "targetScore": "9,200+",
+    "description": "Stack Concentration early (Turn 1–4) so every Active hit multiplies into late-stage turns.",
+    "descriptionEn": "Stack Concentration early (Turn 1–4) so every Active hit multiplies into late-stage turns.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1111,
+    "idolId": 15,
+    "name": "STAGE 2",
+    "plan": "Sense",
+    "criteria": [
+      39,
+      21,
+      40
+    ],
+    "totalTurns": 8,
+    "turnCounts": [
+      3,
+      2,
+      3
+    ],
+    "targetScore": "11,000+",
+    "description": "Fast 8-turn stage — pair 1st-Turn Hand Concentration starters with multi-hit Active appeals.",
+    "descriptionEn": "Fast 8-turn stage — pair 1st-Turn Hand Concentration starters with multi-hit Active appeals.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1112,
+    "idolId": 15,
+    "name": "STAGE 3",
+    "plan": "Sense",
+    "criteria": [
+      39,
+      21,
+      40
+    ],
+    "totalTurns": 18,
+    "turnCounts": [
+      7,
+      4,
+      7
+    ],
+    "targetScore": "25,000+",
+    "description": "Long battle — trigger Mental-to-Concentration Cheer bonuses while managing Stamina.",
+    "descriptionEn": "Long battle — trigger Mental-to-Concentration Cheer bonuses while managing Stamina.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1113,
+    "idolId": 15,
+    "name": "STAGE 4",
+    "plan": "Sense",
+    "criteria": [
+      39,
+      21,
+      40
+    ],
+    "totalTurns": 14,
+    "turnCounts": [
+      5,
+      3,
+      6
+    ],
+    "targetScore": "18,000+",
+    "description": "Maintain Concentration thresholds before mid-stage to avoid Param debuff trouble.",
+    "descriptionEn": "Maintain Concentration thresholds before mid-stage to avoid Param debuff trouble.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1114,
+    "idolId": 15,
+    "name": "STAGE 5",
+    "plan": "Sense",
+    "criteria": [
+      39,
+      21,
+      40
+    ],
+    "totalTurns": 10,
+    "turnCounts": [
+      4,
+      2,
+      4
+    ],
+    "targetScore": "15,500+",
+    "description": "10-turn burst — stack Concentration + Good Condition by Turn 4, burst on Main Stat turns.",
+    "descriptionEn": "10-turn burst — stack Concentration + Good Condition by Turn 4, burst on Main Stat turns.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1115,
+    "idolId": 15,
+    "name": "STAGE 6",
+    "plan": "Sense",
+    "criteria": [
+      39,
+      21,
+      40
+    ],
+    "totalTurns": 12,
+    "turnCounts": [
+      5,
+      3,
+      4
+    ],
+    "targetScore": "21,000+",
+    "description": "High Concentration scaling rewards multi-hit Active cards and Extra Card Play triggers.",
+    "descriptionEn": "High Concentration scaling rewards multi-hit Active cards and Extra Card Play triggers.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1116,
+    "idolId": 15,
+    "name": "STAGE 7",
+    "plan": "Sense",
+    "criteria": [
+      39,
+      21,
+      40
+    ],
+    "totalTurns": 8,
+    "turnCounts": [
+      3,
+      2,
+      3
+    ],
+    "targetScore": "19,500+",
+    "description": "Short burst sprint — open with Concentration + Good Condition, finish with rainbow appeals.",
+    "descriptionEn": "Short burst sprint — open with Concentration + Good Condition, finish with rainbow appeals.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1117,
+    "idolId": 15,
+    "name": "STAGE 8",
+    "plan": "Sense",
+    "criteria": [
+      39,
+      21,
+      40
+    ],
+    "totalTurns": 14,
+    "turnCounts": [
+      5,
+      3,
+      6
+    ],
+    "targetScore": "28,000+",
+    "description": "Use Deck Reserve order & Main+Sub Memory pairing to guarantee key Concentration enablers.",
+    "descriptionEn": "Use Deck Reserve order & Main+Sub Memory pairing to guarantee key Concentration enablers.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1118,
+    "idolId": 15,
+    "name": "STAGE 9",
+    "plan": "Sense",
+    "criteria": [
+      39,
+      21,
+      40
+    ],
+    "totalTurns": 16,
+    "turnCounts": [
+      6,
+      3,
+      7
+    ],
+    "targetScore": "33,000+",
+    "description": "2 Sub Memory slots available — stack Concentration multiplier P-Items & upgraded Active cards.",
+    "descriptionEn": "2 Sub Memory slots available — stack Concentration multiplier P-Items & upgraded Active cards.",
+    "descriptionJp": ""
+  },
+  {
+    "stageId": 1119,
+    "idolId": 15,
+    "name": "STAGE 10",
+    "plan": "Sense",
+    "criteria": [
+      39,
+      21,
+      40
+    ],
+    "totalTurns": 18,
+    "turnCounts": [
+      7,
+      4,
+      7
+    ],
+    "targetScore": "37,500+",
+    "description": "Milestone Stage 10 (Unlocks Hajime Outfit) — Build Concentration stack via Mental cards, then unleash multi-hit burst.",
+    "descriptionEn": "Milestone Stage 10 (Unlocks Hajime Outfit) — Build Concentration stack via Mental cards, then unleash multi-hit burst.",
+    "descriptionJp": ""
+  }
+]
