@@ -113,7 +113,7 @@ export function EventsScreen({
           <Text style={[styles.sub, { color: theme.textMuted }]}>Current Events, Gacha Banners, Contest & Idol Road</Text>
         </View>
         <Pressable
-          onPress={() => nav.push({ name: 'settings' })}
+          onPress={() => nav.switchTab('settings')}
           style={[styles.gearBtn, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}
         >
           <Settings size={18} color={theme.textSecondary} />

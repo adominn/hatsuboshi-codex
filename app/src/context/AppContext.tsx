@@ -1,7 +1,16 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { buildTheme, ThemePalette } from '../theme/tokens';
-import { LangMode, LightboxPayload, OshiId, ThemeMode, TimezoneMode } from '../types/gakumas';
+import {
+  DefaultArtMode,
+  DefaultHajimeDiff,
+  DefaultScenarioMode,
+  LangMode,
+  LightboxPayload,
+  OshiId,
+  ThemeMode,
+  TimezoneMode,
+} from '../types/gakumas';
 
 export interface AppSettings {
   themeMode: ThemeMode;
@@ -11,6 +20,9 @@ export interface AppSettings {
   romajiSearch: boolean;
   timezone: TimezoneMode;
   plv: number;
+  defaultArt: DefaultArtMode;
+  defaultScenario: DefaultScenarioMode;
+  defaultHajimeDiff: DefaultHajimeDiff;
   hdPackBaseUrl: string;
 }
 
@@ -22,6 +34,9 @@ const DEFAULT_SETTINGS: AppSettings = {
   romajiSearch: true,
   timezone: 'local',
   plv: 40,
+  defaultArt: 'base',
+  defaultScenario: 'hajime',
+  defaultHajimeDiff: 'master',
   hdPackBaseUrl: '',
 };
 
@@ -31,6 +46,8 @@ interface AppContextValue {
   settings: AppSettings;
   theme: ThemePalette;
   updateSettings: (patch: Partial<AppSettings>) => void;
+  resetSettings: () => void;
+  resetProgress: () => void;
   trueEndChecks: Record<string, boolean>;
   toggleTrueEnd: (key: string) => void;
   pinnedDeck: string[];
@@ -77,6 +94,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       settings,
       theme,
       updateSettings: (patch) => setSettings((prev) => ({ ...prev, ...patch })),
+      resetSettings: () => setSettings(DEFAULT_SETTINGS),
+      resetProgress: () => {
+        setTrueEndChecks({});
+        setPinnedDeck([]);
+      },
       trueEndChecks,
       toggleTrueEnd: (key) => setTrueEndChecks((prev) => ({ ...prev, [key]: !prev[key] })),
       pinnedDeck,

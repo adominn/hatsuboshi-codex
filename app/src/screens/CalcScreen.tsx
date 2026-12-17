@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
-import { Settings, Star } from 'lucide-react-native';
-import React, { useMemo, useState } from 'react';
+import { RotateCcw, Settings, Sparkles, Star } from 'lucide-react-native';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { GakumasSkillCardArt, PlanBadge, RankEmblem } from '../components/GakumasBadges';
 import { ChipRail, FilterChip, SegmentedControl } from '../components/SegmentedControl';
@@ -37,29 +37,100 @@ export function CalcScreen({
 }) {
   const { settings, theme } = useApp();
 
-  // Rank state
-  const [scenario, setScenario] = useState<'hajime' | 'nia' | 'hif'>('hajime');
-  const [hajimeDiff, setHajimeDiff] = useState<HajimeDifficulty>('legend');
+  // Rank state (defaults empty so nothing falsely shows "Reached ✓" before entering your stats!)
+  const [scenario, setScenario] = useState<'hajime' | 'nia' | 'hif'>(settings.defaultScenario);
+  const [hajimeDiff, setHajimeDiff] = useState<HajimeDifficulty>(settings.defaultHajimeDiff);
   const [hajimePlace, setHajimePlace] = useState<1 | 2 | 3 | 4>(1);
-  const [hVo, setHVo] = useState('2400');
-  const [hDa, setHDa] = useState('2100');
-  const [hVi, setHVi] = useState('1800');
-  const [hMid, setHMid] = useState('38000');
-  const [hAct, setHAct] = useState('420000');
+  const [hVo, setHVo] = useState('');
+  const [hDa, setHDa] = useState('');
+  const [hVi, setHVi] = useState('');
+  const [hMid, setHMid] = useState('');
+  const [hAct, setHAct] = useState('');
 
   const [niaDiff, setNiaDiff] = useState<NiaDifficulty>('master');
-  const [nVo, setNVo] = useState('2150');
-  const [nDa, setNDa] = useState('1780');
-  const [nVi, setNVi] = useState('1420');
-  const [nVotes, setNVotes] = useState('108000');
-  const [nAff, setNAff] = useState('20');
+  const [nVo, setNVo] = useState('');
+  const [nDa, setNDa] = useState('');
+  const [nVi, setNVi] = useState('');
+  const [nVotes, setNVotes] = useState('');
+  const [nAff, setNAff] = useState('10');
 
-  const [fVo, setFVo] = useState('2680');
-  const [fDa, setFDa] = useState('2240');
-  const [fVi, setFVi] = useState('1920');
-  const [fStar, setFStar] = useState('890');
-  const [fR1, setFR1] = useState('980000');
-  const [fR2, setFR2] = useState('1420000');
+  const [fVo, setFVo] = useState('');
+  const [fDa, setFDa] = useState('');
+  const [fVi, setFVi] = useState('');
+  const [fStar, setFStar] = useState('');
+  const [fR1, setFR1] = useState('');
+  const [fR2, setFR2] = useState('');
+
+  useEffect(() => {
+    setScenario(settings.defaultScenario);
+  }, [settings.defaultScenario]);
+
+  useEffect(() => {
+    setHajimeDiff(settings.defaultHajimeDiff);
+  }, [settings.defaultHajimeDiff]);
+
+  const loadHajimeSample = () => {
+    if (hajimeDiff === 'legend') {
+      setHVo('2100');
+      setHDa('1700');
+      setHVi('1100');
+      setHMid('32000');
+      setHAct('350000');
+    } else if (hajimeDiff === 'master') {
+      setHVo('1450');
+      setHDa('1180');
+      setHVi('720');
+      setHMid('');
+      setHAct('28000');
+    } else {
+      setHVo('950');
+      setHDa('780');
+      setHVi('540');
+      setHMid('');
+      setHAct('18000');
+    }
+  };
+  const clearHajime = () => {
+    setHVo('');
+    setHDa('');
+    setHVi('');
+    setHMid('');
+    setHAct('');
+  };
+  const loadNiaSample = () => {
+    setNVo('1750');
+    setNDa('1420');
+    setNVi('920');
+    setNVotes('85000');
+    setNAff('20');
+  };
+  const clearNia = () => {
+    setNVo('');
+    setNDa('');
+    setNVi('');
+    setNVotes('');
+    setNAff('10');
+  };
+  const loadHifSample = () => {
+    setFVo('2200');
+    setFDa('1850');
+    setFVi('1300');
+    setFStar('720');
+    setFR1('760000');
+    setFR2('1120000');
+  };
+  const clearHif = () => {
+    setFVo('');
+    setFDa('');
+    setFVi('');
+    setFStar('');
+    setFR1('');
+    setFR2('');
+  };
+
+  const hasHajimeStats = Number(hVo) > 0 || Number(hDa) > 0 || Number(hVi) > 0;
+  const hasNiaStats = Number(nVo) > 0 || Number(nDa) > 0 || Number(nVi) > 0 || Number(nVotes) > 0;
+  const hasHifStats = Number(fVo) > 0 || Number(fDa) > 0 || Number(fVi) > 0;
 
   // Lesson state
   const [lessonDiff, setLessonDiff] = useState<LessonDifficulty>('master');
@@ -148,23 +219,25 @@ export function CalcScreen({
   );
 
   return (
-    <ScrollView
-      style={{ flex: 1, backgroundColor: theme.bgCanvas }}
-      contentContainerStyle={styles.container}
-      showsVerticalScrollIndicator={false}
-    >
-      <View style={styles.topRow}>
-        <View>
+    <View style={{ flex: 1, backgroundColor: theme.bgCanvas }}>
+      <View style={[styles.stickyHead, { backgroundColor: theme.bgCanvas, borderBottomColor: theme.borderHairline }]}>
+        <View style={{ flex: 1 }}>
           <Text style={[styles.title, { color: theme.textPrimary }]}>Calculators</Text>
           <Text style={[styles.sub, { color: theme.textMuted }]}>Produce Rank, Lesson, Memory Odds & Contest</Text>
         </View>
         <Pressable
-          onPress={() => nav.push({ name: 'settings' })}
+          onPress={() => nav.switchTab('settings')}
           style={[styles.gearBtn, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}
         >
           <Settings size={18} color={theme.textSecondary} />
         </Pressable>
       </View>
+
+      <ScrollView
+        style={{ flex: 1 }}
+        contentContainerStyle={styles.container}
+        showsVerticalScrollIndicator={false}
+      >
 
       <SegmentedControl
         value={subTab}
@@ -192,6 +265,22 @@ export function CalcScreen({
           {scenario === 'hajime' ? (
             <>
               <View style={[styles.card, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}>
+                <View style={styles.inputHead}>
+                  <Text style={{ fontSize: 12, fontWeight: '800', color: theme.textPrimary }}>Pre-Final Stats</Text>
+                  <View style={{ flexDirection: 'row', gap: 6 }}>
+                    <Pressable onPress={loadHajimeSample} style={[styles.miniPill, { backgroundColor: theme.brandTint }]}>
+                      <Sparkles size={11} color={theme.brandInk} />
+                      <Text style={{ fontSize: 11, fontWeight: '700', color: theme.brandInk }}>Sample</Text>
+                    </Pressable>
+                    <Pressable
+                      onPress={clearHajime}
+                      style={[styles.miniPill, { backgroundColor: theme.surfaceElevated, borderColor: theme.borderHairline, borderWidth: 1 }]}
+                    >
+                      <RotateCcw size={11} color={theme.textSecondary} />
+                      <Text style={{ fontSize: 11, fontWeight: '700', color: theme.textSecondary }}>Clear</Text>
+                    </Pressable>
+                  </View>
+                </View>
                 <SegmentedControl
                   value={hajimeDiff}
                   onChange={setHajimeDiff}
@@ -203,9 +292,9 @@ export function CalcScreen({
                   ]}
                 />
                 <View style={styles.row3}>
-                  <StatField label={`Vocal /${hajimeRes.maxParams}`} color={theme.vo} ink={theme.voInk} value={hVo} onChange={setHVo} />
-                  <StatField label={`Dance /${hajimeRes.maxParams}`} color={theme.da} ink={theme.daInk} value={hDa} onChange={setHDa} />
-                  <StatField label={`Visual /${hajimeRes.maxParams}`} color={theme.vi} ink={theme.viInk} value={hVi} onChange={setHVi} />
+                  <StatField label={`Vocal /${hajimeRes.maxParams}`} color={theme.vo} ink={theme.voInk} value={hVo} onChange={setHVo} placeholder="0" />
+                  <StatField label={`Dance /${hajimeRes.maxParams}`} color={theme.da} ink={theme.daInk} value={hDa} onChange={setHDa} placeholder="0" />
+                  <StatField label={`Visual /${hajimeRes.maxParams}`} color={theme.vi} ink={theme.viInk} value={hVi} onChange={setHVi} placeholder="0" />
                 </View>
                 <View style={styles.row2}>
                   <View style={{ flex: 1, gap: 4 }}>
@@ -221,7 +310,7 @@ export function CalcScreen({
                       ]}
                     />
                   </View>
-                  <StatField label="Final Score" color={theme.borderControl} ink={theme.textSecondary} value={hAct} onChange={setHAct} />
+                  <StatField label="Final Score (Opt)" color={theme.borderControl} ink={theme.textSecondary} value={hAct} onChange={setHAct} placeholder="0" />
                 </View>
                 {hajimeDiff === 'legend' ? (
                   <StatField
@@ -230,6 +319,7 @@ export function CalcScreen({
                     ink={theme.brandInk}
                     value={hMid}
                     onChange={setHMid}
+                    placeholder="0"
                   />
                 ) : null}
               </View>
@@ -239,7 +329,9 @@ export function CalcScreen({
                   <Text style={{ fontSize: 11, fontWeight: '800', color: theme.brandInk }}>PROJECTED PRODUCE RANK</Text>
                   <Text style={[styles.heroNum, { color: theme.textPrimary }]}>{fmt(hajimeRes.actualRating)} pts</Text>
                   <Text style={{ fontSize: 11.5, color: theme.textSecondary }}>
-                    Pre-Final {fmt(hajimeRes.ratingExExam)} · Cap {fmt(hajimeRes.maxParams)}
+                    {hasHajimeStats
+                      ? `Pre-Final ${fmt(hajimeRes.ratingExExam)} · Cap ${fmt(hajimeRes.maxParams)}`
+                      : `Enter your Vo / Da / Vi stats above (or tap Sample)`}
                   </Text>
                 </View>
                 <RankEmblem rank={hajimeRes.actualRank} size="lg" />
@@ -249,6 +341,11 @@ export function CalcScreen({
                 title="Required Final Exam Score"
                 rightLabel={`Place #${hajimePlace}`}
                 colRight="Final Exam Score"
+                hint={
+                  hasHajimeStats
+                    ? 'Green "Reached ✓" means your pre-exam stats already meet that rank.'
+                    : 'Showing scores needed from 0 stats — enter your stats above to update.'
+                }
                 rows={hajimeRes.targets.filter((t) => !t.unreachable).slice(0, 9)}
               />
             </>
@@ -257,6 +354,22 @@ export function CalcScreen({
           {scenario === 'nia' ? (
             <>
               <View style={[styles.card, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}>
+                <View style={styles.inputHead}>
+                  <Text style={{ fontSize: 12, fontWeight: '800', color: theme.textPrimary }}>N.I.A Run Stats</Text>
+                  <View style={{ flexDirection: 'row', gap: 6 }}>
+                    <Pressable onPress={loadNiaSample} style={[styles.miniPill, { backgroundColor: theme.brandTint }]}>
+                      <Sparkles size={11} color={theme.brandInk} />
+                      <Text style={{ fontSize: 11, fontWeight: '700', color: theme.brandInk }}>Sample</Text>
+                    </Pressable>
+                    <Pressable
+                      onPress={clearNia}
+                      style={[styles.miniPill, { backgroundColor: theme.surfaceElevated, borderColor: theme.borderHairline, borderWidth: 1 }]}
+                    >
+                      <RotateCcw size={11} color={theme.textSecondary} />
+                      <Text style={{ fontSize: 11, fontWeight: '700', color: theme.textSecondary }}>Clear</Text>
+                    </Pressable>
+                  </View>
+                </View>
                 <SegmentedControl
                   value={niaDiff}
                   onChange={setNiaDiff}
@@ -266,13 +379,13 @@ export function CalcScreen({
                   ]}
                 />
                 <View style={styles.row3}>
-                  <StatField label="Vocal" color={theme.vo} ink={theme.voInk} value={nVo} onChange={setNVo} />
-                  <StatField label="Dance" color={theme.da} ink={theme.daInk} value={nDa} onChange={setNDa} />
-                  <StatField label="Visual" color={theme.vi} ink={theme.viInk} value={nVi} onChange={setNVi} />
+                  <StatField label="Vocal" color={theme.vo} ink={theme.voInk} value={nVo} onChange={setNVo} placeholder="0" />
+                  <StatField label="Dance" color={theme.da} ink={theme.daInk} value={nDa} onChange={setNDa} placeholder="0" />
+                  <StatField label="Visual" color={theme.vi} ink={theme.viInk} value={nVi} onChange={setNVi} placeholder="0" />
                 </View>
                 <View style={styles.row2}>
-                  <StatField label="Fan Votes" color={theme.borderControl} ink={theme.textSecondary} value={nVotes} onChange={setNVotes} />
-                  <StatField label="Affection Lv" color={theme.borderControl} ink={theme.textSecondary} value={nAff} onChange={setNAff} />
+                  <StatField label="Fan Votes" color={theme.borderControl} ink={theme.textSecondary} value={nVotes} onChange={setNVotes} placeholder="0" />
+                  <StatField label="Affection Lv" color={theme.borderControl} ink={theme.textSecondary} value={nAff} onChange={setNAff} placeholder="10" />
                 </View>
               </View>
 
@@ -281,7 +394,9 @@ export function CalcScreen({
                   <Text style={{ fontSize: 11, fontWeight: '800', color: theme.brandInk }}>N.I.A RATING · VOTE RANK {niaRes.voteRank}</Text>
                   <Text style={[styles.heroNum, { color: theme.textPrimary }]}>{fmt(niaRes.totalRating)} pts</Text>
                   <Text style={{ fontSize: 11.5, color: theme.textSecondary }}>
-                    Params {fmt(niaRes.paramRating)} + Votes {fmt(niaRes.voteRating)}
+                    {hasNiaStats
+                      ? `Params ${fmt(niaRes.paramRating)} + Votes ${fmt(niaRes.voteRating)}`
+                      : 'Enter your N.I.A stats & votes above (or tap Sample)'}
                   </Text>
                 </View>
                 <RankEmblem rank={niaRes.currentRank} size="lg" />
@@ -291,6 +406,11 @@ export function CalcScreen({
                 title="Finale Rank Thresholds"
                 rightLabel={`Cap ${fmt(niaRes.maxParams)}`}
                 colRight="Est. Finale Score"
+                hint={
+                  hasNiaStats
+                    ? 'Green "Reached ✓" means your current stats & votes already hit that rank.'
+                    : 'Enter your stats above to see exact Finale score targets.'
+                }
                 rows={niaRes.targets.slice(0, 8)}
               />
             </>
@@ -299,15 +419,31 @@ export function CalcScreen({
           {scenario === 'hif' ? (
             <>
               <View style={[styles.card, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}>
-                <View style={styles.row3}>
-                  <StatField label="Vocal" color={theme.vo} ink={theme.voInk} value={fVo} onChange={setFVo} />
-                  <StatField label="Dance" color={theme.da} ink={theme.daInk} value={fDa} onChange={setFDa} />
-                  <StatField label="Visual" color={theme.vi} ink={theme.viInk} value={fVi} onChange={setFVi} />
+                <View style={styles.inputHead}>
+                  <Text style={{ fontSize: 12, fontWeight: '800', color: theme.textPrimary }}>H.I.F Run Stats</Text>
+                  <View style={{ flexDirection: 'row', gap: 6 }}>
+                    <Pressable onPress={loadHifSample} style={[styles.miniPill, { backgroundColor: theme.brandTint }]}>
+                      <Sparkles size={11} color={theme.brandInk} />
+                      <Text style={{ fontSize: 11, fontWeight: '700', color: theme.brandInk }}>Sample</Text>
+                    </Pressable>
+                    <Pressable
+                      onPress={clearHif}
+                      style={[styles.miniPill, { backgroundColor: theme.surfaceElevated, borderColor: theme.borderHairline, borderWidth: 1 }]}
+                    >
+                      <RotateCcw size={11} color={theme.textSecondary} />
+                      <Text style={{ fontSize: 11, fontWeight: '700', color: theme.textSecondary }}>Clear</Text>
+                    </Pressable>
+                  </View>
                 </View>
                 <View style={styles.row3}>
-                  <StatField label="Pre-R2 ★" color={theme.borderControl} ink={theme.textSecondary} value={fStar} onChange={setFStar} />
-                  <StatField label="Round 1" color={theme.borderControl} ink={theme.textSecondary} value={fR1} onChange={setFR1} />
-                  <StatField label="Round 2" color={theme.borderControl} ink={theme.textSecondary} value={fR2} onChange={setFR2} />
+                  <StatField label="Vocal" color={theme.vo} ink={theme.voInk} value={fVo} onChange={setFVo} placeholder="0" />
+                  <StatField label="Dance" color={theme.da} ink={theme.daInk} value={fDa} onChange={setFDa} placeholder="0" />
+                  <StatField label="Visual" color={theme.vi} ink={theme.viInk} value={fVi} onChange={setFVi} placeholder="0" />
+                </View>
+                <View style={styles.row3}>
+                  <StatField label="Pre-R2 ★" color={theme.borderControl} ink={theme.textSecondary} value={fStar} onChange={setFStar} placeholder="0" />
+                  <StatField label="Round 1" color={theme.borderControl} ink={theme.textSecondary} value={fR1} onChange={setFR1} placeholder="0" />
+                  <StatField label="Round 2" color={theme.borderControl} ink={theme.textSecondary} value={fR2} onChange={setFR2} placeholder="0" />
                 </View>
               </View>
 
@@ -316,7 +452,9 @@ export function CalcScreen({
                   <Text style={{ fontSize: 11, fontWeight: '800', color: theme.brandInk }}>H.I.F PROJECTED RANK</Text>
                   <Text style={[styles.heroNum, { color: theme.textPrimary }]}>{fmt(hifRes.currentRating)} pts</Text>
                   <Text style={{ fontSize: 11.5, color: theme.textSecondary }}>
-                    Stats {fmt(hifRes.totalStats)} · R1 Rating +{fmt(hifRes.r1Rating)}
+                    {hasHifStats
+                      ? `Stats ${fmt(hifRes.totalStats)} · R1 Rating +${fmt(hifRes.r1Rating)}`
+                      : 'Enter your H.I.F stats & Round 1 score above (or tap Sample)'}
                   </Text>
                 </View>
                 <RankEmblem rank={hifRes.currentRank} size="lg" />
@@ -326,6 +464,11 @@ export function CalcScreen({
                 title="Required Round 2 Score"
                 rightLabel="Exact Binary Search"
                 colRight="Round 2 Needed"
+                hint={
+                  hasHifStats
+                    ? 'Green "Reached ✓" means your pre-Round 2 rating already hits that rank.'
+                    : 'Enter your stats above to calculate exact Round 2 targets.'
+                }
                 rows={hifRes.targets.filter((t) => !t.unreachable).slice(0, 9)}
               />
             </>
@@ -541,7 +684,8 @@ export function CalcScreen({
           </View>
         </>
       ) : null}
-    </ScrollView>
+      </ScrollView>
+    </View>
   );
 }
 
@@ -551,14 +695,16 @@ function StatField({
   ink,
   value,
   onChange,
+  placeholder = '0',
 }: {
   label: string;
   color: string;
   ink: string;
   value: string;
   onChange: (v: string) => void;
+  placeholder?: string;
 }) {
-  const { settings, theme } = useApp();
+  const { theme } = useApp();
   return (
     <View style={{ flex: 1, gap: 4 }}>
       <Text style={[styles.fieldLbl, { color: ink }]} numberOfLines={1}>
@@ -567,6 +713,8 @@ function StatField({
       <TextInput
         value={value}
         onChangeText={onChange}
+        placeholder={placeholder}
+        placeholderTextColor={theme.textMuted}
         keyboardType="numeric"
         style={[
           styles.numInput,
@@ -581,20 +729,23 @@ function RankScoreTable({
   title,
   rightLabel,
   colRight,
+  hint,
   rows,
 }: {
   title: string;
   rightLabel: string;
   colRight: string;
+  hint?: string;
   rows: Array<{ rank: string; score: number | null }>;
 }) {
-  const { settings, theme } = useApp();
+  const { theme } = useApp();
   return (
     <View style={[styles.card, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
         <Text style={[styles.secTitle, { color: theme.textPrimary }]}>{title}</Text>
         <Text style={{ fontSize: 11.5, color: theme.textMuted }}>{rightLabel}</Text>
       </View>
+      {hint ? <Text style={{ fontSize: 11, color: theme.textMuted, marginTop: -4 }}>{hint}</Text> : null}
       <View style={[styles.tHead, { borderBottomColor: theme.borderHairline }]}>
         <Text style={[styles.tCell, { color: theme.textMuted }]}>Rank</Text>
         <Text style={[styles.tCell, styles.tRight, { color: theme.textMuted }]}>Rating</Text>
@@ -624,8 +775,25 @@ function RankScoreTable({
 }
 
 const styles = StyleSheet.create({
+  stickyHead: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+  },
   container: { padding: 14, paddingBottom: 28, gap: 11 },
-  topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  inputHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+  miniPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 9,
+    paddingVertical: 5,
+    borderRadius: 999,
+  },
   title: { fontSize: 19, fontWeight: '800', letterSpacing: -0.3 },
   sub: { fontSize: 11.5, marginTop: 1 },
   gearBtn: { width: 34, height: 34, borderRadius: 10, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },

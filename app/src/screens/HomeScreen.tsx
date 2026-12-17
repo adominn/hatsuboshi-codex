@@ -80,13 +80,14 @@ export function HomeScreen({ nav }: { nav: NavigationActions }) {
   const featuredPIdols = useMemo(() => P_IDOLS.filter((p) => p.rarity === 'SSR').slice(0, 4), []);
 
   return (
-    <ScrollView
-      style={{ flex: 1, backgroundColor: theme.bgCanvas }}
-      contentContainerStyle={styles.container}
-      showsVerticalScrollIndicator={false}
-    >
-      {/* Top Bar */}
-      <View style={styles.topRow}>
+    <View style={{ flex: 1, backgroundColor: theme.bgCanvas }}>
+      {/* Sticky Top Bar */}
+      <View
+        style={[
+          styles.stickyHead,
+          { backgroundColor: theme.bgCanvas, borderBottomColor: theme.borderHairline },
+        ]}
+      >
         <View style={styles.brandRow}>
           <View style={[styles.brandIcon, { backgroundColor: theme.brand }]}>
             <Sparkles size={17} color="#FFFFFF" />
@@ -110,7 +111,7 @@ export function HomeScreen({ nav }: { nav: NavigationActions }) {
             </Text>
           </Pressable>
           <Pressable
-            onPress={() => nav.push({ name: 'settings' })}
+            onPress={() => nav.switchTab('settings')}
             style={[styles.gearBtn, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}
             accessibilityLabel="Settings"
           >
@@ -118,6 +119,12 @@ export function HomeScreen({ nav }: { nav: NavigationActions }) {
           </Pressable>
         </View>
       </View>
+
+      <ScrollView
+        style={{ flex: 1 }}
+        contentContainerStyle={styles.container}
+        showsVerticalScrollIndicator={false}
+      >
 
       {/* Global Search */}
       <TextInput
@@ -424,13 +431,22 @@ export function HomeScreen({ nav }: { nav: NavigationActions }) {
           </View>
         </>
       )}
-    </ScrollView>
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  stickyHead: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+  },
   container: { padding: 14, paddingBottom: 28, gap: 12 },
-  topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   brandRow: { flexDirection: 'row', alignItems: 'center', gap: 9 },
   brandIcon: { width: 32, height: 32, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },
   title: { fontSize: 19, fontWeight: '800', letterSpacing: -0.3 },

@@ -1,4 +1,4 @@
-export type MainTab = 'home' | 'dex' | 'guide' | 'calc' | 'events';
+export type MainTab = 'home' | 'dex' | 'guide' | 'calc' | 'events' | 'settings';
 export type DexSubTab = 'pidols' | 'supports' | 'skills' | 'items' | 'drinks' | 'challenge';
 export type GuideSubTab = 'run' | 'walkthrough' | 'tiers' | 'builds' | 'tips';
 export type CalcSubTab = 'rank' | 'lesson' | 'memory' | 'contest';

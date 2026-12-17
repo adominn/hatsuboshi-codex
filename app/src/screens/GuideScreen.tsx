@@ -56,7 +56,12 @@ export function GuideScreen({
 
   // Tier List state
   const [tierKind, setTierKind] = useState<'pidols' | 'supports'>('pidols');
-  const [tierMode, setTierMode] = useState<'legend' | 'hif'>('legend');
+  const [tierMode, setTierMode] = useState<'legend' | 'hif'>(
+    settings.defaultScenario === 'hif' ? 'hif' : 'legend',
+  );
+  useEffect(() => {
+    setTierMode(settings.defaultScenario === 'hif' ? 'hif' : 'legend');
+  }, [settings.defaultScenario]);
   const [tierPlan, setTierPlan] = useState<'All' | PlanType>('All');
   const [tierAttr, setTierAttr] = useState<'All' | AttrType>('All');
 
@@ -173,13 +178,14 @@ export function GuideScreen({
   }, [glossaryQuery]);
 
   return (
-    <ScrollView
-      style={{ flex: 1, backgroundColor: theme.bgCanvas }}
-      contentContainerStyle={styles.container}
-      showsVerticalScrollIndicator={false}
-    >
-      {/* Top Header */}
-      <View style={styles.topRow}>
+    <View style={{ flex: 1, backgroundColor: theme.bgCanvas }}>
+      {/* Sticky Top Header */}
+      <View
+        style={[
+          styles.stickyHead,
+          { backgroundColor: theme.bgCanvas, borderBottomColor: theme.borderHairline },
+        ]}
+      >
         <View style={{ flex: 1 }}>
           <Text style={[styles.title, { color: theme.textPrimary }]}>Producer Guide</Text>
           <Text style={[styles.sub, { color: theme.textMuted }]}>
@@ -187,12 +193,18 @@ export function GuideScreen({
           </Text>
         </View>
         <Pressable
-          onPress={() => nav.push({ name: 'settings' })}
+          onPress={() => nav.switchTab('settings')}
           style={[styles.gearBtn, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}
         >
           <Settings size={18} color={theme.textSecondary} />
         </Pressable>
       </View>
+
+      <ScrollView
+        style={{ flex: 1 }}
+        contentContainerStyle={styles.container}
+        showsVerticalScrollIndicator={false}
+      >
 
       {/* Main Guide Switcher */}
       <ChipRail>
@@ -949,13 +961,22 @@ export function GuideScreen({
         onSelect={(s) => togglePinDeck(s.id)}
         onClose={() => setDeckModalOpen(false)}
       />
-    </ScrollView>
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  stickyHead: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+  },
   container: { padding: 14, paddingBottom: 30, gap: 11 },
-  topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   title: { fontSize: 19, fontWeight: '800', letterSpacing: -0.3 },
   sub: { fontSize: 11.5, marginTop: 1 },
   gearBtn: { width: 34, height: 34, borderRadius: 10, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },

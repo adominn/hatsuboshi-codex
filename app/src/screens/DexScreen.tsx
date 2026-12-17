@@ -327,7 +327,7 @@ export function DexScreen({
           </Text>
         </View>
         <Pressable
-          onPress={() => nav.push({ name: 'settings' })}
+          onPress={() => nav.switchTab('settings')}
           style={[styles.gearBtn, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}
         >
           <Settings size={18} color={theme.textSecondary} />
@@ -708,7 +708,8 @@ export function DexScreen({
           windowSize={7}
           renderItem={({ item: p }) => {
             const idol = idolById.get(p.idolId);
-            const cardUri = resolvePackImage(settings.hdPackBaseUrl, p.hdBasePath, p.portraitUrl);
+            const preferredArt = settings.defaultArt === 'awakened' && p.hdAwakenedPath ? p.hdAwakenedPath : p.hdBasePath;
+            const cardUri = resolvePackImage(settings.hdPackBaseUrl, preferredArt, p.portraitUrl);
             const displayTitle = pickLangText(settings.lang, p.titleEn, p.titleJp);
             const subJp = pickLangSub(settings.lang, p.titleEn, p.titleJp);
             const idolName = idol ? pickLangText(settings.lang, idol.en, idol.nameJp) : `Idol #${p.idolId}`;

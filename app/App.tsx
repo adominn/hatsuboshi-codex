@@ -1,5 +1,5 @@
 import { StatusBar } from 'expo-status-bar';
-import { BookOpen, Calculator, Calendar, Compass, Home } from 'lucide-react-native';
+import { BookOpen, Calculator, Calendar, Compass, Home, Settings } from 'lucide-react-native';
 import React, { useEffect, useMemo, useState } from 'react';
 import { BackHandler, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
@@ -114,7 +114,7 @@ function HatsuboshiAppShell() {
       if (topRoute.name === 'skill') return <SkillDetailScreen id={topRoute.id} nav={nav} />;
       if (topRoute.name === 'event') return <EventDetailScreen id={topRoute.id} nav={nav} />;
       if (topRoute.name === 'banner') return <BannerDetailScreen id={topRoute.id} nav={nav} />;
-      if (topRoute.name === 'settings') return <SettingsScreen nav={nav} />;
+      if (topRoute.name === 'settings') return <SettingsScreen nav={nav} showBack />;
     }
     if (tab === 'home') return <HomeScreen nav={nav} />;
     if (tab === 'dex') return <DexScreen subTab={dexSub} onChangeSubTab={setDexSub} nav={nav} />;
@@ -140,6 +140,7 @@ function HatsuboshiAppShell() {
         />
       );
     }
+    if (tab === 'settings') return <SettingsScreen nav={nav} />;
     return <EventsScreen subTab={eventsSub} onChangeSubTab={setEventsSub} nav={nav} />;
   };
 
@@ -149,6 +150,7 @@ function HatsuboshiAppShell() {
     { id: 'guide', label: 'Guide', Icon: Compass },
     { id: 'calc', label: 'Calc', Icon: Calculator },
     { id: 'events', label: 'Events', Icon: Calendar },
+    { id: 'settings', label: 'Settings', Icon: Settings },
   ];
 
   return (
@@ -163,7 +165,7 @@ function HatsuboshiAppShell() {
         ]}
       >
         {navTabs.map(({ id, label, Icon }) => {
-          const active = !topRoute && tab === id;
+          const active = (!topRoute && tab === id) || (topRoute?.name === 'settings' && id === 'settings');
           return (
             <Pressable
               key={id}
@@ -173,9 +175,14 @@ function HatsuboshiAppShell() {
               accessibilityState={{ selected: active }}
             >
               <View style={[styles.tabPill, active && { backgroundColor: theme.brandTint }]}>
-                <Icon size={19} color={active ? theme.brand : theme.textMuted} />
+                <Icon size={18} color={active ? theme.brand : theme.textMuted} />
               </View>
-              <Text style={[styles.tabLabel, { color: active ? theme.brand : theme.textMuted }]}>{label}</Text>
+              <Text
+                numberOfLines={1}
+                style={[styles.tabLabel, { color: active ? theme.brand : theme.textMuted }]}
+              >
+                {label}
+              </Text>
             </Pressable>
           );
         })}
@@ -213,14 +220,14 @@ const styles = StyleSheet.create({
     gap: 3,
   },
   tabPill: {
-    width: 46,
-    height: 28,
+    width: 40,
+    height: 27,
     borderRadius: 999,
     alignItems: 'center',
     justifyContent: 'center',
   },
   tabLabel: {
-    fontSize: 10.5,
+    fontSize: 10,
     fontWeight: '700',
   },
 });

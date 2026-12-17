@@ -14,8 +14,26 @@ export type EffectTag =
   | 'Extra Play';
 export type LangMode = 'en' | 'ruby' | 'both';
 export type ThemeMode = 'light' | 'dark';
-export type OshiId = 'hatsuboshi' | 'saki' | 'temari' | 'kotone' | 'hiro' | 'tsubame' | 'sena' | 'ume';
+export type OshiId =
+  | 'hatsuboshi'
+  | 'saki'
+  | 'temari'
+  | 'kotone'
+  | 'mao'
+  | 'lilja'
+  | 'china'
+  | 'sumika'
+  | 'hiro'
+  | 'rinami'
+  | 'ume'
+  | 'sena'
+  | 'misuzu'
+  | 'tsubame'
+  | 'kanae';
 export type TimezoneMode = 'local' | 'jst';
+export type DefaultArtMode = 'base' | 'awakened';
+export type DefaultScenarioMode = 'hajime' | 'nia' | 'hif';
+export type DefaultHajimeDiff = 'regular' | 'pro' | 'master' | 'legend';
 
 export type RubySegment = [string, string | null];
 

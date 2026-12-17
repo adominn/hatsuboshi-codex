@@ -43,7 +43,12 @@ import { NavigationActions } from '../types/navigation';
 function BackBar({ onBack, right }: { onBack: () => void; right?: React.ReactNode }) {
   const { theme } = useApp();
   return (
-    <View style={styles.backBar}>
+    <View
+      style={[
+        styles.backBarSticky,
+        { backgroundColor: theme.bgCanvas, borderBottomColor: theme.borderHairline },
+      ]}
+    >
       <Pressable
         onPress={onBack}
         style={[styles.backBtn, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}
@@ -86,12 +91,16 @@ export function PIdolDetailScreen({ id, nav }: { id: number; nav: NavigationActi
     p.hdAwakenedPath,
     sigSkillPlus?.iconUrl || p.portraitUrl,
   );
-  const heroSlides = [
-    { uri: baseArtUri, label: 'Base Illustration', subtitle: `${p.rarity} · ${p.plan}` },
-    ...(p.hdAwakenedAsset
-      ? [{ uri: awakenedArtUri, label: 'Lv.3 Awakened Art ★', subtitle: p.recommendedEffect }]
-      : []),
-  ];
+  const baseSlide = { uri: baseArtUri, label: 'Base Illustration', subtitle: `${p.rarity} · ${p.plan}` };
+  const awakenedSlide = p.hdAwakenedAsset
+    ? { uri: awakenedArtUri, label: 'Lv.3 Awakened Art ★', subtitle: p.recommendedEffect }
+    : null;
+  const heroSlides =
+    settings.defaultArt === 'awakened' && awakenedSlide
+      ? [awakenedSlide, baseSlide]
+      : awakenedSlide
+      ? [baseSlide, awakenedSlide]
+      : [baseSlide];
 
   const pinId = `pidol:${p.id}`;
   const isPinned = pinnedDeck.includes(pinId);
@@ -101,8 +110,9 @@ export function PIdolDetailScreen({ id, nav }: { id: number; nav: NavigationActi
   const pTier = getPIdolTier(p.id);
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: theme.bgCanvas }} contentContainerStyle={styles.container}>
+    <View style={{ flex: 1, backgroundColor: theme.bgCanvas }}>
       <BackBar onBack={nav.pop} right={<PlanBadge plan={p.plan} />} />
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.container}>
 
       {/* Full-Width Swipeable Crystal-Clear HD Hero */}
       <View style={[styles.heroCard, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}>
@@ -357,7 +367,8 @@ export function PIdolDetailScreen({ id, nav }: { id: number; nav: NavigationActi
           );
         })}
       </View>
-    </ScrollView>
+      </ScrollView>
+    </View>
   );
 }
 
@@ -375,7 +386,7 @@ export function SupportDetailScreen({ id, nav }: { id: string; nav: NavigationAc
   const artUri = resolvePackImage(settings.hdPackBaseUrl, s.hdPath, s.artworkUrl);
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: theme.bgCanvas }} contentContainerStyle={styles.container}>
+    <View style={{ flex: 1, backgroundColor: theme.bgCanvas }}>
       <BackBar
         onBack={nav.pop}
         right={
@@ -385,6 +396,7 @@ export function SupportDetailScreen({ id, nav }: { id: string; nav: NavigationAc
           </View>
         }
       />
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.container}>
 
       <View style={[styles.heroCard, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}>
         <SsrTopAccent rarity={s.rarity} />
@@ -518,7 +530,8 @@ export function SupportDetailScreen({ id, nav }: { id: string; nav: NavigationAc
           ))}
         </View>
       ) : null}
-    </ScrollView>
+      </ScrollView>
+    </View>
   );
 }
 
@@ -547,7 +560,7 @@ export function SkillDetailScreen({ id, nav }: { id: number; nav: NavigationActi
   );
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: theme.bgCanvas }} contentContainerStyle={styles.container}>
+    <View style={{ flex: 1, backgroundColor: theme.bgCanvas }}>
       <BackBar
         onBack={nav.pop}
         right={
@@ -557,6 +570,7 @@ export function SkillDetailScreen({ id, nav }: { id: number; nav: NavigationActi
           </View>
         }
       />
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.container}>
 
       <View style={[styles.card, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline, gap: 10 }]}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
@@ -681,7 +695,8 @@ export function SkillDetailScreen({ id, nav }: { id: number; nav: NavigationActi
           })}
         </View>
       ) : null}
-    </ScrollView>
+      </ScrollView>
+    </View>
   );
 }
 
@@ -699,10 +714,11 @@ export function EventDetailScreen({ id, nav }: { id: string; nav: NavigationActi
   const tips = ev.guideTips || [];
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: theme.bgCanvas }} contentContainerStyle={styles.container}>
+    <View style={{ flex: 1, backgroundColor: theme.bgCanvas }}>
       <BackBar onBack={nav.pop} />
-      <View style={[styles.heroCard, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}>
-        {bannerUri ? (
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.container}>
+        <View style={[styles.heroCard, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}>
+          {bannerUri ? (
           <Pressable
             onPress={() => openLightbox({ title, images: [{ uri: bannerUri, label: ev.type, subtitle: ev.badge }] })}
             style={{ width: '100%', aspectRatio: 2.8, backgroundColor: '#FFFFFF', position: 'relative' }}
@@ -803,7 +819,8 @@ export function EventDetailScreen({ id, nav }: { id: string; nav: NavigationActi
           ))}
         </View>
       ) : null}
-    </ScrollView>
+      </ScrollView>
+    </View>
   );
 }
 
@@ -862,10 +879,11 @@ export function BannerDetailScreen({ id, nav }: { id: string; nav: NavigationAct
   }));
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: theme.bgCanvas }} contentContainerStyle={styles.container}>
+    <View style={{ flex: 1, backgroundColor: theme.bgCanvas }}>
       <BackBar onBack={nav.pop} />
-      <View style={[styles.heroCard, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}>
-        <SwipeableBannerArt
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.container}>
+        <View style={[styles.heroCard, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}>
+          <SwipeableBannerArt
           accent={b.accent}
           slides={slides}
           height={210}
@@ -1007,13 +1025,21 @@ export function BannerDetailScreen({ id, nav }: { id: string; nav: NavigationAct
           })}
         </View>
       ) : null}
-    </ScrollView>
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { padding: 14, paddingBottom: 30, gap: 11 },
-  backBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  backBarSticky: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 14,
+    paddingVertical: 9,
+    borderBottomWidth: 1,
+  },
   backBtn: {
     flexDirection: 'row',
     alignItems: 'center',

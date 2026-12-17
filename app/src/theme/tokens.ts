@@ -52,10 +52,17 @@ export const OSHI_OPTIONS: Array<{ id: OshiId; name: string; idolId?: number; co
   { id: 'saki', name: 'Saki', idolId: 1, color: '#E84D4D' },
   { id: 'temari', name: 'Temari', idolId: 2, color: '#3F7CE6' },
   { id: 'kotone', name: 'Kotone', idolId: 3, color: '#D99B08' },
+  { id: 'mao', name: 'Mao', idolId: 4, color: '#9C54CC' },
+  { id: 'lilja', name: 'Lilja', idolId: 5, color: '#4A96A8' },
+  { id: 'china', name: 'China', idolId: 6, color: '#EE7B33' },
+  { id: 'sumika', name: 'Sumika', idolId: 7, color: '#65A30D' },
   { id: 'hiro', name: 'Hiro', idolId: 8, color: '#1F9D9D' },
-  { id: 'tsubame', name: 'Tsubame', idolId: 13, color: '#7D66CC' },
-  { id: 'sena', name: 'Sena', idolId: 11, color: '#C98916' },
+  { id: 'rinami', name: 'Rinami', idolId: 9, color: '#EC729C' },
   { id: 'ume', name: 'Ume', idolId: 10, color: '#E65C3E' },
+  { id: 'sena', name: 'Sena', idolId: 11, color: '#C98916' },
+  { id: 'misuzu', name: 'Misuzu', idolId: 12, color: '#5A7394' },
+  { id: 'tsubame', name: 'Tsubame', idolId: 13, color: '#7D66CC' },
+  { id: 'kanae', name: 'Kanae', idolId: 15, color: '#0EA5E9' },
 ];
 
 const OSHI_LIGHT: Record<OshiId, { brand: string; brandTint: string; brandInk: string }> = {
@@ -63,10 +70,17 @@ const OSHI_LIGHT: Record<OshiId, { brand: string; brandTint: string; brandInk: s
   saki: { brand: '#E84D4D', brandTint: '#FDECEC', brandInk: '#A81F1F' },
   temari: { brand: '#3F7CE6', brandTint: '#EBF3FE', brandInk: '#1A4EA8' },
   kotone: { brand: '#D99B08', brandTint: '#FEF5DC', brandInk: '#8A5E00' },
+  mao: { brand: '#9C54CC', brandTint: '#F5ECFC', brandInk: '#6B2899' },
+  lilja: { brand: '#4A96A8', brandTint: '#E8F6F9', brandInk: '#1E6170' },
+  china: { brand: '#EE7B33', brandTint: '#FFF2E8', brandInk: '#B34D0D' },
+  sumika: { brand: '#65A30D', brandTint: '#F1FAD9', brandInk: '#3F6B06' },
   hiro: { brand: '#1F9D9D', brandTint: '#E6F7F7', brandInk: '#0F6363' },
-  tsubame: { brand: '#7D66CC', brandTint: '#F2EEFC', brandInk: '#4C3799' },
-  sena: { brand: '#C98916', brandTint: '#FCF3DE', brandInk: '#805404' },
+  rinami: { brand: '#EC729C', brandTint: '#FDEEF3', brandInk: '#AD2E5A' },
   ume: { brand: '#E65C3E', brandTint: '#FDEEE9', brandInk: '#A33219' },
+  sena: { brand: '#C98916', brandTint: '#FCF3DE', brandInk: '#805404' },
+  misuzu: { brand: '#5A7394', brandTint: '#EDF2F8', brandInk: '#344966' },
+  tsubame: { brand: '#7D66CC', brandTint: '#F2EEFC', brandInk: '#4C3799' },
+  kanae: { brand: '#0EA5E9', brandTint: '#E6F6FE', brandInk: '#0369A1' },
 };
 
 const OSHI_DARK: Record<OshiId, { brand: string; brandTint: string; brandInk: string }> = {
@@ -74,10 +88,17 @@ const OSHI_DARK: Record<OshiId, { brand: string; brandTint: string; brandInk: st
   saki: { brand: '#FF6B6B', brandTint: '#331518', brandInk: '#FF9494' },
   temari: { brand: '#639BFF', brandTint: '#14243B', brandInk: '#92BBFF' },
   kotone: { brand: '#F2BE35', brandTint: '#30240B', brandInk: '#FAD775' },
+  mao: { brand: '#BA78E8', brandTint: '#291738', brandInk: '#D8B4FE' },
+  lilja: { brand: '#6AC1D4', brandTint: '#12292E', brandInk: '#99DFEE' },
+  china: { brand: '#F59352', brandTint: '#301C0E', brandInk: '#FFB685' },
+  sumika: { brand: '#8ED42A', brandTint: '#1E2C0B', brandInk: '#B8EC68' },
   hiro: { brand: '#38C9C9', brandTint: '#102A2A', brandInk: '#72E5E5' },
-  tsubame: { brand: '#A38FF0', brandTint: '#211938', brandInk: '#C4B5FD' },
-  sena: { brand: '#EBB244', brandTint: '#2E220C', brandInk: '#F7D488' },
+  rinami: { brand: '#F48FB1', brandTint: '#331622', brandInk: '#F9B8CE' },
   ume: { brand: '#FF7C5E', brandTint: '#331914', brandInk: '#FFA591' },
+  sena: { brand: '#EBB244', brandTint: '#2E220C', brandInk: '#F7D488' },
+  misuzu: { brand: '#8BA6C9', brandTint: '#182230', brandInk: '#B6CAE6' },
+  tsubame: { brand: '#A38FF0', brandTint: '#211938', brandInk: '#C4B5FD' },
+  kanae: { brand: '#38BDF8', brandTint: '#0E2636', brandInk: '#7DD3FC' },
 };
 
 export function buildTheme(mode: ThemeMode, oshi: OshiId): ThemePalette {
