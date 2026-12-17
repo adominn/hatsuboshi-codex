@@ -1,0 +1,145 @@
+/**
+ * Hatsuboshi Codex — UI/UX v1 Design Tokens
+ * Inspired by Gakuen Idolmaster (Hatsuboshi Gakuen) official color identity:
+ * - Signature Brand Accent: Hatsuboshi Orange (#FF6B1A)
+ * - Default Theme: Hatsuboshi Academy Light (bright crisp campus paper)
+ * - Optional Theme: Stage Dark (OLED neutral charcoal + Hatsuboshi Orange)
+ * - In-Game Semantic Colors: Vocal Pink, Dance Sky, Visual Amber, Assist Mint,
+ *   Sense Coral, Logic Cobalt, Anomaly Berry.
+ */
+
+:root {
+  /* Hatsuboshi Light (Default — Gakumas signature bright academy feel) */
+  --bg-page: #efede8;                  /* Desktop showcase backdrop outside phone */
+  --bg-canvas: #f7f5f0;                /* Inside phone app canvas */
+  --surface-card: #ffffff;             /* Cards, sheets, bottom bar */
+  --surface-elevated: #f2efe9;         /* Subtle nested wells, inputs, segmented track */
+  --surface-hover: #ebe6de;
+
+  --border-hairline: #e7e2d9;
+  --border-control: #d6cfc4;
+
+  --text-primary: #1b1816;             /* Deep warm sumi ink */
+  --text-secondary: #5a534c;
+  --text-muted: #787068;
+  --text-on-accent: #ffffff;
+
+  /* Official Gakumas Brand Color — Hatsuboshi Orange */
+  --brand: #ff6b1a;
+  --brand-hover: #e85a0c;
+  --brand-tint: #fff1e6;
+  --brand-ink: #b84200;
+
+  /* Gakumas Stat Attribute Colors (Vocal / Dance / Visual / Assist) */
+  --vo: #e83d78;
+  --vo-tint: #fdebf2;
+  --vo-ink: #a61c4e;
+
+  --da: #2589f5;
+  --da-tint: #ebf4ff;
+  --da-ink: #1258a8;
+
+  --vi: #e09600;
+  --vi-tint: #fef5dc;
+  --vi-ink: #8f5c00;
+
+  --as: #1ea86b;
+  --as-tint: #e7f7ef;
+  --as-ink: #116b43;
+
+  /* Gakumas Produce Plan Colors */
+  --plan-sense: #f05a28;
+  --plan-sense-tint: #feeee8;
+  --plan-logic: #2979e8;
+  --plan-logic-tint: #ebf3fe;
+  --plan-anomaly: #9b35a8;
+  --plan-anomaly-tint: #f7ebfa;
+
+  /* Rarity & Status */
+  --ssr: #d98200;
+  --ssr-tint: #fff3d1;
+  --sr: #5b6b82;
+  --sr-tint: #edf1f7;
+
+  --pos: #15803d;
+  --pos-tint: #dcfce7;
+  --neg: #c82333;
+  --neg-tint: #fdebec;
+  --warn: #b45309;
+  --warn-tint: #fef3c7;
+
+  /* Phone Bezel & Radii */
+  --phone-bezel: #221f1d;
+  --radius-card: 16px;
+  --radius-inner: 12px;
+  --radius-control: 10px;
+  --radius-tag: 6px;
+  --radius-pill: 999px;
+
+  --font-ui: "Inter", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-jp: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif;
+
+  --shadow-frame: 0 24px 60px rgba(27, 24, 22, 0.18);
+  --shadow-sheet: 0 -10px 30px rgba(27, 24, 22, 0.16);
+}
+
+:root[data-theme="dark"] {
+  /* Stage Dark — True neutral charcoal + Hatsuboshi Orange */
+  --bg-page: #0a0909;
+  --bg-canvas: #121110;
+  --surface-card: #1c1a19;
+  --surface-elevated: #262321;
+  --surface-hover: #302c29;
+
+  --border-hairline: #2d2927;
+  --border-control: #423c38;
+
+  --text-primary: #faf8f5;
+  --text-secondary: #b8b0a8;
+  --text-muted: #8f877f;
+  --text-on-accent: #140a04;
+
+  --brand: #ff7c33;
+  --brand-hover: #ff9152;
+  --brand-tint: #2e1a0e;
+  --brand-ink: #ff9c66;
+
+  --vo: #ff6699;
+  --vo-tint: #311520;
+  --vo-ink: #ff8cb2;
+
+  --da: #5aa5ff;
+  --da-tint: #13253b;
+  --da-ink: #8ac0ff;
+
+  --vi: #f5b938;
+  --vi-tint: #30240b;
+  --vi-ink: #f8cc6b;
+
+  --as: #38cf8b;
+  --as-tint: #112b1f;
+  --as-ink: #6ee0ab;
+
+  --plan-sense: #ff7a4d;
+  --plan-sense-tint: #301a12;
+  --plan-logic: #5ea0ff;
+  --plan-logic-tint: #14243b;
+  --plan-anomaly: #cf6be0;
+  --plan-anomaly-tint: #2b1630;
+
+  --ssr: #f5b938;
+  --ssr-tint: #30240b;
+  --sr: #a3b3c9;
+  --sr-tint: #1f252e;
+
+  --pos: #38cf8b;
+  --pos-tint: #122a1f;
+  --neg: #ff6b7a;
+  --neg-tint: #33161a;
+  --warn: #f5b938;
+  --warn-tint: #30240b;
+
+  --phone-bezel: #2b2725;
+  --shadow-frame: 0 28px 70px rgba(0, 0, 0, 0.65);
+  --shadow-sheet: 0 -12px 34px rgba(0, 0, 0, 0.55);
+}

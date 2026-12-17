@@ -1,0 +1,23 @@
+export type MainTab = 'home' | 'dex' | 'guide' | 'calc' | 'events';
+export type DexSubTab = 'pidols' | 'supports' | 'skills' | 'items' | 'drinks' | 'challenge';
+export type GuideSubTab = 'walkthrough' | 'tiers' | 'builds' | 'tips';
+export type CalcSubTab = 'rank' | 'lesson' | 'memory' | 'contest';
+export type EventsSubTab = 'events' | 'banners' | 'contest' | 'road';
+export type ToolsSubTab = 'compare' | 'choices' | 'memories' | 'glossary';
+
+export type DetailRoute =
+  | { name: 'pIdol'; id: number }
+  | { name: 'support'; id: string }
+  | { name: 'skill'; id: number }
+  | { name: 'event'; id: string }
+  | { name: 'banner'; id: string }
+  | { name: 'settings' };
+
+export interface NavigationActions {
+  switchTab: (tab: MainTab, sub?: string) => void;
+  push: (route: DetailRoute) => void;
+  pop: () => void;
+  openContestSim: (slotIdx: number) => void;
+  openCompareWith: (supportId: string) => void;
+  openBuildForPIdol: (pIdolId: number) => void;
+}

@@ -1,0 +1,24 @@
+# Dependencies & caches
+node_modules/
+.expo/
+app/dist/
+app/web-build/
+.taste-skill/
+.claude/
+app/.claude/
+
+# Compiled external HD image packs & Android build outputs
+dist-assets/
+app/android/app/src/main/assets/hd/
+app/android/app/build/
+app/android/build/
+app/android/.gradle/
+app/android/local.properties
+*.apk
+*.aab
+*.ipa
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,192 @@
+/**
+ * Hatsuboshi Codex — UI/UX v2 Design Tokens
+ * Official Gakumas color identity + Dynamic Oshi Idol Accent Themes
+ * - Default Theme: Hatsuboshi Academy Light (#FF6B1A)
+ * - Optional Theme: Stage Dark (OLED warm charcoal)
+ * - Oshi Accents: Hatsuboshi Orange, Saki Red, Temari Blue, Kotone Gold,
+ *   Hiro Teal, Sena Crown Gold, Tsubame Violet, Ume Crimson-Orange.
+ */
+
+:root {
+  /* Hatsuboshi Light (Default) */
+  --bg-page: #efede8;
+  --bg-canvas: #f7f5f0;
+  --surface-card: #ffffff;
+  --surface-elevated: #f2efe9;
+  --surface-hover: #ebe6de;
+
+  --border-hairline: #e7e2d9;
+  --border-control: #d6cfc4;
+
+  --text-primary: #1b1816;
+  --text-secondary: #5a534c;
+  --text-muted: #787068;
+  --text-on-accent: #ffffff;
+
+  /* Default Brand Accent — Hatsuboshi Orange */
+  --brand: #ff6b1a;
+  --brand-hover: #e85a0c;
+  --brand-tint: #fff1e6;
+  --brand-ink: #b84200;
+
+  /* Gakumas Stat Attribute Colors */
+  --vo: #e83d78;
+  --vo-tint: #fdebf2;
+  --vo-ink: #a61c4e;
+
+  --da: #2589f5;
+  --da-tint: #ebf4ff;
+  --da-ink: #1258a8;
+
+  --vi: #e09600;
+  --vi-tint: #fef5dc;
+  --vi-ink: #8f5c00;
+
+  --as: #1ea86b;
+  --as-tint: #e7f7ef;
+  --as-ink: #116b43;
+
+  /* Produce Plan Colors */
+  --plan-sense: #f05a28;
+  --plan-sense-tint: #feeee8;
+  --plan-logic: #2979e8;
+  --plan-logic-tint: #ebf3fe;
+  --plan-anomaly: #9b35a8;
+  --plan-anomaly-tint: #f7ebfa;
+
+  /* Rarity & Mode Colors — Authentic Gakumas (Rainbow SSR · Gold SR · Silver R · Prism LR) */
+  --ssr-grad: linear-gradient(115deg, #27d9e6 0%, #4b7bff 28%, #df4bff 55%, #ff5fa2 78%, #ffb732 100%);
+  --ssr-tint: linear-gradient(125deg, rgba(39, 217, 230, 0.14) 0%, rgba(168, 85, 247, 0.14) 50%, rgba(255, 183, 50, 0.16) 100%);
+  --lr-grad: linear-gradient(120deg, #6d28d9 0%, #c026d3 48%, #f59e0b 100%);
+  --lr: #7c3aed;
+  --lr-tint: #f3ecff;
+  --ssr: #9333ea;
+  --sr: #c98600;
+  --sr-tint: #fff3d1;
+  --r: #5b6b82;
+  --r-tint: #edf1f7;
+
+  --pos: #15803d;
+  --pos-tint: #dcfce7;
+  --neg: #c82333;
+  --neg-tint: #fdebec;
+  --warn: #b45309;
+  --warn-tint: #fef3c7;
+
+  /* Challenge Item Variants */
+  --ch-orig: #5a534c;
+  --ch-orig-tint: #f2efe9;
+  --ch-red: #dc2626;
+  --ch-red-tint: #fee2e2;
+  --ch-purple: #7c3aed;
+  --ch-purple-tint: #f3e8ff;
+
+  /* Frame & Radii */
+  --phone-bezel: #221f1d;
+  --radius-card: 16px;
+  --radius-inner: 12px;
+  --radius-control: 10px;
+  --radius-tag: 6px;
+  --radius-pill: 999px;
+
+  --font-ui: "Inter", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-jp: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif;
+
+  --shadow-frame: 0 24px 60px rgba(27, 24, 22, 0.18);
+  --shadow-sheet: 0 -10px 30px rgba(27, 24, 22, 0.16);
+}
+
+:root[data-theme="dark"] {
+  --bg-page: #0a0909;
+  --bg-canvas: #121110;
+  --surface-card: #1c1a19;
+  --surface-elevated: #262321;
+  --surface-hover: #302c29;
+
+  --border-hairline: #2d2927;
+  --border-control: #423c38;
+
+  --text-primary: #faf8f5;
+  --text-secondary: #b8b0a8;
+  --text-muted: #8f877f;
+  --text-on-accent: #140a04;
+
+  --brand: #ff7c33;
+  --brand-hover: #ff9152;
+  --brand-tint: #2e1a0e;
+  --brand-ink: #ff9c66;
+
+  --vo: #ff6699;
+  --vo-tint: #311520;
+  --vo-ink: #ff8cb2;
+
+  --da: #5aa5ff;
+  --da-tint: #13253b;
+  --da-ink: #8ac0ff;
+
+  --vi: #f5b938;
+  --vi-tint: #30240b;
+  --vi-ink: #f8cc6b;
+
+  --as: #38cf8b;
+  --as-tint: #112b1f;
+  --as-ink: #6ee0ab;
+
+  --plan-sense: #ff7a4d;
+  --plan-sense-tint: #301a12;
+  --plan-logic: #5ea0ff;
+  --plan-logic-tint: #14243b;
+  --plan-anomaly: #cf6be0;
+  --plan-anomaly-tint: #2b1630;
+
+  --ssr-grad: linear-gradient(115deg, #3ef2ff 0%, #6894ff 28%, #eb6bff 55%, #ff79b4 78%, #ffd15c 100%);
+  --ssr-tint: linear-gradient(125deg, rgba(62, 242, 255, 0.16) 0%, rgba(192, 132, 252, 0.18) 50%, rgba(255, 209, 92, 0.18) 100%);
+  --lr-grad: linear-gradient(120deg, #8b5cf6 0%, #e879f9 50%, #fbbf24 100%);
+  --lr: #c4b5fd;
+  --lr-tint: #24173a;
+  --ssr: #d8b4fe;
+  --sr: #f5b938;
+  --sr-tint: #30240b;
+  --r: #a3b3c9;
+  --r-tint: #1f252e;
+
+  --pos: #38cf8b;
+  --pos-tint: #122a1f;
+  --neg: #ff6b7a;
+  --neg-tint: #33161a;
+  --warn: #f5b938;
+  --warn-tint: #30240b;
+
+  --ch-orig: #b8b0a8;
+  --ch-orig-tint: #262321;
+  --ch-red: #f87171;
+  --ch-red-tint: #361518;
+  --ch-purple: #c084fc;
+  --ch-purple-tint: #27173b;
+
+  --phone-bezel: #2b2725;
+  --shadow-frame: 0 28px 70px rgba(0, 0, 0, 0.65);
+  --shadow-sheet: 0 -12px 34px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- Oshi Idol Accent Overrides (Light & Dark!) ---------- */
+:root[data-oshi="saki"] { --brand: #e84d4d; --brand-hover: #cf3838; --brand-tint: #fdecec; --brand-ink: #a81f1f; }
+:root[data-theme="dark"][data-oshi="saki"] { --brand: #ff6b6b; --brand-hover: #ff8585; --brand-tint: #331518; --brand-ink: #ff9494; }
+
+:root[data-oshi="temari"] { --brand: #3f7ce6; --brand-hover: #2c67cf; --brand-tint: #ebf3fe; --brand-ink: #1a4ea8; }
+:root[data-theme="dark"][data-oshi="temari"] { --brand: #639bff; --brand-hover: #80b0ff; --brand-tint: #14243b; --brand-ink: #92bbff; }
+
+:root[data-oshi="kotone"] { --brand: #d99b08; --brand-hover: #b88100; --brand-tint: #fef5dc; --brand-ink: #8a5e00; }
+:root[data-theme="dark"][data-oshi="kotone"] { --brand: #f2be35; --brand-hover: #f7cc57; --brand-tint: #30240b; --brand-ink: #fad775; }
+
+:root[data-oshi="hiro"] { --brand: #1f9d9d; --brand-hover: #178282; --brand-tint: #e6f7f7; --brand-ink: #0f6363; }
+:root[data-theme="dark"][data-oshi="hiro"] { --brand: #38c9c9; --brand-hover: #57dada; --brand-tint: #102a2a; --brand-ink: #72e5e5; }
+
+:root[data-oshi="tsubame"] { --brand: #7d66cc; --brand-hover: #674fb8; --brand-tint: #f2eefc; --brand-ink: #4c3799; }
+:root[data-theme="dark"][data-oshi="tsubame"] { --brand: #a38ff0; --brand-hover: #b8a8f5; --brand-tint: #211938; --brand-ink: #c4b5fd; }
+
+:root[data-oshi="sena"] { --brand: #c98916; --brand-hover: #ad730c; --brand-tint: #fcf3de; --brand-ink: #805404; }
+:root[data-theme="dark"][data-oshi="sena"] { --brand: #ebb244; --brand-hover: #f2c366; --brand-tint: #2e220c; --brand-ink: #f7d488; }
+
+:root[data-oshi="ume"] { --brand: #e65c3e; --brand-hover: #cf482b; --brand-tint: #fdeee9; --brand-ink: #a33219; }
+:root[data-theme="dark"][data-oshi="ume"] { --brand: #ff7c5e; --brand-hover: #ff957d; --brand-tint: #331914; --brand-ink: #ffa591; }
