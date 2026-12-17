@@ -12,6 +12,7 @@ import {
   PLAN_LOGOS,
   RANK_ICONS,
   RES_ICONS,
+  resolveSkillCardIcon,
   STAT_ICONS,
 } from '../data/assets';
 import { LR_PRISM_COLORS, SSR_RAINBOW_COLORS } from '../theme/tokens';
@@ -36,7 +37,49 @@ export function PlanBadge({ plan, iconOnly = false }: { plan: PlanType; iconOnly
 }
 
 /**
- * Official Gakumas Plan Effect / Power badge (Good Condition, Concentration, Good Impression, Motivation, Preservation, Strength, Full Power, Shield, Extra Play)
+ * Authentic Gakumas 45°-rotated diamond buff icon (cyan-blue for Logic/Sense/Common, orange for Anomaly stances).
+ */
+export function GakumasDiamondIcon({
+  icon,
+  bgColor = '#19A8F6',
+  size = 18,
+}: {
+  icon: number;
+  bgColor?: string;
+  size?: number;
+}) {
+  const box = Math.round(size * 0.74);
+  return (
+    <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
+      <View
+        style={{
+          width: box,
+          height: box,
+          borderRadius: Math.max(2, Math.round(box * 0.18)),
+          backgroundColor: bgColor,
+          borderWidth: 1,
+          borderColor: 'rgba(255,255,255,0.92)',
+          transform: [{ rotate: '45deg' }],
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <Image
+          source={icon}
+          style={{
+            width: Math.round(box * 0.74),
+            height: Math.round(box * 0.74),
+            transform: [{ rotate: '-45deg' }],
+          }}
+          contentFit="contain"
+        />
+      </View>
+    </View>
+  );
+}
+
+/**
+ * Official Gakumas Plan Effect / Power badge using the authentic diamond glyph.
  */
 export function EffectBadge({
   effect,
@@ -62,25 +105,15 @@ export function EffectBadge({
   }
   const meta = EFFECT_META[tag];
   const icon = EFFECT_ICONS[tag];
+  const diamondBg =
+    tag === 'Strength' || tag === 'Full Power'
+      ? '#F27D24'
+      : tag === 'Extra Play'
+      ? '#E59224'
+      : '#19A8F6';
 
   if (iconOnly) {
-    const dim = compact ? 18 : 22;
-    return (
-      <View
-        style={{
-          width: dim,
-          height: dim,
-          borderRadius: Math.round(dim * 0.28),
-          backgroundColor: meta.color,
-          alignItems: 'center',
-          justifyContent: 'center',
-          borderWidth: 1,
-          borderColor: 'rgba(255,255,255,0.88)',
-        }}
-      >
-        <Image source={icon} style={{ width: dim - 5, height: dim - 5 }} contentFit="contain" />
-      </View>
-    );
+    return <GakumasDiamondIcon icon={icon} bgColor={diamondBg} size={compact ? 19 : 23} />;
   }
 
   return (
@@ -89,14 +122,12 @@ export function EffectBadge({
         styles.effPill,
         compact && styles.effPillCompact,
         {
-          backgroundColor: darkBackdrop ? 'rgba(16,15,14,0.78)' : meta.tint,
+          backgroundColor: darkBackdrop ? 'rgba(16,15,14,0.8)' : meta.tint,
           borderColor: darkBackdrop ? 'rgba(255,255,255,0.22)' : `${meta.color}44`,
         },
       ]}
     >
-      <View style={[styles.effIconBox, { backgroundColor: meta.color }]}>
-        <Image source={icon} style={{ width: 11, height: 11 }} contentFit="contain" />
-      </View>
+      <GakumasDiamondIcon icon={icon} bgColor={diamondBg} size={compact ? 16 : 18} />
       <Text
         style={[
           styles.effText,
@@ -112,13 +143,102 @@ export function EffectBadge({
 }
 
 /**
- * Native Gakumas Skill Card frame:
- * Renders the artwork inside the official rarity border with:
- * - Top-left: Parameter power (e.g. 9, 25, 8×2)
- * - Top-right: '+' upgrade badge when upgraded
- * - Bottom-left: Official Gakumas Effect Logo(s) (Good Condition, Concentration, Impression, Motivation, Preservation, Strength, Full Power, Shield)
- * - Bottom-center: A (Active) / M (Mental) / T (Trouble)
- * - Bottom-right: Official Green Stamina Heart with exact cost (-3, -4, etc.)
+ * Official 4-petal Limit Break diamonds (LB0–LB4) + optional Level Cap badge (matches in-game Support Card tiles).
+ */
+export function SupportLbDiamonds({
+  lb,
+  maxLevel,
+  compact = false,
+  darkBackdrop = false,
+}: {
+  lb: number;
+  maxLevel?: number;
+  compact?: boolean;
+  darkBackdrop?: boolean;
+}) {
+  const pip = compact ? 7 : 8.5;
+  return (
+    <View
+      style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: compact ? 3 : 4,
+        backgroundColor: darkBackdrop ? 'rgba(15,14,13,0.72)' : 'transparent',
+        paddingHorizontal: darkBackdrop ? 6 : 0,
+        paddingVertical: darkBackdrop ? 2.5 : 0,
+        borderRadius: darkBackdrop ? 999 : 0,
+      }}
+    >
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: compact ? 3 : 4 }}>
+        {[1, 2, 3, 4].map((step) => {
+          const filled = lb >= step;
+          return (
+            <View
+              key={step}
+              style={{
+                width: pip,
+                height: pip,
+                borderRadius: 2,
+                transform: [{ rotate: '45deg' }],
+                backgroundColor: filled ? '#FFB830' : darkBackdrop ? 'rgba(255,255,255,0.28)' : 'rgba(140,132,124,0.32)',
+                borderWidth: 1,
+                borderColor: filled ? '#FFF4CC' : 'rgba(255,255,255,0.45)',
+              }}
+            />
+          );
+        })}
+      </View>
+      {maxLevel ? (
+        <Text
+          style={{
+            fontSize: compact ? 9.5 : 10.5,
+            fontWeight: '800',
+            color: darkBackdrop ? '#FFFFFF' : '#7D746B',
+            marginLeft: 2,
+          }}
+        >
+          Lv.{maxLevel}
+        </Text>
+      ) : null}
+    </View>
+  );
+}
+
+/**
+ * Official P-Idol Special Training (✦0–6) & Talent Bloom (❖0–4) indicator strip.
+ */
+export function PIdolLevelStrip({
+  stLv,
+  bloomLb,
+  darkBackdrop = true,
+}: {
+  stLv: number;
+  bloomLb: number;
+  darkBackdrop?: boolean;
+}) {
+  return (
+    <View
+      style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 6,
+        backgroundColor: darkBackdrop ? 'rgba(15,14,13,0.74)' : 'rgba(255,255,255,0.9)',
+        paddingHorizontal: 7,
+        paddingVertical: 2.5,
+        borderRadius: 999,
+      }}
+    >
+      <Text style={{ fontSize: 10.5, fontWeight: '900', color: '#FFD369' }}>✦{stLv}</Text>
+      <Text style={{ fontSize: 10.5, fontWeight: '900', color: '#7DD3FC' }}>❖{bloomLb}</Text>
+    </View>
+  );
+}
+
+/**
+ * Official Gakumas Skill Card Renderer:
+ * Uses the exact official in-game composited card icon (hexagonal frame, rarity border,
+ * exact Param power, official diamond effect icons, '+' upgrade star, A/M arch, and green/blue cost badge).
+ * Falls back cleanly to a framed artwork view only if a card has no composited sprite.
  */
 export function GakumasSkillCardArt({
   skill,
@@ -126,11 +246,28 @@ export function GakumasSkillCardArt({
   size = 64,
 }: {
   skill: SkillCard;
-  uri: string;
+  uri?: string;
   size?: number;
 }) {
+  const { settings } = useApp();
+  const hasOfficialCard = Boolean(skill.hdIconPath || skill.iconUrl);
+  const officialUri = hasOfficialCard ? resolveSkillCardIcon(settings.hdPackBaseUrl, skill) : uri || '';
+
+  if (hasOfficialCard && officialUri) {
+    return (
+      <View style={{ width: size, height: size, borderRadius: Math.round(size * 0.14), overflow: 'hidden' }}>
+        <Image
+          source={{ uri: officialUri }}
+          style={{ width: size, height: size }}
+          contentFit="contain"
+          cachePolicy="memory-disk"
+        />
+      </View>
+    );
+  }
+
   const isLg = size >= 78;
-  const effs: EffectTag[] = (skill.effectTags || []).slice(0, isLg ? 2 : 2);
+  const effs: EffectTag[] = (skill.effectTags || []).slice(0, 2);
   const borderColors: readonly [string, string, ...string[]] =
     skill.rarity === 'LR'
       ? LR_PRISM_COLORS
@@ -142,11 +279,6 @@ export function GakumasSkillCardArt({
       ? ['#5EB4F5', '#2F7CD9']
       : ['#D0CAC1', '#ABA49A'];
 
-  const catLetter = skill.category === 'Mental' ? 'M' : skill.category === 'Trouble' ? 'T' : 'A';
-  const catColor = skill.category === 'Mental' ? '#2A89DF' : skill.category === 'Trouble' ? '#7D5BA6' : '#E85C3A';
-  const heartSize = isLg ? 24 : 19;
-  const effSize = isLg ? 20 : 16;
-
   return (
     <LinearGradient
       colors={borderColors}
@@ -155,79 +287,25 @@ export function GakumasSkillCardArt({
       style={{
         width: size,
         height: size,
-        borderRadius: isLg ? 15 : 12,
-        padding: isLg ? 2.8 : 2.2,
+        borderRadius: isLg ? 14 : 11,
+        padding: isLg ? 2.5 : 2,
       }}
     >
       <View
         style={{
           flex: 1,
-          borderRadius: isLg ? 12.5 : 10,
+          borderRadius: isLg ? 11.5 : 9,
           overflow: 'hidden',
           backgroundColor: '#FAF8F4',
           position: 'relative',
         }}
       >
-        <Image source={{ uri }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk" />
-
-        {/* Top-left: Direct Parameter Power */}
-        {skill.paramPower ? (
-          <View style={[styles.skPowerPill, isLg && { paddingHorizontal: 6, paddingVertical: 1.5 }]}>
-            <Text style={[styles.skPowerText, isLg && { fontSize: 11 }]}>{skill.paramPower}</Text>
-          </View>
-        ) : null}
-
-        {/* Top-right: '+' Upgrade Star */}
-        {skill.upgraded ? (
-          <View style={[styles.skPlusBadge, isLg && { width: 20, height: 20, borderRadius: 10 }]}>
-            <Text style={[styles.skPlusText, isLg && { fontSize: 13 }]}>+</Text>
-          </View>
-        ) : null}
-
-        {/* Bottom-left: Official Gakumas Effect Logo(s) */}
+        {uri ? <Image source={{ uri }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk" /> : null}
         {effs.length > 0 ? (
           <View style={styles.skEffStack}>
-            {effs.map((ef) => {
-              const meta = EFFECT_META[ef];
-              return (
-                <View
-                  key={ef}
-                  style={{
-                    width: effSize,
-                    height: effSize,
-                    borderRadius: 5,
-                    backgroundColor: meta.color,
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    borderWidth: 1,
-                    borderColor: 'rgba(255,255,255,0.92)',
-                  }}
-                >
-                  <Image source={EFFECT_ICONS[ef]} style={{ width: effSize - 5, height: effSize - 5 }} contentFit="contain" />
-                </View>
-              );
-            })}
-          </View>
-        ) : null}
-
-        {/* Bottom-center: Active (A) / Mental (M) tag */}
-        <View style={[styles.skCatPill, { backgroundColor: catColor }]}>
-          <Text style={[styles.skCatText, isLg && { fontSize: 9.5 }]}>{catLetter}</Text>
-        </View>
-
-        {/* Bottom-right: Official Green Stamina Heart with exact cost */}
-        {typeof skill.staminaCost === 'number' && skill.staminaCost > 0 ? (
-          <View style={[styles.skHeartWrap, { width: heartSize, height: heartSize }]}>
-            <Image
-              source={RES_ICONS.stamina}
-              style={{
-                width: heartSize,
-                height: heartSize,
-                tintColor: skill.isTrueStamina ? '#E04444' : '#25B864',
-              }}
-              contentFit="contain"
-            />
-            <Text style={[styles.skHeartText, isLg && { fontSize: 10 }]}>-{skill.staminaCost}</Text>
+            {effs.map((ef) => (
+              <GakumasDiamondIcon key={ef} icon={EFFECT_ICONS[ef]} size={isLg ? 19 : 15} />
+            ))}
           </View>
         ) : null}
       </View>

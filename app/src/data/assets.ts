@@ -79,6 +79,7 @@ export const RES_ICONS = {
   stamina: require('../../assets/gakumas/icons/res_stamina.png'),
   ppoint: require('../../assets/gakumas/icons/res_ppoint.png'),
   sp: require('../../assets/gakumas/icons/res_sp.png'),
+  param: require('../../assets/gakumas/icons/eff_param.png'),
 };
 
 export const RANK_ICONS: Record<string, number> = {
@@ -155,4 +156,20 @@ export function resolvePIdolLandscapeBanner(
     return resolvePackImage(hdPackBaseUrl, landRel, fallbackUrl);
   }
   return resolvePackImage(hdPackBaseUrl, hdBasePath, fallbackUrl);
+}
+
+/** Resolves the official composited in-game skill card sprite (frame + param + diamond icons + stamina heart). */
+export function resolveSkillCardIcon(
+  hdPackBaseUrl: string,
+  skill: { hdIconPath?: string; iconUrl: string; hdAsset?: string },
+): string {
+  if (skill.hdIconPath) {
+    return resolvePackImage(hdPackBaseUrl, skill.hdIconPath, skill.iconUrl);
+  }
+  if (skill.iconUrl) return skill.iconUrl;
+  return resolvePackImage(
+    hdPackBaseUrl,
+    skill.hdAsset ? `skills/${skill.hdAsset}.webp` : undefined,
+    skill.iconUrl,
+  );
 }

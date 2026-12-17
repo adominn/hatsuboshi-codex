@@ -120,6 +120,7 @@ export interface SkillCard {
   isPreview?: boolean;
   hasDetailImage?: boolean;
   hdAsset?: string;
+  hdIconPath?: string;
   iconUrl: string;
   detailUrl: string;
 }
@@ -145,6 +146,7 @@ export interface PItem {
   hasIconImage?: boolean;
   hasDetailImage?: boolean;
   hdAsset?: string;
+  hdIconPath?: string;
   iconUrl: string;
   detailUrl: string;
 }

@@ -9,11 +9,14 @@ import {
   EffectBadge,
   GakumasSkillCardArt,
   IdolAvatar,
+  PIdolLevelStrip,
   PlanBadge,
   RarityBadge,
   SsrTopAccent,
+  SupportLbDiamonds,
   TierBadge,
 } from '../components/GakumasBadges';
+import { GakumasRichText } from '../components/GakumasRichText';
 import { SegmentedControl } from '../components/SegmentedControl';
 import { useApp } from '../context/AppContext';
 import {
@@ -23,6 +26,7 @@ import {
   RES_ICONS,
   resolvePackImage,
   resolvePIdolLandscapeBanner,
+  resolveSkillCardIcon,
 } from '../data/assets';
 import {
   BANNERS,
@@ -126,6 +130,7 @@ export function PIdolDetailScreen({ id, nav }: { id: number; nav: NavigationActi
           topLeft={
             <>
               <RarityBadge rarity={p.rarity} large />
+              <PIdolLevelStrip stLv={stLv} bloomLb={bloomLb} />
               {pTier ? <TierBadge tier={pTier} large /> : null}
               {p.isLimited ? (
                 <View style={styles.limBadge}>
@@ -150,28 +155,69 @@ export function PIdolDetailScreen({ id, nav }: { id: number; nav: NavigationActi
             {subJp ? <Text style={{ fontSize: 12, color: theme.textMuted }}>{subJp}</Text> : null}
           </View>
 
-          {/* Vo / Da / Vi / Stamina Stats + Official Pictograms */}
-          <View style={styles.statGrid}>
-            {[
-              { label: 'Vocal', attr: 'Vocal' as const, val: st.vo + (stLv >= 4 ? 15 : 0), growth: `+${(st.voGrowth + bloomBonus).toFixed(1)}%`, col: theme.vo },
-              { label: 'Dance', attr: 'Dance' as const, val: st.da + (stLv >= 4 ? 12 : 0), growth: `+${(st.daGrowth + bloomBonus).toFixed(1)}%`, col: theme.da },
-              { label: 'Visual', attr: 'Visual' as const, val: st.vi + (stLv >= 4 ? 8 : 0), growth: `+${(st.viGrowth + bloomBonus).toFixed(1)}%`, col: theme.vi },
-              { label: 'Stamina', attr: null, val: st.stamina + (stLv >= 1 ? 2 : 0) + (stLv >= 5 ? 3 : 0), growth: stLv >= 6 ? '+12% SP' : stLv >= 2 ? '+6% SP' : 'Base', col: theme.as },
-            ].map((s) => (
-              <View key={s.label} style={[styles.statBox, { backgroundColor: theme.surfaceElevated, borderColor: theme.borderHairline }]}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 3 }}>
-                  {s.attr ? (
-                    <AttrIcon type={s.attr} color={s.col} size={11} />
-                  ) : (
-                    <Image source={RES_ICONS.stamina} style={{ width: 11, height: 11, tintColor: s.col }} contentFit="contain" />
-                  )}
-                  <Text style={{ fontSize: 10.5, fontWeight: '700', color: s.col }}>{s.label}</Text>
+          {/* Native Colored Vo / Da / Vi Horizontal Stat Bars + Total + Stamina + Growth % */}
+          {(() => {
+            const voVal = st.vo + (stLv >= 4 ? 15 : 0);
+            const daVal = st.da + (stLv >= 4 ? 12 : 0);
+            const viVal = st.vi + (stLv >= 4 ? 8 : 0);
+            const totalStats = voVal + daVal + viVal;
+            const stamVal = st.stamina + (stLv >= 1 ? 2 : 0) + (stLv >= 5 ? 3 : 0);
+            const maxStat = Math.max(voVal, daVal, viVal, 150);
+            const rows = [
+              { label: 'Vo', attr: 'Vocal' as const, val: voVal, growth: st.voGrowth + bloomBonus, col: theme.vo },
+              { label: 'Da', attr: 'Dance' as const, val: daVal, growth: st.daGrowth + bloomBonus, col: theme.da },
+              { label: 'Vi', attr: 'Visual' as const, val: viVal, growth: st.viGrowth + bloomBonus, col: theme.vi },
+            ];
+            return (
+              <View style={[styles.statBarsCard, { backgroundColor: theme.surfaceElevated, borderColor: theme.borderHairline }]}>
+                <View style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
+                  <View style={{ flex: 1, gap: 6 }}>
+                    {rows.map((r) => (
+                      <View key={r.label} style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}>
+                        <AttrIcon type={r.attr} color={r.col} size={13} />
+                        <Text style={{ width: 20, fontSize: 11, fontWeight: '800', color: r.col }}>{r.label}</Text>
+                        <View style={[styles.statBarTrack, { backgroundColor: theme.surfaceCard }]}>
+                          <View
+                            style={{
+                              width: `${Math.min(100, Math.round((r.val / maxStat) * 100))}%`,
+                              height: '100%',
+                              borderRadius: 999,
+                              backgroundColor: r.col,
+                            }}
+                          />
+                        </View>
+                        <Text style={{ width: 32, textAlign: 'right', fontSize: 12.5, fontWeight: '800', color: theme.textPrimary }}>
+                          {r.val}
+                        </Text>
+                      </View>
+                    ))}
+                  </View>
+                  <View style={[styles.totalCol, { borderLeftColor: theme.borderHairline }]}>
+                    <Text style={{ fontSize: 9.5, fontWeight: '700', color: theme.textMuted }}>TOTAL</Text>
+                    <Text style={{ fontSize: 16, fontWeight: '900', color: theme.textPrimary }}>{totalStats}</Text>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 3, marginTop: 3 }}>
+                      <Image source={RES_ICONS.stamina} style={{ width: 12, height: 12, tintColor: theme.as }} contentFit="contain" />
+                      <Text style={{ fontSize: 12, fontWeight: '800', color: theme.as }}>{stamVal}</Text>
+                    </View>
+                    <Text style={{ fontSize: 9.5, fontWeight: '700', color: theme.brandInk }}>
+                      {stLv >= 6 ? '+12% SP' : stLv >= 2 ? '+6% SP' : 'Base'}
+                    </Text>
+                  </View>
                 </View>
-                <Text style={{ fontSize: 16, fontWeight: '800', color: theme.textPrimary }}>{s.val}</Text>
-                <Text style={{ fontSize: 10, color: theme.textMuted }}>{s.growth}</Text>
+
+                <View style={[styles.growthRow, { borderTopColor: theme.borderHairline }]}>
+                  {rows.map((r) => (
+                    <View key={r.label} style={{ flex: 1, alignItems: 'center', flexDirection: 'row', justifyContent: 'center', gap: 3 }}>
+                      <Text style={{ fontSize: 10.5, fontWeight: '900', color: r.col }}>▲</Text>
+                      <Text style={{ fontSize: 11.5, fontWeight: '800', color: theme.textPrimary }}>
+                        {r.growth.toFixed(1)}%
+                      </Text>
+                    </View>
+                  ))}
+                </View>
               </View>
-            ))}
-          </View>
+            );
+          })()}
 
           {/* Special Training Lv.0-6 */}
           <View style={{ gap: 6 }}>
@@ -266,7 +312,8 @@ export function PIdolDetailScreen({ id, nav }: { id: number; nav: NavigationActi
             </Pressable>
           </View>
           {(() => {
-            const skIcon = resolvePackImage(
+            const skCardUri = resolveSkillCardIcon(settings.hdPackBaseUrl, activeSkill);
+            const skArtUri = resolvePackImage(
               settings.hdPackBaseUrl,
               activeSkill.hdAsset ? `skills/${activeSkill.hdAsset}.webp` : undefined,
               activeSkill.iconUrl,
@@ -280,17 +327,15 @@ export function PIdolDetailScreen({ id, nav }: { id: number; nav: NavigationActi
                     openLightbox({
                       title: skName,
                       images: [
-                        { uri: skIcon, label: 'Unique Skill Artwork' },
-                        ...(settings.lang !== 'en' && activeSkill.hasDetailImage
-                          ? [{ uri: activeSkill.detailUrl, label: 'JP Card Graphic' }]
-                          : []),
+                        { uri: skCardUri, label: 'In-Game Skill Card' },
+                        ...(skArtUri && skArtUri !== skCardUri ? [{ uri: skArtUri, label: 'Clean Card Artwork' }] : []),
                       ],
                     })
                   }
                   style={[styles.skillBannerRow, { backgroundColor: theme.surfaceElevated }]}
                 >
-                  <GakumasSkillCardArt skill={activeSkill} uri={skIcon} size={66} />
-                  <View style={{ flex: 1, gap: 3 }}>
+                  <GakumasSkillCardArt skill={activeSkill} size={68} />
+                  <View style={{ flex: 1, gap: 4 }}>
                     <Text style={{ fontSize: 13.5, fontWeight: '800', color: theme.textPrimary }}>{skName}</Text>
                     <View style={{ flexDirection: 'row', gap: 5, flexWrap: 'wrap', alignItems: 'center' }}>
                       {(activeSkill.effectTags || []).slice(0, 2).map((ef) => (
@@ -300,7 +345,7 @@ export function PIdolDetailScreen({ id, nav }: { id: number; nav: NavigationActi
                         {activeSkill.category} · Cost {activeSkill.contestPower}
                       </Text>
                     </View>
-                    <Text style={{ fontSize: 12, color: theme.textSecondary, marginTop: 2 }}>{skDesc}</Text>
+                    <GakumasRichText text={skDesc} fontSize={12} lineHeight={17} />
                   </View>
                 </Pressable>
               </>
@@ -329,9 +374,9 @@ export function PIdolDetailScreen({ id, nav }: { id: number; nav: NavigationActi
                 style={[styles.skillBannerRow, { backgroundColor: theme.surfaceElevated }]}
               >
                 <Image source={{ uri: itIcon }} style={styles.skillSquareIcon} contentFit="cover" cachePolicy="memory-disk" />
-                <View style={{ flex: 1, gap: 2 }}>
+                <View style={{ flex: 1, gap: 4 }}>
                   <Text style={{ fontSize: 13.5, fontWeight: '800', color: theme.textPrimary }}>{itName}</Text>
-                  <Text style={{ fontSize: 12, color: theme.textSecondary, marginTop: 2 }}>{itDesc}</Text>
+                  <GakumasRichText text={itDesc} fontSize={12} lineHeight={17} />
                 </View>
               </Pressable>
             );
@@ -409,6 +454,7 @@ export function SupportDetailScreen({ id, nav }: { id: string; nav: NavigationAc
           topLeft={
             <>
               <RarityBadge rarity={s.rarity} large />
+              <SupportLbDiamonds lb={lb} maxLevel={s.lbLevels[lb]} darkBackdrop />
               {sTier ? <TierBadge tier={sTier} large /> : null}
             </>
           }
@@ -491,9 +537,15 @@ export function SupportDetailScreen({ id, nav }: { id: string; nav: NavigationAc
                     Lv.{ps.minLv ?? 1}
                   </Text>
                 </View>
-                <Text style={{ flex: 1, fontSize: 12.5, color: unlocked ? theme.textPrimary : theme.textMuted, lineHeight: 17 }}>
-                  {unlocked ? val : `${ps.label} (Unlocks at LB${ps.reqLb})`}
-                </Text>
+                {unlocked ? (
+                  <View style={{ flex: 1 }}>
+                    <GakumasRichText text={val} fontSize={12.5} lineHeight={17} showLineIcons={false} />
+                  </View>
+                ) : (
+                  <Text style={{ flex: 1, fontSize: 12.5, color: theme.textMuted, lineHeight: 17 }}>
+                    {`${ps.label} (Unlocks at LB${ps.reqLb})`}
+                  </Text>
+                )}
               </View>
             );
           })
@@ -575,19 +627,20 @@ export function SkillDetailScreen({ id, nav }: { id: number; nav: NavigationActi
       <View style={[styles.card, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline, gap: 10 }]}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
           <Pressable
-            onPress={() =>
+            onPress={() => {
+              const cardIconUri = resolveSkillCardIcon(settings.hdPackBaseUrl, shown);
               openLightbox({
                 title,
                 images: [
-                  { uri: iconUri, label: mode === 'plus' ? '+ Upgraded Card' : 'Base Card', subtitle: `${shown.plan} · Cost ${shown.contestPower}` },
-                  ...(settings.lang !== 'en' && shown.hasDetailImage
-                    ? [{ uri: shown.detailUrl, label: 'JP In-Game Tooltip' }]
+                  { uri: cardIconUri, label: mode === 'plus' ? 'In-Game Card (+)' : 'In-Game Skill Card', subtitle: `${shown.plan} · Cost ${shown.contestPower}` },
+                  ...(iconUri && iconUri !== cardIconUri
+                    ? [{ uri: iconUri, label: 'Clean Illustration Artwork', subtitle: shown.rarity }]
                     : []),
                 ],
-              })
-            }
+              });
+            }}
           >
-            <GakumasSkillCardArt skill={shown} uri={iconUri} size={92} />
+            <GakumasSkillCardArt skill={shown} size={92} />
           </Pressable>
           <View style={{ flex: 1, gap: 5 }}>
             <Text style={{ fontSize: 17, fontWeight: '800', color: theme.textPrimary }}>{title}</Text>
@@ -655,7 +708,7 @@ export function SkillDetailScreen({ id, nav }: { id: number; nav: NavigationActi
         ) : null}
 
         <View style={[styles.effectWell, { backgroundColor: theme.surfaceElevated }]}>
-          <Text style={{ fontSize: 13.5, color: theme.textPrimary, lineHeight: 20 }}>{desc}</Text>
+          <GakumasRichText text={desc} fontSize={13.5} lineHeight={20} showLineIcons />
         </View>
       </View>
 
@@ -689,7 +742,9 @@ export function SkillDetailScreen({ id, nav }: { id: number; nav: NavigationActi
                   {on ? '✓ ' : '○ '}
                   {cmName} · {cm.price} P-Pts
                 </Text>
-                <Text style={{ fontSize: 11.5, color: theme.textSecondary, marginTop: 2 }}>{cmDesc}</Text>
+                <View style={{ marginTop: 3 }}>
+                  <GakumasRichText text={cmDesc} fontSize={11.5} lineHeight={16} showLineIcons={false} />
+                </View>
               </Pressable>
             );
           })}
@@ -1151,6 +1206,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 2,
   },
+  statBarsCard: { borderRadius: 13, borderWidth: 1, padding: 11, gap: 9 },
+  statBarTrack: { flex: 1, height: 8, borderRadius: 999, overflow: 'hidden' },
+  totalCol: { width: 62, borderLeftWidth: 1, paddingLeft: 10, alignItems: 'center', justifyContent: 'center', gap: 1 },
+  growthRow: { flexDirection: 'row', borderTopWidth: 1, paddingTop: 8 },
   zoomChip: {
     flexDirection: 'row',
     alignItems: 'center',

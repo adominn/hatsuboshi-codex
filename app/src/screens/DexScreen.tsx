@@ -3,7 +3,8 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { ArrowDown, ArrowUp, ArrowUpDown, Maximize2, RotateCcw, SlidersHorizontal, X } from 'lucide-react-native';
 import React, { useMemo, useState } from 'react';
 import { FlatList, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { AttrBadge, AttrIcon, EffectBadge, GakumasSkillCardArt, PlanBadge, RarityBadge, SsrTopAccent } from '../components/GakumasBadges';
+import { AttrBadge, AttrIcon, EffectBadge, GakumasSkillCardArt, PlanBadge, RarityBadge, SsrTopAccent, SupportLbDiamonds } from '../components/GakumasBadges';
+import { GakumasRichText } from '../components/GakumasRichText';
 import { RubyText } from '../components/RubyText';
 import { ChipRail, FilterChip, SegmentedControl, UnderlineTabs } from '../components/SegmentedControl';
 import { SortSheetModal } from '../components/SortSheetModal';
@@ -18,6 +19,7 @@ import {
   PLAN_EFFECT_OPTIONS,
   PLAN_LOGOS,
   resolvePackImage,
+  resolveSkillCardIcon,
 } from '../data/assets';
 import { BASE_SKILL_CARDS, idolById, IDOLS, P_DRINKS, P_IDOLS, P_ITEMS, SUPPORT_CARDS } from '../data/catalog';
 import { CHALLENGE_ITEMS } from '../data/curated';
@@ -819,10 +821,8 @@ export function DexScreen({
                   </View>
                   <View style={styles.supportBottomRow}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, flexShrink: 1 }}>
+                      <SupportLbDiamonds lb={4} maxLevel={s.lbLevels?.[4] ?? (s.rarity === 'SSR' ? 60 : s.rarity === 'SR' ? 50 : 40)} compact darkBackdrop />
                       <AttrBadge type={s.type} />
-                      {(s.effectTags || []).slice(0, 1).map((ef) => (
-                        <EffectBadge key={ef} effect={ef} compact darkBackdrop />
-                      ))}
                     </View>
                     <View style={styles.spPill}>
                       <Text style={styles.spPillText}>
@@ -872,7 +872,8 @@ export function DexScreen({
           ItemSeparatorComponent={() => <View style={{ height: 8 }} />}
           renderItem={({ item: k }) => {
             const locked = k.unlockPlv > settings.plv;
-            const iconUri = resolvePackImage(
+            const cardIconUri = resolveSkillCardIcon(settings.hdPackBaseUrl, k);
+            const rawArtUri = resolvePackImage(
               settings.hdPackBaseUrl,
               k.hdAsset ? `skills/${k.hdAsset}.webp` : undefined,
               k.iconUrl,
@@ -889,11 +890,14 @@ export function DexScreen({
                   onPress={() =>
                     openLightbox({
                       title,
-                      images: [{ uri: iconUri, label: `${k.plan} · ${k.category}` }],
+                      images: [
+                        { uri: cardIconUri, label: `${k.plan} · ${k.category}` },
+                        ...(rawArtUri && rawArtUri !== cardIconUri ? [{ uri: rawArtUri, label: 'Clean Card Artwork' }] : []),
+                      ],
                     })
                   }
                 >
-                  <GakumasSkillCardArt skill={k} uri={iconUri} size={66} />
+                  <GakumasSkillCardArt skill={k} size={66} />
                 </Pressable>
                 <View style={{ flex: 1, gap: 4 }}>
                   <View style={styles.badgeRow}>
@@ -918,9 +922,12 @@ export function DexScreen({
                       {subJp}
                     </Text>
                   ) : null}
-                  <Text style={[styles.cardSub, { color: theme.textSecondary }]} numberOfLines={2}>
-                    {desc || 'Tap to inspect card details & customizations'}
-                  </Text>
+                  <GakumasRichText
+                    text={desc || 'Tap to inspect card details & customizations'}
+                    fontSize={11.5}
+                    lineHeight={16}
+                    numberOfLines={2}
+                  />
                 </View>
               </Pressable>
             );
@@ -981,7 +988,7 @@ export function DexScreen({
                   </View>
                   <Text style={[styles.cardTitle, { color: theme.textPrimary }]}>{title}</Text>
                   {subJp ? <Text style={[styles.cardSubJp, { color: theme.textMuted }]}>{subJp}</Text> : null}
-                  <Text style={[styles.cardSub, { color: theme.textSecondary }]}>{desc || it.sourceType}</Text>
+                  <GakumasRichText text={desc || it.sourceType} fontSize={11.5} lineHeight={16} numberOfLines={2} />
                 </View>
               </View>
             );
@@ -1039,7 +1046,7 @@ export function DexScreen({
                     </View>
                   ) : null}
                   <View style={[styles.effectWell, { backgroundColor: theme.surfaceElevated }]}>
-                    <Text style={{ fontSize: 12.5, color: theme.textPrimary, lineHeight: 18 }}>{desc}</Text>
+                    <GakumasRichText text={desc} fontSize={12.5} lineHeight={18} showLineIcons />
                   </View>
                 </Pressable>
               </View>

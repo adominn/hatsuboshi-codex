@@ -19,6 +19,7 @@ import {
   GakumasSkillCardArt,
   PlanBadge,
   RarityBadge,
+  SupportLbDiamonds,
   TierBadge,
 } from './GakumasBadges';
 import { SegmentedControl } from './SegmentedControl';
@@ -517,18 +518,13 @@ export function RunAssistantView({
             </View>
           </Pressable>
 
-          {/* 6-Slot Support Card Deck Builder with Optional LB Level Tap */}
-          <View style={[styles.card, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline, gap: 9 }]}>
+          {/* 6-Slot Support Card Deck Builder with Optional 4-Petal LB Diamonds */}
+          <View style={[styles.card, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline, gap: 8 }]}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-              <View>
-                <Text style={{ fontSize: 14, fontWeight: '800', color: theme.textPrimary }}>
-                  Support Deck ({equippedSupports.length}/6)
-                </Text>
-                <Text style={{ fontSize: 10.5, color: theme.textMuted }}>
-                  Optional: tap LB pill on any card to set your Limit Break
-                </Text>
-              </View>
-              <View style={{ flexDirection: 'row', gap: 6 }}>
+              <Text style={{ flex: 1, fontSize: 14, fontWeight: '800', color: theme.textPrimary }} numberOfLines={1}>
+                Support Deck ({equippedSupports.length}/6)
+              </Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 0 }}>
                 <Pressable
                   onPress={() => autoFillBestDeck()}
                   style={[styles.smallAction, { backgroundColor: theme.brandTint, borderColor: theme.brand }]}
@@ -547,6 +543,9 @@ export function RunAssistantView({
                 </Pressable>
               </View>
             </View>
+            <Text style={{ fontSize: 11, color: theme.textMuted, marginTop: -3 }}>
+              Tap the 4-diamond LB pill on any card to adjust your Limit Break & Level cap (defaults to Max).
+            </Text>
 
             <View style={styles.deckGrid}>
               {supportSlots.map((sid, idx) => {
@@ -591,7 +590,7 @@ export function RunAssistantView({
                               <Text style={{ fontSize: 8.5, fontWeight: '800', color: '#FFF' }}>RENTAL</Text>
                             </View>
                           ) : null}
-                          {/* Optional 1-tap LB / Level Badge */}
+                          {/* Optional 1-tap 4-Petal LB Diamonds + Cap Level */}
                           <Pressable
                             onPress={() => cycleSlotLb(idx)}
                             style={[
@@ -599,9 +598,11 @@ export function RunAssistantView({
                               { backgroundColor: hasLockedPassives ? 'rgba(217,119,6,0.92)' : 'rgba(15,14,13,0.78)' },
                             ]}
                           >
-                            <Text style={{ fontSize: 9.5, fontWeight: '800', color: '#FFF' }}>
-                              {lb === null ? 'Max' : `LB${lb} · Lv.${lbLv}`}
-                            </Text>
+                            <SupportLbDiamonds
+                              lb={lb === null ? 4 : lb}
+                              maxLevel={lb === null ? sc.lbLevels?.[4] ?? 60 : lbLv ?? 60}
+                              compact
+                            />
                           </Pressable>
                         </View>
                         <View style={{ padding: 6, gap: 2 }}>
