@@ -40,9 +40,6 @@ const MEMORY_TRAITS = [
   { id: 'rental', label: 'Daily Rental' },
 ];
 
-// Cycle optional LB per slot: null (Max/Auto) -> 4 -> 3 -> 2 -> 1 -> 0 -> null
-const LB_CYCLE: Array<number | null> = [null, 4, 3, 2, 1, 0];
-
 export interface ContestPrepTarget {
   plan: PlanType;
   criteria: [number, number, number];
@@ -144,16 +141,6 @@ export function RunAssistantView({
     const rec = buildRecommendationForPIdol(targetP);
     setSupportSlots(Array.from({ length: 6 }, (_, i) => rec.recommendedSupports[i]?.card.id ?? null));
     setSupportLbs([null, null, null, null, null, null]);
-  };
-
-  const cycleSlotLb = (slotIdx: number) => {
-    setSupportLbs((prev) =>
-      prev.map((v, i) => {
-        if (i !== slotIdx) return v;
-        const pos = LB_CYCLE.indexOf(v);
-        return LB_CYCLE[(pos + 1) % LB_CYCLE.length];
-      }),
-    );
   };
 
   const openSaveDialog = () => {
