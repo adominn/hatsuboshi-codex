@@ -926,6 +926,135 @@
     "effectTags": []
   },
   {
+    "id": "s_card-3-0137",
+    "nameEn": "我々に不可能はないッ！",
+    "nameJp": "我々に不可能はないッ！",
+    "type": "Vocal",
+    "rarity": "SSR",
+    "plan": "Logic",
+    "availability": "Event",
+    "isLimited": false,
+    "isFree": true,
+    "releaseDate": "2024-05-16",
+    "characterIds": [
+      2,
+      12,
+      13
+    ],
+    "metaTags": [
+      "SP Rate",
+      "Stat Gain"
+    ],
+    "lbLevels": [
+      40,
+      45,
+      50,
+      55,
+      60
+    ],
+    "upgradeDescEn": "",
+    "passives": [
+      {
+        "reqLb": 0,
+        "minLv": 1,
+        "label": "Initial vocal +52",
+        "vals": [
+          "Initial vocal +52",
+          "Initial vocal +55",
+          "Initial vocal +59",
+          "Initial vocal +62",
+          "Initial vocal +65"
+        ]
+      },
+      {
+        "reqLb": 0,
+        "minLv": 10,
+        "label": "At the end of a vocal SP lesson, vocal +9",
+        "vals": [
+          "At the end of a vocal SP lesson, vocal +9",
+          "At the end of a vocal SP lesson, vocal +9",
+          "At the end of a vocal SP lesson, vocal +9",
+          "At the end of a vocal SP lesson, vocal +9",
+          "At the end of a vocal SP lesson, vocal +13"
+        ]
+      },
+      {
+        "reqLb": 0,
+        "minLv": 20,
+        "label": "At the end of classes or job, vocal +4",
+        "vals": [
+          "At the end of classes or job, vocal +4",
+          "At the end of classes or job, vocal +4",
+          "At the end of classes or job, vocal +4",
+          "At the end of classes or job, vocal +5",
+          "At the end of classes or job, vocal +5"
+        ]
+      },
+      {
+        "reqLb": 0,
+        "minLv": 1,
+        "label": "Vocal SP lesson occurrence rate +14%",
+        "vals": [
+          "Vocal SP lesson occurrence rate +14%",
+          "Vocal SP lesson occurrence rate +14%",
+          "Vocal SP lesson occurrence rate +21%",
+          "Vocal SP lesson occurrence rate +21%",
+          "Vocal SP lesson occurrence rate +21%"
+        ]
+      },
+      {
+        "reqLb": 0,
+        "minLv": 30,
+        "label": "Param increase from this support card event 50%",
+        "vals": [
+          "Param increase from this support card event 50%",
+          "Param increase from this support card event 75%",
+          "Param increase from this support card event 75%",
+          "Param increase from this support card event 75%",
+          "Param increase from this support card event 100%"
+        ]
+      },
+      {
+        "reqLb": 0,
+        "minLv": 2,
+        "label": "Skill card support occurrence rate from this support card event 66.1%",
+        "vals": [
+          "Skill card support occurrence rate from this support card event 66.1%",
+          "Skill card support occurrence rate from this support card event 74.6%",
+          "Skill card support occurrence rate from this support card event 83.1%",
+          "Skill card support occurrence rate from this support card event 91.5%",
+          "Skill card support occurrence rate from this support card event 100%"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "number": 1,
+        "unlockLv": 1,
+        "titleEn": "Support Event 1",
+        "effectEn": ""
+      },
+      {
+        "number": 2,
+        "unlockLv": 20,
+        "titleEn": "Support Event 2",
+        "effectEn": ""
+      },
+      {
+        "number": 3,
+        "unlockLv": 40,
+        "titleEn": "Support Event 3",
+        "effectEn": ""
+      }
+    ],
+    "flavorsEn": [],
+    "assetId": "csprt-3-0137",
+    "hdAsset": "img_general_csprt-3-0137_full",
+    "hdPath": "csprt/csprt-3-0137.webp",
+    "artworkUrl": "https://gkimg.ris.moe/idols/2.png",
+    "effectTags": []
+  },
+  {
     "id": "s_card-3-0122",
     "nameEn": "Photos like these",
     "nameJp": "こんなお写真もありますわ",
@@ -1056,6 +1185,137 @@
     "hdAsset": "img_general_csprt-3-0122_full",
     "hdPath": "csprt/csprt-3-0122.webp",
     "artworkUrl": "https://gkimg.ris.moe/idols/6.png",
+    "effectTags": []
+  },
+  {
+    "id": "s_card-3-0119",
+    "nameEn": "いたずらチャンス♪",
+    "nameJp": "いたずらチャンス♪",
+    "type": "Dance",
+    "rarity": "SSR",
+    "plan": "Logic",
+    "availability": "Permanent",
+    "isLimited": false,
+    "isFree": false,
+    "releaseDate": "2024-05-16",
+    "characterIds": [
+      1,
+      2,
+      3,
+      5,
+      7
+    ],
+    "metaTags": [
+      "SP Rate",
+      "Stat Gain"
+    ],
+    "lbLevels": [
+      40,
+      45,
+      50,
+      55,
+      60
+    ],
+    "upgradeDescEn": "",
+    "passives": [
+      {
+        "reqLb": 0,
+        "minLv": 1,
+        "label": "Dance Param bonus +6.5%",
+        "vals": [
+          "Dance Param bonus +6.5%",
+          "Dance Param bonus +7%",
+          "Dance Param bonus +7.5%",
+          "Dance Param bonus +8%",
+          "Dance Param bonus +8.5%"
+        ]
+      },
+      {
+        "reqLb": 0,
+        "minLv": 5,
+        "label": "Lv.2",
+        "vals": [
+          "Lv.2",
+          "Lv.2",
+          "Lv.2",
+          "Lv.3",
+          "Lv.3"
+        ]
+      },
+      {
+        "reqLb": 0,
+        "minLv": 10,
+        "label": "Lv.2",
+        "vals": [
+          "Lv.2",
+          "Lv.2",
+          "Lv.2",
+          "Lv.2",
+          "Lv.3"
+        ]
+      },
+      {
+        "reqLb": 0,
+        "minLv": 1,
+        "label": "At the end of a dance SP lesson, dance +13",
+        "vals": [
+          "At the end of a dance SP lesson, dance +13",
+          "At the end of a dance SP lesson, dance +13",
+          "At the end of a dance SP lesson, dance +17",
+          "At the end of a dance SP lesson, dance +17",
+          "At the end of a dance SP lesson, dance +17"
+        ]
+      },
+      {
+        "reqLb": 0,
+        "minLv": 25,
+        "label": "Param increase from this support card event 50%",
+        "vals": [
+          "Param increase from this support card event 50%",
+          "Param increase from this support card event 75%",
+          "Param increase from this support card event 75%",
+          "Param increase from this support card event 75%",
+          "Param increase from this support card event 100%"
+        ]
+      },
+      {
+        "reqLb": 0,
+        "minLv": 2,
+        "label": "Skill card support occurrence rate from this support card event 66.1%",
+        "vals": [
+          "Skill card support occurrence rate from this support card event 66.1%",
+          "Skill card support occurrence rate from this support card event 74.6%",
+          "Skill card support occurrence rate from this support card event 83.1%",
+          "Skill card support occurrence rate from this support card event 91.5%",
+          "Skill card support occurrence rate from this support card event 100%"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "number": 1,
+        "unlockLv": 1,
+        "titleEn": "Support Event 1",
+        "effectEn": ""
+      },
+      {
+        "number": 2,
+        "unlockLv": 20,
+        "titleEn": "Support Event 2",
+        "effectEn": ""
+      },
+      {
+        "number": 3,
+        "unlockLv": 40,
+        "titleEn": "Support Event 3",
+        "effectEn": ""
+      }
+    ],
+    "flavorsEn": [],
+    "assetId": "csprt-3-0119",
+    "hdAsset": "img_general_csprt-3-0119_full",
+    "hdPath": "csprt/csprt-3-0119.webp",
+    "artworkUrl": "https://gkimg.ris.moe/idols/1.png",
     "effectTags": []
   },
   {

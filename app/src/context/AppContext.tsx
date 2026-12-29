@@ -44,7 +44,7 @@ const DEFAULT_SETTINGS: AppSettings = {
 
 const STORAGE_KEY = 'hatsuboshi_codex_state_v1';
 const ICON_CACHE_REV_KEY = 'hatsuboshi_codex_asset_rev';
-const CURRENT_ASSET_REV = '2026-12-17-r4';
+const CURRENT_ASSET_REV = '2026-12-29-r5';
 
 /** Returns JST Gakumas day key (rolls over at 05:00 JST = UTC+9 minus 5h = UTC+4) */
 export function getGakumasDayKey(now = new Date()): string {
