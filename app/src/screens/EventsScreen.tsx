@@ -11,6 +11,7 @@ import {
   IDOL_ICONS,
   pickLangSub,
   pickLangText,
+  PLAN_LOGOS,
   resolvePackImage,
   resolvePIdolLandscapeBanner,
 } from '../data/assets';
@@ -33,7 +34,11 @@ import {
   SortDir,
   sortEvents,
 } from '../lib/sorting';
+import { matchesSearch } from '../lib/search';
+import { PlanType } from '../types/gakumas';
 import { EventsSubTab, NavigationActions } from '../types/navigation';
+
+const PLAYABLE_IDOLS = IDOLS.filter((i) => i.id !== 14);
 
 export function EventsScreen({
   subTab,
@@ -50,6 +55,10 @@ export function EventsScreen({
   const [query, setQuery] = useState('');
   const [eventTypeFilter, setEventTypeFilter] = useState<string>('All');
   const [bannerType, setBannerType] = useState<'All' | 'Fes' | 'Limited' | 'Platina'>('All');
+  const [bannerPlan, setBannerPlan] = useState<'All' | PlanType>('All');
+  const [bannerIdolId, setBannerIdolId] = useState<number | null>(null);
+  const [contestPlan, setContestPlan] = useState<'All' | PlanType>('All');
+  const [roadPlan, setRoadPlan] = useState<'All' | PlanType>('All');
   const [filterOpen, setFilterOpen] = useState(false);
   const [sortOpen, setSortOpen] = useState(false);
   const [eventSort, setEventSort] = useState<{ key: EventSortKey; dir: SortDir }>({ key: 'releaseOrder', dir: 'desc' });
@@ -66,40 +75,71 @@ export function EventsScreen({
 
   const displayedEvents = useMemo(() => {
     if (eventSection === 'current') return currentEvents;
-    const q = query.trim().toLowerCase();
+    const q = query.trim();
     const list = pastEvents.filter((e) => {
       if (eventTypeFilter !== 'All' && e.type !== eventTypeFilter) return false;
       if (!q) return true;
-      return e.nameEn.toLowerCase().includes(q) || e.nameJp.toLowerCase().includes(q) || e.type.toLowerCase().includes(q);
+      const featNames = (e.featuredIdolIds || []).flatMap((id) => {
+        const idl = idolById.get(id);
+        return idl ? [idl.en, idl.nameJp] : [];
+      });
+      return matchesSearch(q, [e.nameEn, e.nameJp, e.type, ...featNames]);
     });
     return sortEvents(list, eventSort.key, eventSort.dir, settings.lang);
   }, [eventSection, currentEvents, pastEvents, query, eventTypeFilter, eventSort, settings.lang]);
 
   const displayedBanners = useMemo(() => {
-    if (bannerSection === 'current') return currentBanners;
-    const q = query.trim().toLowerCase();
-    const list = pastBanners.filter((b) => {
+    const baseList = bannerSection === 'current' ? currentBanners : pastBanners;
+    if (bannerSection === 'current' && bannerPlan === 'All' && bannerIdolId === null) return currentBanners;
+    const q = query.trim();
+    const list = (bannerSection === 'current' ? BANNERS : baseList).filter((b) => {
       if (bannerType !== 'All' && b.type !== bannerType) return false;
+      if (bannerPlan !== 'All') {
+        const pMatch = b.featuredPIdolIds.some((pid) => pIdolById.get(pid)?.plan === bannerPlan);
+        const sMatch = (b.featuredSupportIds || []).some((sid) => supportById.get(sid)?.plan === bannerPlan);
+        if (!pMatch && !sMatch) return false;
+      }
+      if (bannerIdolId !== null) {
+        const pMatch = b.featuredPIdolIds.some((pid) => pIdolById.get(pid)?.idolId === bannerIdolId);
+        const sMatch = (b.featuredSupportIds || []).some((sid) => (supportById.get(sid)?.characterIds || []).includes(bannerIdolId));
+        if (!pMatch && !sMatch) return false;
+      }
       if (!q) return true;
-      return (
-        b.nameEn.toLowerCase().includes(q) ||
-        b.nameJp.toLowerCase().includes(q) ||
-        b.startDate.includes(q) ||
-        b.notesEn.toLowerCase().includes(q)
-      );
+      const featFields = [
+        ...b.featuredPIdolIds.flatMap((pid) => {
+          const p = pIdolById.get(pid);
+          const idl = p ? idolById.get(p.idolId) : undefined;
+          return [p?.titleEn, p?.titleJp, idl?.en, idl?.nameJp];
+        }),
+        ...(b.featuredSupportIds || []).flatMap((sid) => {
+          const s = supportById.get(sid);
+          return [s?.nameEn, s?.nameJp];
+        }),
+      ];
+      return matchesSearch(q, [b.nameEn, b.nameJp, b.startDate, b.notesEn, ...featFields]);
     });
     return sortBanners(list, bannerSort.key, bannerSort.dir, settings.lang);
-  }, [bannerSection, currentBanners, pastBanners, query, bannerType, bannerSort, settings.lang]);
+  }, [bannerSection, currentBanners, pastBanners, query, bannerType, bannerPlan, bannerIdolId, bannerSort, settings.lang]);
 
   const activeSeason = CONTEST_SEASONS[seasonIdx] || CONTEST_SEASONS[0];
   const roadIdols = useMemo(() => {
     const ids = new Set(IDOL_ROAD_STAGES.map((r) => r.idolId));
     return IDOLS.filter((i) => ids.has(i.id));
   }, []);
-  const activeRoadStages = useMemo(() => IDOL_ROAD_STAGES.filter((r) => r.idolId === roadIdolId), [roadIdolId]);
+  const activeRoadStages = useMemo(
+    () =>
+      IDOL_ROAD_STAGES.filter(
+        (r) => r.idolId === roadIdolId && (roadPlan === 'All' || !r.plan || r.plan === roadPlan),
+      ),
+    [roadIdolId, roadPlan],
+  );
 
   const activePastFilterCount =
-    subTab === 'events' ? (eventTypeFilter !== 'All' ? 1 : 0) : bannerType !== 'All' ? 1 : 0;
+    subTab === 'events'
+      ? eventTypeFilter !== 'All'
+        ? 1
+        : 0
+      : (bannerType !== 'All' ? 1 : 0) + (bannerPlan !== 'All' ? 1 : 0) + (bannerIdolId !== null ? 1 : 0);
   const isCustomPastSort =
     subTab === 'events'
       ? eventSort.key !== 'releaseOrder' || eventSort.dir !== 'desc'
@@ -197,6 +237,38 @@ export function EventsScreen({
               { value: 'past', label: `Past Banners (${pastBanners.length})` },
             ]}
           />
+          <ChipRail>
+            <FilterChip
+              label="All Plans"
+              active={bannerPlan === 'All' && bannerIdolId === null}
+              onPress={() => {
+                setBannerPlan('All');
+                setBannerIdolId(null);
+              }}
+            />
+            {(['Sense', 'Logic', 'Anomaly', 'Free'] as PlanType[]).map((pl) => (
+              <FilterChip
+                key={pl}
+                label={pl}
+                active={bannerPlan === pl}
+                onPress={() => setBannerPlan(bannerPlan === pl ? 'All' : pl)}
+                left={<Image source={PLAN_LOGOS[pl]} cachePolicy="none" style={{ width: 14, height: 14 }} contentFit="contain" />}
+              />
+            ))}
+            {PLAYABLE_IDOLS.map((idl) => (
+              <FilterChip
+                key={idl.id}
+                label={settings.lang === 'ruby' ? idl.nameJp.split(' ').pop() || idl.nameJp : idl.en.split(' ')[0]}
+                active={bannerIdolId === idl.id}
+                onPress={() => setBannerIdolId(bannerIdolId === idl.id ? null : idl.id)}
+                left={
+                  IDOL_ICONS[idl.id] ? (
+                    <Image source={IDOL_ICONS[idl.id]} style={{ width: 15, height: 15, borderRadius: 7.5 }} contentFit="cover" />
+                  ) : undefined
+                }
+              />
+            ))}
+          </ChipRail>
           {bannerSection === 'past' ? (
             <View style={styles.searchRow}>
               <TextInput
@@ -521,12 +593,24 @@ export function EventsScreen({
       {subTab === 'contest' && activeSeason ? (
         <>
           <ChipRail>
-            {CONTEST_SEASONS.slice(0, 12).map((cs, idx) => (
+            {CONTEST_SEASONS.slice(0, 14).map((cs, idx) => (
               <FilterChip
                 key={cs.season}
                 label={`Season ${cs.season}${idx === 0 ? ' (Latest)' : ''}`}
                 active={seasonIdx === idx}
                 onPress={() => setSeasonIdx(idx)}
+              />
+            ))}
+          </ChipRail>
+          <ChipRail>
+            <FilterChip label="All Plans" active={contestPlan === 'All'} onPress={() => setContestPlan('All')} />
+            {(['Sense', 'Logic', 'Anomaly', 'Free'] as PlanType[]).map((pl) => (
+              <FilterChip
+                key={pl}
+                label={pl}
+                active={contestPlan === pl}
+                onPress={() => setContestPlan(contestPlan === pl ? 'All' : pl)}
+                left={<Image source={PLAN_LOGOS[pl]} cachePolicy="none" style={{ width: 14, height: 14 }} contentFit="contain" />}
               />
             ))}
           </ChipRail>
@@ -538,7 +622,9 @@ export function EventsScreen({
               Grade 1: 1 unit/slot · Grade 3+: 2 units · Grade 6+: 3 units (Main + Sub Memory each)
             </Text>
           </View>
-          {activeSeason.stages.map((st, idx) => {
+          {activeSeason.stages
+            .filter((st) => contestPlan === 'All' || st.plan === contestPlan)
+            .map((st, idx) => {
             const desc = pickLangText(settings.lang, st.descriptionEn || st.description, st.descriptionJp || st.description);
             return (
               <View
@@ -605,6 +691,18 @@ export function EventsScreen({
                     <Image source={IDOL_ICONS[idl.id]} style={{ width: 17, height: 17, borderRadius: 8.5 }} contentFit="cover" />
                   ) : undefined
                 }
+              />
+            ))}
+          </ChipRail>
+          <ChipRail>
+            <FilterChip label="All Plans" active={roadPlan === 'All'} onPress={() => setRoadPlan('All')} />
+            {(['Sense', 'Logic', 'Anomaly', 'Free'] as PlanType[]).map((pl) => (
+              <FilterChip
+                key={pl}
+                label={pl}
+                active={roadPlan === pl}
+                onPress={() => setRoadPlan(roadPlan === pl ? 'All' : pl)}
+                left={<Image source={PLAN_LOGOS[pl]} cachePolicy="none" style={{ width: 14, height: 14 }} contentFit="contain" />}
               />
             ))}
           </ChipRail>

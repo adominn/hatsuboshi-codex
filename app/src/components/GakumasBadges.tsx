@@ -433,13 +433,14 @@ export function SsrTopAccent({ rarity }: { rarity: RarityType }) {
   );
 }
 
-export function TierBadge({ tier, large = false }: { tier: 'SS' | 'S' | 'A' | 'B' | 'C'; large?: boolean }) {
-  const palette: Record<'SS' | 'S' | 'A' | 'B' | 'C', { bg: string; fg: string }> = {
+export function TierBadge({ tier, large = false }: { tier: 'SS' | 'S' | 'A' | 'B' | 'C' | 'D'; large?: boolean }) {
+  const palette: Record<'SS' | 'S' | 'A' | 'B' | 'C' | 'D', { bg: string; fg: string }> = {
     SS: { bg: '#D93B72', fg: '#FFFFFF' },
     S: { bg: '#F36922', fg: '#FFFFFF' },
     A: { bg: '#2F82DE', fg: '#FFFFFF' },
     B: { bg: '#1F9E77', fg: '#FFFFFF' },
     C: { bg: '#7D746B', fg: '#FFFFFF' },
+    D: { bg: '#5E6470', fg: '#FFFFFF' },
   };
   const { bg, fg } = palette[tier];
   if (tier === 'SS') {

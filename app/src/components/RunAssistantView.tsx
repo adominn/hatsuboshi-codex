@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import {
   AlertTriangle,
   Bookmark,
+  BookmarkCheck,
   CheckCircle2,
   ChevronDown,
   Play,
@@ -27,9 +28,10 @@ import { GakumasRichText } from './GakumasRichText';
 import { ChipRail, FilterChip, SegmentedControl } from './SegmentedControl';
 import { useApp } from '../context/AppContext';
 import { IDOL_ICONS, pickLangText, PLAN_LOGOS, resolvePackImage } from '../data/assets';
-import { getPIdolTier, getSupportTier, idolById, P_IDOLS, pIdolById, supportById, TIERS } from '../data/catalog';
+import { getPIdolTier, getSupportTier, idolById, P_IDOLS, pIdolById, SUPPORT_CARDS, supportById, TIERS } from '../data/catalog';
 import { EVENT_CHOICES } from '../data/curated';
 import { buildRecommendationForPIdol } from '../data/guideData';
+import { matchesSearch } from '../lib/search';
 import { AttrType, PlanType, SavedRunSetup, SupportCard } from '../types/gakumas';
 import { NavigationActions } from '../types/navigation';
 
@@ -57,7 +59,8 @@ export function RunAssistantView({
   onDismissContestTarget?: () => void;
   nav: NavigationActions;
 }) {
-  const { settings, theme, trueEndChecks, toggleTrueEnd, savedRunSetups, saveRunSetup, deleteRunSetup } = useApp();
+  const { settings, theme, trueEndChecks, toggleTrueEnd, savedRunSetups, saveRunSetup, deleteRunSetup, collection } = useApp();
+  const ownedSupportCount = Object.keys(collection.supports).length;
   const insets = useSafeAreaInsets();
 
   const [phase, setPhase] = useState<'setup' | 'live'>('setup');
@@ -141,6 +144,77 @@ export function RunAssistantView({
     const rec = buildRecommendationForPIdol(targetP);
     setSupportSlots(Array.from({ length: 6 }, (_, i) => rec.recommendedSupports[i]?.card.id ?? null));
     setSupportLbs([null, null, null, null, null, null]);
+  };
+
+  /** Builds 5 Own Supports from My Collection (factoring in your real LB0–4!) + 1 best LB4 Friend Rental */
+  const autoFillFromCollection = (targetId = pIdolId) => {
+    const targetP = pIdolById.get(targetId);
+    if (!targetP) return;
+    if (Object.keys(collection.supports).length === 0) {
+      nav.switchTab('dex', 'box');
+      return;
+    }
+    const rec = buildRecommendationForPIdol(targetP);
+    const tierWeight: Record<string, number> = { SS: 420, S: 300, A: 190, B: 90, C: 30 };
+    const ownedPool = SUPPORT_CARDS.filter(
+      (s) => Boolean(collection.supports[s.id]) && (s.plan === 'Free' || s.plan === targetP.plan),
+    ).map((s) => {
+      const entry = collection.supports[s.id]!;
+      const tr = getSupportTier(s.id);
+      const score =
+        (tr ? tierWeight[tr] || 0 : 0) +
+        entry.lb * 55 +
+        (s.plan === targetP.plan ? 180 : 0) +
+        (s.metaTags.includes('SP Rate') ? 120 : 0) +
+        (s.rarity === 'SSR' ? 140 : s.rarity === 'SR' ? 45 : 0);
+      return { card: s, lb: entry.lb, score };
+    });
+
+    const used = new Set<string>();
+    const pickOwned = (stat: AttrType | 'Any', count: number) => {
+      const matches = ownedPool
+        .filter((x) => !used.has(x.card.id) && (stat === 'Any' || x.card.type === stat))
+        .sort((a, b) => b.score - a.score)
+        .slice(0, count);
+      matches.forEach((m) => used.add(m.card.id));
+      return matches;
+    };
+
+    // 5 Own slots: Main Stat -> Secondary Stat -> Assist -> Remaining highest-scoring owned
+    const ownFive = [
+      ...pickOwned(rec.mainStat, 3),
+      ...pickOwned(rec.secondStat, 1),
+      ...pickOwned('Assist', 1),
+    ];
+    if (ownFive.length < 5) {
+      ownFive.push(...pickOwned('Any', 5 - ownFive.length));
+    }
+    const trimmedOwn = ownFive.slice(0, 5);
+
+    // 6th slot = Friend Rental (LB4): pick top recommended meta Main-Stat / core SSR not already in the 5 own slots
+    const rentalCard =
+      rec.recommendedSupports.map((r) => r.card).find((c) => !used.has(c.id)) ||
+      SUPPORT_CARDS.find((c) => !used.has(c.id) && c.type === rec.mainStat && (c.plan === targetP.plan || c.plan === 'Free')) ||
+      null;
+
+    const nextSlots: Array<string | null> = [
+      trimmedOwn[0]?.card.id ?? null,
+      trimmedOwn[1]?.card.id ?? null,
+      trimmedOwn[2]?.card.id ?? null,
+      trimmedOwn[3]?.card.id ?? null,
+      trimmedOwn[4]?.card.id ?? null,
+      rentalCard?.id ?? null,
+    ];
+    const nextLbs: Array<number | null> = [
+      trimmedOwn[0]?.lb ?? null,
+      trimmedOwn[1]?.lb ?? null,
+      trimmedOwn[2]?.lb ?? null,
+      trimmedOwn[3]?.lb ?? null,
+      trimmedOwn[4]?.lb ?? null,
+      rentalCard ? 4 : null,
+    ];
+    setSupportSlots(nextSlots);
+    setSupportLbs(nextLbs);
   };
 
   const openSaveDialog = () => {
@@ -304,6 +378,8 @@ export function RunAssistantView({
           id: `${s.id}-ev-${ev.number}`,
           kind: 'support' as const,
           sourceName: pickLangText(settings.lang, s.nameEn, s.nameJp),
+          sourceEn: s.nameEn,
+          sourceJp: s.nameJp,
           attr: s.type,
           title: ev.titleEn,
           lockedByLb: lb !== null && ev.unlockLv > capLv,
@@ -314,19 +390,18 @@ export function RunAssistantView({
       id: ev.id,
       kind: 'produce' as const,
       sourceName: ev.sourceName,
+      sourceEn: ev.sourceName,
+      sourceJp: '',
       attr: null as AttrType | null,
       title: ev.titleEn,
       lockedByLb: false,
       choices: ev.choices.map((c, i) => ({ label: `Choice ${i + 1}: ${c.en}`, out: c.out })),
     }));
     const combined = eventScope === 'produce' ? produceEvents : [...scEvents, ...produceEvents];
-    const q = eventQuery.trim().toLowerCase();
+    const q = eventQuery.trim();
     if (!q) return combined;
-    return combined.filter(
-      (ev) =>
-        ev.title.toLowerCase().includes(q) ||
-        ev.sourceName.toLowerCase().includes(q) ||
-        ev.choices.some((c) => c.label.toLowerCase().includes(q) || c.out.toLowerCase().includes(q)),
+    return combined.filter((ev) =>
+      matchesSearch(q, [ev.title, ev.sourceName, ev.sourceEn, ev.sourceJp, ...ev.choices.flatMap((c) => [c.label, c.out])]),
     );
   }, [equippedPairs, eventScope, eventQuery, settings.lang]);
 
@@ -336,18 +411,13 @@ export function RunAssistantView({
   );
 
   const filteredSavedSetups = useMemo(() => {
-    const q = savedQuery.trim().toLowerCase();
+    const q = savedQuery.trim();
     return savedRunSetups.filter((st) => {
       const sp = pIdolById.get(st.pIdolId);
       if (savedPlan !== 'All' && sp && sp.plan !== savedPlan) return false;
       if (!q) return true;
       const idl = sp ? idolById.get(sp.idolId) : undefined;
-      return (
-        st.name.toLowerCase().includes(q) ||
-        (sp?.titleEn.toLowerCase().includes(q) ?? false) ||
-        (idl?.en.toLowerCase().includes(q) ?? false) ||
-        (sp?.plan.toLowerCase().includes(q) ?? false)
-      );
+      return matchesSearch(q, [st.name, sp?.titleEn, sp?.titleJp, idl?.en, idl?.nameJp, sp?.plan]);
     });
   }, [savedRunSetups, savedQuery, savedPlan]);
 
@@ -516,13 +586,28 @@ export function RunAssistantView({
               <Text style={{ flex: 1, fontSize: 14, fontWeight: '800', color: theme.textPrimary }} numberOfLines={1}>
                 Support Deck ({equippedSupports.length}/6)
               </Text>
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 0 }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, flexShrink: 0 }}>
+                <Pressable
+                  onPress={() => autoFillFromCollection()}
+                  style={[
+                    styles.smallAction,
+                    {
+                      backgroundColor: ownedSupportCount > 0 ? theme.brand : theme.surfaceElevated,
+                      borderColor: ownedSupportCount > 0 ? theme.brand : theme.borderControl,
+                    },
+                  ]}
+                >
+                  <BookmarkCheck size={11} color={ownedSupportCount > 0 ? '#FFFFFF' : theme.brandInk} />
+                  <Text style={{ fontSize: 11, fontWeight: '800', color: ownedSupportCount > 0 ? '#FFFFFF' : theme.textPrimary }}>
+                    My Box{ownedSupportCount > 0 ? '' : ' +'}
+                  </Text>
+                </Pressable>
                 <Pressable
                   onPress={() => autoFillBestDeck()}
                   style={[styles.smallAction, { backgroundColor: theme.brandTint, borderColor: theme.brand }]}
                 >
                   <Sparkles size={11} color={theme.brandInk} />
-                  <Text style={{ fontSize: 11, fontWeight: '800', color: theme.brandInk }}>Auto-Fill</Text>
+                  <Text style={{ fontSize: 11, fontWeight: '800', color: theme.brandInk }}>Meta</Text>
                 </Pressable>
                 <Pressable
                   onPress={() => {

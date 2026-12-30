@@ -128,6 +128,24 @@ export function pickLangSub(lang: LangMode, en: string, jp: string): string | nu
   return null;
 }
 
+const OTA_REMOTE_BASE = 'https://raw.githubusercontent.com/adominn/hatsuboshi-codex/data-ota/hd';
+let otaLocalDirUri = '';
+let otaLocalFiles = new Set<string>();
+let otaRemoteFiles = new Set<string>();
+
+/** Registers downloaded OTA HD images (local disk) & known remote-only OTA images on `data-ota`. */
+export function setOtaImageRegistry(localDirUri: string, localFiles: string[], remoteFiles: string[] = []) {
+  otaLocalDirUri = localDirUri.replace(/\/+$/, '');
+  otaLocalFiles = new Set(localFiles.map((f) => f.replace(/^\/+/, '')));
+  otaRemoteFiles = new Set(remoteFiles.map((f) => f.replace(/^\/+/, '')));
+}
+
+export function clearOtaImageRegistry() {
+  otaLocalDirUri = '';
+  otaLocalFiles = new Set();
+  otaRemoteFiles = new Set();
+}
+
 export function resolvePackImage(
   hdPackBaseUrl: string,
   packRelativePath: string | undefined,
@@ -138,6 +156,12 @@ export function resolvePackImage(
     const base = (hdPackBaseUrl || '').trim().replace(/\/+$/, '');
     if (base) {
       return `${base}/${cleanRel}`;
+    }
+    if (otaLocalDirUri && otaLocalFiles.has(cleanRel)) {
+      return `${otaLocalDirUri}/${cleanRel}`;
+    }
+    if (otaRemoteFiles.has(cleanRel)) {
+      return `${OTA_REMOTE_BASE}/${cleanRel}`;
     }
     if (Platform.OS === 'android') {
       return `file:///android_asset/hd/${cleanRel}`;

@@ -8,7 +8,7 @@ A native Android companion app for **Gakuen Idolmaster (学園アイドルマス
 
 [![Latest Release](https://img.shields.io/github/v/release/adominn/hatsuboshi-codex?label=Download%20APK&color=FF6B1A&style=for-the-badge)](https://github.com/adominn/hatsuboshi-codex/releases/latest)
 
-1. Open the **[Releases page](https://github.com/adominn/hatsuboshi-codex/releases/latest)** on your Android phone and download **`Hatsuboshi-Codex-v1.1.0-arm64.apk`** (~108 MB).
+1. Open the **[Releases page](https://github.com/adominn/hatsuboshi-codex/releases/latest)** on your Android phone and download **`Hatsuboshi-Codex-v1.2.0-arm64.apk`** (~109 MB).
 2. Tap the downloaded `.apk` file. If Android asks, enable **Install unknown apps** for your browser or file manager.
 3. Tap **Install**, then open **Hatsuboshi Codex** — all game data, icons, and full card artwork are bundled inside the app so it works smoothly right away.
 
@@ -18,7 +18,10 @@ A native Android companion app for **Gakuen Idolmaster (学園アイドルマス
 
 ## Features
 
-- **Hatsuboshi Dex (`172` P-Idols · `222` Support Cards · `979` Skill Cards · `583` P-Items · `35` P-Drinks · `111` Customizations)**
+- **Hatsuboshi Dex (`172` P-Idols · `222` Support Cards · `979` Skill Cards · `584` P-Items · `35` P-Drinks · `111` Customizations)**
+  - **My Collection (`My Box`):** Track owned P-Idols (`✦0–6`, `❖0–4`) and Support Cards (`LB0–LB4`, exact level) with **`⚡ Quick Select`**, 1-tap **`+ All R & SR`**, JSON backup/sync between phone and emulator, and automatic **`My Box`** deck building inside the Run Helper.
+  - **1-Button Live Data Updates:** Daily GitHub Actions sync keeps MasterDB, English translations, tiers, missions, and new card WebPs up to date — tap **Update** inside **Home** or **Settings** to pull fresh data in seconds without reinstalling the APK.
+  - **Universal Romaji + Japanese Search:** Search every card, idol, skill, item, drink, mission, and event in English, Kanji, Hiragana, Katakana, or Romaji (Hepburn/Kunrei/long-vowel tolerant).
   - Official in-game composited Skill Card frames, Plan & Plan Power icons (`Good Condition`, `Concentration`, `Good Impression`, `Motivation`, `Preservation`, `Strength`, `Full Power`, `Shield`, `Extra Play`), Vocal/Dance/Visual icons, Support LB0–LB4 diamonds & cap levels, P-Idol `✦` / `❖` level strips, and color-highlighted native descriptions.
   - Context-aware **Plan → Plan Power** filters, multi-axis **Sorting** (Release Date, Rarity, Character, Stats, Contest Power, Unlock PLv, Name), and pinch-to-zoom full artwork viewer.
   - Switchable **English / JP + Ruby (Furigana) / EN + JP** text modes.
@@ -26,12 +29,12 @@ A native Android companion app for **Gakuen Idolmaster (学園アイドルマス
   - **Run Helper (`Setup` & `Live Run`):** Pick your P-Idol + 6 Support Cards (with optional per-card LB0–LB4 uncap & passive preview), save & search unlimited **Saved Setups**, run real-time Deck & SP Coverage checks, and view auto-filtered event choices during your produce run.
   - **Visual Mechanics Lab (`Learn`):** Beginner-friendly plain-English guides and 4-step visual exam storyboards for **Logic**, **Sense**, **Anomaly**, **Rest & Memory**, and **Modes** with tappable official example Skill Cards.
   - **Missions Checklist:** Interactive **Daily**, **Weekly**, and **Story Event** mission checklists synced from MasterDB with point bars, Jewel milestones, and automatic 05:00 JST reset.
-  - **Walkthrough, Tier Lists & Best Builds:** Steps 1–8 PlayRun walkthrough with annotated in-game screenshots, searchable **P-Idol (`132`)** & **Support (`100`)** tier rankings (*Hajime Legend* & *H.I.F*), per-idol recommended builds, Event Choices, Support Compare (LB0–LB4), and True End Tracker.
+  - **Walkthrough, Tier Lists & Best Builds:** Steps 1–8 PlayRun walkthrough with annotated in-game screenshots, **100% ranked P-Idol (`172`)** & **Support (`222`)** tier lists (*Hajime Legend* & *H.I.F*, Tiers `SS`–`D`) with Grid/List toggle and Plan/Effect/Owned filters, per-idol recommended builds, Event Choices, Support Compare (LB0–LB4), and True End Tracker.
 - **Exact Produce Calculators**
   - **Produce Rank Calculator:** *Hajime* (Regular / Pro / Master / Legend), *N.I.A* (Pro / Master), and *H.I.F*.
   - **Lesson Calculator**, **Memory Lottery Odds Calculator**, and **Contest Power Estimator**.
 - **Events & Modes**
-  - Active & Past **Story Events (`38`)** (with chapter listings & event missions), **Gacha Banners (`80`)**, **Contest Seasons** (with 1-tap `Farm Memory` handoff to Run Helper), and **Idol Road** (`140` stages across all 14 playable idols).
+  - Active & Past **Story Events (`38`)** (with chapter listings & event missions), **Gacha Banners (`81`)**, **Contest Seasons** (with 1-tap `Farm Memory` handoff to Run Helper), and **Idol Road** (`140` stages across all 14 playable idols).
 - **Personalization**
   - **Hatsuboshi Light** & **Stage Dark** modes, **all 14 playable idol Oshi accent themes**, default P-Idol artwork toggle (`Base` vs `Awakened ★`), Producer Level (`PLv`), and default scenario/difficulty preferences.
 

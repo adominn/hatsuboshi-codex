@@ -927,7 +927,7 @@
   },
   {
     "id": "s_card-3-0137",
-    "nameEn": "我々に不可能はないッ！",
+    "nameEn": "Nothing Is Impossible for Us!",
     "nameJp": "我々に不可能はないッ！",
     "type": "Vocal",
     "rarity": "SSR",
@@ -943,7 +943,8 @@
     ],
     "metaTags": [
       "SP Rate",
-      "Stat Gain"
+      "Stat Gain",
+      "Card Upgrade"
     ],
     "lbLevels": [
       40,
@@ -952,7 +953,7 @@
       55,
       60
     ],
-    "upgradeDescEn": "",
+    "upgradeDescEn": "/ High",
     "passives": [
       {
         "reqLb": 0,
@@ -1031,23 +1032,27 @@
       {
         "number": 1,
         "unlockLv": 1,
-        "titleEn": "Support Event 1",
-        "effectEn": ""
+        "titleEn": "...Two of a Kind?",
+        "effectEn": "Top Secret Mission MemoGet"
       },
       {
         "number": 2,
         "unlockLv": 20,
-        "titleEn": "Support Event 2",
-        "effectEn": ""
+        "titleEn": "Similar Tastes, Too?",
+        "effectEn": "Vocal Increase +20"
       },
       {
         "number": 3,
         "unlockLv": 40,
-        "titleEn": "Support Event 3",
-        "effectEn": ""
+        "titleEn": "Cooperation Between Two of a Kind",
+        "effectEn": "Obtain a random skill card and upgrade"
       }
     ],
-    "flavorsEn": [],
+    "flavorsEn": [
+      "It’ll be bad if we get caught. Make sure no one sees us.",
+      "So it’s a top secret mission for the advancement of Hatsuboshi Academy.",
+      "Somehow, we’re going to complete this highest difficulty mission."
+    ],
     "assetId": "csprt-3-0137",
     "hdAsset": "img_general_csprt-3-0137_full",
     "hdPath": "csprt/csprt-3-0137.webp",
@@ -1189,7 +1194,7 @@
   },
   {
     "id": "s_card-3-0119",
-    "nameEn": "いたずらチャンス♪",
+    "nameEn": "Mischief Time♪",
     "nameJp": "いたずらチャンス♪",
     "type": "Dance",
     "rarity": "SSR",
@@ -1207,7 +1212,8 @@
     ],
     "metaTags": [
       "SP Rate",
-      "Stat Gain"
+      "Stat Gain",
+      "Card Delete"
     ],
     "lbLevels": [
       40,
@@ -1216,7 +1222,7 @@
       55,
       60
     ],
-    "upgradeDescEn": "",
+    "upgradeDescEn": "/ High",
     "passives": [
       {
         "reqLb": 0,
@@ -1233,25 +1239,25 @@
       {
         "reqLb": 0,
         "minLv": 5,
-        "label": "Lv.2",
+        "label": "When skill cards are removed, dance +15 (In production 4x )",
         "vals": [
-          "Lv.2",
-          "Lv.2",
-          "Lv.2",
-          "Lv.3",
-          "Lv.3"
+          "When skill cards are removed, dance +15 (In production 4x )",
+          "When skill cards are removed, dance +15 (In production 4x )",
+          "When skill cards are removed, dance +15 (In production 4x )",
+          "When skill cards are removed, dance +20 (In production 4x )",
+          "When skill cards are removed, dance +20 (In production 4x )"
         ]
       },
       {
         "reqLb": 0,
         "minLv": 10,
-        "label": "Lv.2",
+        "label": "Motivation When acquiring a skill card effect, Dance +3",
         "vals": [
-          "Lv.2",
-          "Lv.2",
-          "Lv.2",
-          "Lv.2",
-          "Lv.3"
+          "Motivation When acquiring a skill card effect, Dance +3",
+          "Motivation When acquiring a skill card effect, Dance +3",
+          "Motivation When acquiring a skill card effect, Dance +3",
+          "Motivation When acquiring a skill card effect, Dance +3",
+          "Motivation When acquiring a skill card effect, Dance +4"
         ]
       },
       {
@@ -1295,28 +1301,34 @@
       {
         "number": 1,
         "unlockLv": 1,
-        "titleEn": "Support Event 1",
-        "effectEn": ""
+        "titleEn": "A Sleepy Chance for Mischief",
+        "effectEn": "Freestyle Arrangement♪Get"
       },
       {
         "number": 2,
         "unlockLv": 20,
-        "titleEn": "Support Event 2",
-        "effectEn": ""
+        "titleEn": "\"Cute\" Revenge",
+        "effectEn": "Dance Increase +20"
       },
       {
         "number": 3,
         "unlockLv": 40,
-        "titleEn": "Support Event 3",
-        "effectEn": ""
+        "titleEn": "A Sweet and Embarrassing Dessert",
+        "effectEn": "Obtain a random skill card and upgrade"
       }
     ],
-    "flavorsEn": [],
+    "flavorsEn": [
+      "If you don’t wake up, I’ll play with your braids～",
+      "W-We should probably stop now...",
+      "Nngh～～～… Agh!? ...Hey, what the heck are you doing!?"
+    ],
     "assetId": "csprt-3-0119",
     "hdAsset": "img_general_csprt-3-0119_full",
     "hdPath": "csprt/csprt-3-0119.webp",
     "artworkUrl": "https://gkimg.ris.moe/idols/1.png",
-    "effectTags": []
+    "effectTags": [
+      "Motivation"
+    ]
   },
   {
     "id": "s_card-3-0118",

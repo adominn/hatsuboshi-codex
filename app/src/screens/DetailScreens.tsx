@@ -1,5 +1,5 @@
 import { Image } from 'expo-image';
-import { ChevronLeft, Maximize2 } from 'lucide-react-native';
+import { Check, ChevronLeft, Maximize2, Plus } from 'lucide-react-native';
 import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SwipeableBannerArt } from '../components/GakumasBannerArt';
@@ -67,11 +67,31 @@ function BackBar({ onBack, right }: { onBack: () => void; right?: React.ReactNod
 
 // ==================== P-IDOL DETAIL (Swipeable HD Base/Awakened Hero + Real Stats!) ====================
 export function PIdolDetailScreen({ id, nav }: { id: number; nav: NavigationActions }) {
-  const { settings, theme, trueEndChecks, toggleTrueEnd, pinnedDeck, togglePinDeck, openLightbox } = useApp();
+  const {
+    settings,
+    theme,
+    trueEndChecks,
+    toggleTrueEnd,
+    pinnedDeck,
+    togglePinDeck,
+    openLightbox,
+    collection,
+    setOwnedPIdol,
+  } = useApp();
   const p = pIdolById.get(id);
   const idol = p ? idolById.get(p.idolId) : undefined;
-  const [stLv, setStLv] = useState(3);
-  const [bloomLb, setBloomLb] = useState(2);
+  const ownedEntry = p ? collection.pIdols[String(p.id)] : undefined;
+  const [stLv, setStLv] = useState(() => ownedEntry?.stLv ?? 3);
+  const [bloomLb, setBloomLb] = useState(() => ownedEntry?.bloomLb ?? 2);
+
+  const handleSetStLv = (lv: number) => {
+    setStLv(lv);
+    if (p && ownedEntry) setOwnedPIdol(p.id, { stLv: lv, bloomLb });
+  };
+  const handleSetBloomLb = (lbVal: number) => {
+    setBloomLb(lbVal);
+    if (p && ownedEntry) setOwnedPIdol(p.id, { stLv, bloomLb: lbVal });
+  };
 
   if (!p || !idol) return null;
 
@@ -219,6 +239,30 @@ export function PIdolDetailScreen({ id, nav }: { id: number; nav: NavigationActi
             );
           })()}
 
+          {/* My Collection Ownership Toggle */}
+          <Pressable
+            onPress={() => {
+              if (ownedEntry) setOwnedPIdol(p.id, null);
+              else setOwnedPIdol(p.id, { stLv, bloomLb });
+            }}
+            style={[
+              styles.actionBtn,
+              {
+                flexDirection: 'row',
+                gap: 6,
+                backgroundColor: ownedEntry ? theme.brandTint : theme.surfaceElevated,
+                borderColor: ownedEntry ? theme.brand : theme.borderControl,
+              },
+            ]}
+          >
+            {ownedEntry ? <Check size={14} color={theme.brandInk} /> : <Plus size={14} color={theme.textPrimary} />}
+            <Text style={{ fontSize: 12.5, fontWeight: '800', color: ownedEntry ? theme.brandInk : theme.textPrimary }}>
+              {ownedEntry
+                ? `In My Collection (✦${ownedEntry.stLv} · LB${ownedEntry.bloomLb}) — Tap to Remove`
+                : `Add to My Collection (✦${stLv} · LB${bloomLb})`}
+            </Text>
+          </Pressable>
+
           {/* Special Training Lv.0-6 */}
           <View style={{ gap: 6 }}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
@@ -231,7 +275,7 @@ export function PIdolDetailScreen({ id, nav }: { id: number; nav: NavigationActi
               {SPECIAL_TRAINING_STEPS.map((s) => (
                 <Pressable
                   key={s.lv}
-                  onPress={() => setStLv(s.lv)}
+                  onPress={() => handleSetStLv(s.lv)}
                   style={[
                     styles.stepBtn,
                     {
@@ -259,7 +303,7 @@ export function PIdolDetailScreen({ id, nav }: { id: number; nav: NavigationActi
               {TALENT_BLOOM_STEPS.map((b) => (
                 <Pressable
                   key={b.lb}
-                  onPress={() => setBloomLb(b.lb)}
+                  onPress={() => handleSetBloomLb(b.lb)}
                   style={[
                     styles.stepBtn,
                     {
@@ -363,7 +407,7 @@ export function PIdolDetailScreen({ id, nav }: { id: number; nav: NavigationActi
           {(() => {
             const itIcon = resolvePackImage(
               settings.hdPackBaseUrl,
-              activeItem.hdAsset ? `pitems/${activeItem.hdAsset}.webp` : undefined,
+              activeItem.hdIconPath || (activeItem.hdAsset ? `pitems/${activeItem.hdAsset}.webp` : undefined),
               activeItem.iconUrl,
             );
             const itName = pickLangText(settings.lang, activeItem.nameEn, activeItem.nameJp);
@@ -419,9 +463,18 @@ export function PIdolDetailScreen({ id, nav }: { id: number; nav: NavigationActi
 
 // ==================== SUPPORT DETAIL (Real 1152x648 HD Hero + Real Passives + Real Events!) ====================
 export function SupportDetailScreen({ id, nav }: { id: string; nav: NavigationActions }) {
-  const { settings, theme, pinnedDeck, togglePinDeck, openLightbox } = useApp();
+  const { settings, theme, pinnedDeck, togglePinDeck, openLightbox, collection, setOwnedSupport } = useApp();
   const s = supportById.get(id);
-  const [lb, setLb] = useState(4);
+  const ownedSup = s ? collection.supports[s.id] : undefined;
+  const [lb, setLb] = useState(() => ownedSup?.lb ?? 4);
+
+  const handleSetLb = (nextLb: number) => {
+    setLb(nextLb);
+    if (s && ownedSup) {
+      const nextCap = s.lbLevels?.[nextLb] ?? 60;
+      setOwnedSupport(s.id, { lb: nextLb, level: nextCap });
+    }
+  };
 
   if (!s) return null;
   const isPinned = pinnedDeck.includes(s.id);
@@ -475,11 +528,35 @@ export function SupportDetailScreen({ id, nav }: { id: string; nav: NavigationAc
               {subJp ? <Text style={{ fontSize: 12, color: theme.textMuted }}>{subJp}</Text> : null}
             </View>
           ) : null}
+          {/* My Collection Ownership Toggle */}
+          <Pressable
+            onPress={() => {
+              if (ownedSup) setOwnedSupport(s.id, null);
+              else setOwnedSupport(s.id, { lb, level: s.lbLevels[lb] });
+            }}
+            style={[
+              styles.actionBtn,
+              {
+                flexDirection: 'row',
+                gap: 6,
+                backgroundColor: ownedSup ? theme.brandTint : theme.surfaceElevated,
+                borderColor: ownedSup ? theme.brand : theme.borderControl,
+              },
+            ]}
+          >
+            {ownedSup ? <Check size={14} color={theme.brandInk} /> : <Plus size={14} color={theme.textPrimary} />}
+            <Text style={{ fontSize: 12.5, fontWeight: '800', color: ownedSup ? theme.brandInk : theme.textPrimary }}>
+              {ownedSup
+                ? `In My Collection (LB${ownedSup.lb} · Lv.${ownedSup.level ?? s.lbLevels[ownedSup.lb]}) — Tap to Remove`
+                : `Add to My Collection (LB${lb} · Lv.${s.lbLevels[lb]})`}
+            </Text>
+          </Pressable>
+
           <View style={{ flexDirection: 'row', gap: 6 }}>
             {[0, 1, 2, 3, 4].map((x) => (
               <Pressable
                 key={x}
-                onPress={() => setLb(x)}
+                onPress={() => handleSetLb(x)}
                 style={[
                   styles.stepBtn,
                   {

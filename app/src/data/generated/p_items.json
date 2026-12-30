@@ -21,7 +21,8 @@
     "hdAsset": "img_general_pitem_3-001",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/1.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/1.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-001.webp"
   },
   {
     "id": 2,
@@ -45,7 +46,8 @@
     "hdAsset": "img_general_pitem_3-002",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/2.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/2.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-002.webp"
   },
   {
     "id": 3,
@@ -72,7 +74,8 @@
     "effectTags": [
       "Concentration",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-003.webp"
   },
   {
     "id": 4,
@@ -99,7 +102,8 @@
     "effectTags": [
       "Good Condition",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-004.webp"
   },
   {
     "id": 5,
@@ -126,7 +130,8 @@
     "effectTags": [
       "Good Impression",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-005.webp"
   },
   {
     "id": 6,
@@ -153,7 +158,8 @@
     "effectTags": [
       "Motivation",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-006.webp"
   },
   {
     "id": 7,
@@ -179,7 +185,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/7.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-001.webp"
   },
   {
     "id": 8,
@@ -205,7 +212,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/8.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-001.webp"
   },
   {
     "id": 9,
@@ -231,7 +239,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/9.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-002.webp"
   },
   {
     "id": 10,
@@ -257,7 +266,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/10.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-002.webp"
   },
   {
     "id": 11,
@@ -283,7 +293,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/11.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-003.webp"
   },
   {
     "id": 12,
@@ -309,7 +320,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/12.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-003.webp"
   },
   {
     "id": 13,
@@ -336,7 +348,8 @@
     "effectTags": [
       "Good Condition",
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-004.webp"
   },
   {
     "id": 14,
@@ -363,7 +376,8 @@
     "effectTags": [
       "Good Condition",
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-004.webp"
   },
   {
     "id": 15,
@@ -389,7 +403,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/15.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-007.webp"
   },
   {
     "id": 16,
@@ -415,7 +430,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/16.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-007.webp"
   },
   {
     "id": 17,
@@ -441,7 +457,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/17.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-009.webp"
   },
   {
     "id": 18,
@@ -467,7 +484,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/18.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-009.webp"
   },
   {
     "id": 19,
@@ -493,7 +511,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/19.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-008.webp"
   },
   {
     "id": 20,
@@ -519,7 +538,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/20.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-008.webp"
   },
   {
     "id": 21,
@@ -543,7 +563,8 @@
     "hdAsset": "img_general_pitem_1-006",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/21.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/21.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_1-006.webp"
   },
   {
     "id": 22,
@@ -567,7 +588,8 @@
     "hdAsset": "img_general_pitem_1-006",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/22.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/22.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_1-006.webp"
   },
   {
     "id": 23,
@@ -593,7 +615,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/23.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-005.webp"
   },
   {
     "id": 24,
@@ -619,7 +642,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/24.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-005.webp"
   },
   {
     "id": 25,
@@ -646,7 +670,8 @@
     "effectTags": [
       "Good Condition",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-009.webp"
   },
   {
     "id": 26,
@@ -673,7 +698,8 @@
     "effectTags": [
       "Good Condition",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-009.webp"
   },
   {
     "id": 27,
@@ -699,7 +725,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/27.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-010.webp"
   },
   {
     "id": 28,
@@ -725,7 +752,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/28.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-010.webp"
   },
   {
     "id": 29,
@@ -751,7 +779,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/29.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-011.webp"
   },
   {
     "id": 30,
@@ -777,7 +806,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/30.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-011.webp"
   },
   {
     "id": 31,
@@ -803,7 +833,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/31.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-012.webp"
   },
   {
     "id": 32,
@@ -829,7 +860,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/32.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-012.webp"
   },
   {
     "id": 33,
@@ -855,7 +887,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/33.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-015.webp"
   },
   {
     "id": 34,
@@ -881,7 +914,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/34.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-015.webp"
   },
   {
     "id": 35,
@@ -905,7 +939,8 @@
     "hdAsset": "img_general_pitem_2-017",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/35.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/35.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-017.webp"
   },
   {
     "id": 36,
@@ -929,7 +964,8 @@
     "hdAsset": "img_general_pitem_2-017",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/36.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/36.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-017.webp"
   },
   {
     "id": 37,
@@ -955,7 +991,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/37.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-016.webp"
   },
   {
     "id": 38,
@@ -981,7 +1018,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/38.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-016.webp"
   },
   {
     "id": 39,
@@ -1007,7 +1045,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/39.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-014.webp"
   },
   {
     "id": 40,
@@ -1033,7 +1072,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/40.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-014.webp"
   },
   {
     "id": 41,
@@ -1059,7 +1099,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/41.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-013.webp"
   },
   {
     "id": 42,
@@ -1085,7 +1126,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/42.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-013.webp"
   },
   {
     "id": 43,
@@ -1113,7 +1155,8 @@
       "Good Condition",
       "Shield",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-017.webp"
   },
   {
     "id": 44,
@@ -1141,7 +1184,8 @@
       "Good Condition",
       "Shield",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-017.webp"
   },
   {
     "id": 45,
@@ -1168,7 +1212,8 @@
     "effectTags": [
       "Concentration",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-018.webp"
   },
   {
     "id": 46,
@@ -1195,7 +1240,8 @@
     "effectTags": [
       "Concentration",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-018.webp"
   },
   {
     "id": 47,
@@ -1222,7 +1268,8 @@
     "effectTags": [
       "Good Impression",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-019.webp"
   },
   {
     "id": 48,
@@ -1249,7 +1296,8 @@
     "effectTags": [
       "Good Impression",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-019.webp"
   },
   {
     "id": 49,
@@ -1277,7 +1325,8 @@
       "Good Condition",
       "Concentration",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-020.webp"
   },
   {
     "id": 50,
@@ -1305,7 +1354,8 @@
       "Good Condition",
       "Concentration",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-020.webp"
   },
   {
     "id": 51,
@@ -1331,7 +1381,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/51.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-023.webp"
   },
   {
     "id": 52,
@@ -1357,7 +1408,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/52.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-023.webp"
   },
   {
     "id": 53,
@@ -1383,7 +1435,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/53.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-025.webp"
   },
   {
     "id": 54,
@@ -1409,7 +1462,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/54.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-025.webp"
   },
   {
     "id": 55,
@@ -1435,7 +1489,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/55.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-024.webp"
   },
   {
     "id": 56,
@@ -1461,7 +1516,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/56.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-024.webp"
   },
   {
     "id": 57,
@@ -1485,7 +1541,8 @@
     "hdAsset": "img_general_pitem_3-022",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/57.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/57.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-022.webp"
   },
   {
     "id": 58,
@@ -1509,7 +1566,8 @@
     "hdAsset": "img_general_pitem_3-022",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/58.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/58.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-022.webp"
   },
   {
     "id": 59,
@@ -1533,7 +1591,8 @@
     "hdAsset": "img_general_pitem_3-021",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/59.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/59.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-021.webp"
   },
   {
     "id": 60,
@@ -1557,7 +1616,8 @@
     "hdAsset": "img_general_pitem_3-021",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/60.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/60.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-021.webp"
   },
   {
     "id": 61,
@@ -1581,7 +1641,8 @@
     "hdAsset": "img_general_pitem_2-001",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/61.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/61.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-001.webp"
   },
   {
     "id": 62,
@@ -1605,7 +1666,8 @@
     "hdAsset": "img_general_pitem_2-002",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/62.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/62.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-002.webp"
   },
   {
     "id": 63,
@@ -1629,7 +1691,8 @@
     "hdAsset": "img_general_pitem_2-003",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/63.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/63.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-003.webp"
   },
   {
     "id": 64,
@@ -1653,7 +1716,8 @@
     "hdAsset": "img_general_pitem_2-004",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/64.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/64.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-004.webp"
   },
   {
     "id": 65,
@@ -1677,7 +1741,8 @@
     "hdAsset": "img_general_pitem_2-005",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/65.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/65.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-005.webp"
   },
   {
     "id": 66,
@@ -1701,7 +1766,8 @@
     "hdAsset": "img_general_pitem_2-006",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/66.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/66.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-006.webp"
   },
   {
     "id": 67,
@@ -1725,7 +1791,8 @@
     "hdAsset": "img_general_pitem_2-007",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/67.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/67.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-007.webp"
   },
   {
     "id": 68,
@@ -1749,7 +1816,8 @@
     "hdAsset": "img_general_pitem_2-008",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/68.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/68.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-008.webp"
   },
   {
     "id": 69,
@@ -1773,7 +1841,8 @@
     "hdAsset": "img_general_pitem_2-029",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/69.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/69.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-029.webp"
   },
   {
     "id": 70,
@@ -1797,7 +1866,8 @@
     "hdAsset": "img_general_pitem_2-030",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/70.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/70.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-030.webp"
   },
   {
     "id": 71,
@@ -1821,7 +1891,8 @@
     "hdAsset": "img_general_pitem_3-009",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/71.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/71.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-009.webp"
   },
   {
     "id": 72,
@@ -1847,7 +1918,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/72.webp",
     "effectTags": [
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-011.webp"
   },
   {
     "id": 73,
@@ -1871,7 +1943,8 @@
     "hdAsset": "img_general_pitem_3-012",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/73.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/73.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-012.webp"
   },
   {
     "id": 74,
@@ -1895,7 +1968,8 @@
     "hdAsset": "img_general_pitem_3-013",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/74.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/74.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-013.webp"
   },
   {
     "id": 75,
@@ -1921,7 +1995,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/75.webp",
     "effectTags": [
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-014.webp"
   },
   {
     "id": 76,
@@ -1945,7 +2020,8 @@
     "hdAsset": "img_general_pitem_3-015",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/76.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/76.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-015.webp"
   },
   {
     "id": 77,
@@ -1969,7 +2045,8 @@
     "hdAsset": "img_general_pitem_3-016",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/77.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/77.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-016.webp"
   },
   {
     "id": 78,
@@ -1995,7 +2072,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/78.webp",
     "effectTags": [
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-026.webp"
   },
   {
     "id": 79,
@@ -2021,7 +2099,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/79.webp",
     "effectTags": [
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-027.webp"
   },
   {
     "id": 80,
@@ -2048,7 +2127,8 @@
     "effectTags": [
       "Good Impression",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-029.webp"
   },
   {
     "id": 81,
@@ -2075,7 +2155,8 @@
     "effectTags": [
       "Good Impression",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-029.webp"
   },
   {
     "id": 82,
@@ -2101,7 +2182,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/82.webp",
     "effectTags": [
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-010.webp"
   },
   {
     "id": 83,
@@ -2127,7 +2209,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/83.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-010.webp"
   },
   {
     "id": 84,
@@ -2153,7 +2236,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/84.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-010.webp"
   },
   {
     "id": 85,
@@ -2179,7 +2263,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/85.webp",
     "effectTags": [
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-018.webp"
   },
   {
     "id": 86,
@@ -2205,7 +2290,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/86.webp",
     "effectTags": [
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-018.webp"
   },
   {
     "id": 87,
@@ -2232,7 +2318,8 @@
     "effectTags": [
       "Motivation",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-031.webp"
   },
   {
     "id": 88,
@@ -2259,7 +2346,8 @@
     "effectTags": [
       "Motivation",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-031.webp"
   },
   {
     "id": 89,
@@ -2286,7 +2374,8 @@
     "effectTags": [
       "Good Condition",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-030.webp"
   },
   {
     "id": 90,
@@ -2313,7 +2402,8 @@
     "effectTags": [
       "Good Condition",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-030.webp"
   },
   {
     "id": 91,
@@ -2339,7 +2429,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/91.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-021.webp"
   },
   {
     "id": 92,
@@ -2363,7 +2454,8 @@
     "hdAsset": "img_general_pitem_3-053",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/92.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/92.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-053.webp"
   },
   {
     "id": 93,
@@ -2389,7 +2481,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/93.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-032.webp"
   },
   {
     "id": 94,
@@ -2415,7 +2508,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/94.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-032.webp"
   },
   {
     "id": 95,
@@ -2441,7 +2535,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/95.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-023.webp"
   },
   {
     "id": 96,
@@ -2468,7 +2563,8 @@
     "effectTags": [
       "Concentration",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-036.webp"
   },
   {
     "id": 97,
@@ -2495,7 +2591,8 @@
     "effectTags": [
       "Concentration",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-036.webp"
   },
   {
     "id": 98,
@@ -2521,7 +2618,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/98.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-033.webp"
   },
   {
     "id": 99,
@@ -2547,7 +2645,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/99.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-033.webp"
   },
   {
     "id": 100,
@@ -2573,7 +2672,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/100.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-055.webp"
   },
   {
     "id": 101,
@@ -2599,7 +2699,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/101.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-034.webp"
   },
   {
     "id": 102,
@@ -2625,7 +2726,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/102.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-034.webp"
   },
   {
     "id": 103,
@@ -2651,7 +2753,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/103.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-024.webp"
   },
   {
     "id": 104,
@@ -2677,7 +2780,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/104.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-035.webp"
   },
   {
     "id": 105,
@@ -2703,7 +2807,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/105.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-035.webp"
   },
   {
     "id": 106,
@@ -2729,7 +2834,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/106.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-056.webp"
   },
   {
     "id": 107,
@@ -2755,7 +2861,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/107.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-025.webp"
   },
   {
     "id": 108,
@@ -2781,7 +2888,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/108.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-040.webp"
   },
   {
     "id": 109,
@@ -2807,7 +2915,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/109.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-040.webp"
   },
   {
     "id": 110,
@@ -2833,7 +2942,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/110.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-038.webp"
   },
   {
     "id": 111,
@@ -2859,7 +2969,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/111.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-038.webp"
   },
   {
     "id": 112,
@@ -2886,7 +2997,8 @@
     "effectTags": [
       "Good Impression",
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-037.webp"
   },
   {
     "id": 113,
@@ -2913,7 +3025,8 @@
     "effectTags": [
       "Good Impression",
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-037.webp"
   },
   {
     "id": 114,
@@ -2939,7 +3052,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/114.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-057.webp"
   },
   {
     "id": 115,
@@ -2963,7 +3077,8 @@
     "hdAsset": "img_general_pitem_2-028",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/115.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/115.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-028.webp"
   },
   {
     "id": 116,
@@ -2989,7 +3104,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/116.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-013.webp"
   },
   {
     "id": 117,
@@ -3015,7 +3131,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/117.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-013.webp"
   },
   {
     "id": 118,
@@ -3041,7 +3158,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/118.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-014.webp"
   },
   {
     "id": 119,
@@ -3067,7 +3185,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/119.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-014.webp"
   },
   {
     "id": 120,
@@ -3094,7 +3213,8 @@
     "effectTags": [
       "Good Condition",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-015.webp"
   },
   {
     "id": 121,
@@ -3121,7 +3241,8 @@
     "effectTags": [
       "Good Condition",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-015.webp"
   },
   {
     "id": 122,
@@ -3145,7 +3266,8 @@
     "hdAsset": "img_general_pitem_3-039",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/122.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/122.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-039.webp"
   },
   {
     "id": 123,
@@ -3169,7 +3291,8 @@
     "hdAsset": "img_general_pitem_3-039",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/123.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/123.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-039.webp"
   },
   {
     "id": 124,
@@ -3195,7 +3318,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/124.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-058.webp"
   },
   {
     "id": 125,
@@ -3221,7 +3345,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/125.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-027.webp"
   },
   {
     "id": 126,
@@ -3247,7 +3372,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/126.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-017.webp"
   },
   {
     "id": 127,
@@ -3273,7 +3399,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/127.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-017.webp"
   },
   {
     "id": 128,
@@ -3297,7 +3424,8 @@
     "hdAsset": "img_general_pitem_1-018",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/128.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/128.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_1-018.webp"
   },
   {
     "id": 129,
@@ -3321,7 +3449,8 @@
     "hdAsset": "img_general_pitem_1-018",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/129.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/129.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_1-018.webp"
   },
   {
     "id": 130,
@@ -3347,7 +3476,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/130.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-021.webp"
   },
   {
     "id": 131,
@@ -3373,7 +3503,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/131.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-021.webp"
   },
   {
     "id": 132,
@@ -3400,7 +3531,8 @@
     "effectTags": [
       "Motivation",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-066.webp"
   },
   {
     "id": 133,
@@ -3427,7 +3559,8 @@
     "effectTags": [
       "Motivation",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-066.webp"
   },
   {
     "id": 134,
@@ -3453,7 +3586,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/134.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-032.webp"
   },
   {
     "id": 135,
@@ -3480,7 +3614,8 @@
     "effectTags": [
       "Concentration",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-067.webp"
   },
   {
     "id": 136,
@@ -3507,7 +3642,8 @@
     "effectTags": [
       "Concentration",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-067.webp"
   },
   {
     "id": 137,
@@ -3531,7 +3667,8 @@
     "hdAsset": "img_general_pitem_3-054",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/137.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/137.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-054.webp"
   },
   {
     "id": 138,
@@ -3555,7 +3692,8 @@
     "hdAsset": "img_general_pitem_3-028",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/138.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/138.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-028.webp"
   },
   {
     "id": 139,
@@ -3582,7 +3720,8 @@
     "effectTags": [
       "Good Impression",
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-042.webp"
   },
   {
     "id": 140,
@@ -3609,7 +3748,8 @@
     "effectTags": [
       "Good Impression",
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-042.webp"
   },
   {
     "id": 141,
@@ -3633,7 +3773,8 @@
     "hdAsset": "img_general_pitem_3-059",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/141.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/141.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-059.webp"
   },
   {
     "id": 142,
@@ -3659,7 +3800,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/142.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-031.webp"
   },
   {
     "id": 143,
@@ -3685,7 +3827,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/143.webp",
     "effectTags": [
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-046.webp"
   },
   {
     "id": 144,
@@ -3711,7 +3854,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/144.webp",
     "effectTags": [
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-046.webp"
   },
   {
     "id": 145,
@@ -3738,7 +3882,8 @@
     "effectTags": [
       "Good Impression",
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-043.webp"
   },
   {
     "id": 146,
@@ -3765,7 +3910,8 @@
     "effectTags": [
       "Good Impression",
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-043.webp"
   },
   {
     "id": 147,
@@ -3792,7 +3938,8 @@
     "effectTags": [
       "Good Impression",
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-060.webp"
   },
   {
     "id": 148,
@@ -3818,7 +3965,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/148.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-033.webp"
   },
   {
     "id": 149,
@@ -3842,7 +3990,8 @@
     "hdAsset": "img_general_pitem_3-044",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/149.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/149.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-044.webp"
   },
   {
     "id": 150,
@@ -3866,7 +4015,8 @@
     "hdAsset": "img_general_pitem_3-044",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/150.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/150.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-044.webp"
   },
   {
     "id": 151,
@@ -3890,7 +4040,8 @@
     "hdAsset": "img_general_pitem_3-061",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/151.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/151.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-061.webp"
   },
   {
     "id": 152,
@@ -3917,7 +4068,8 @@
     "effectTags": [
       "Good Impression",
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-016.webp"
   },
   {
     "id": 153,
@@ -3944,7 +4096,8 @@
     "effectTags": [
       "Good Impression",
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-016.webp"
   },
   {
     "id": 154,
@@ -3970,7 +4123,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/154.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-019.webp"
   },
   {
     "id": 155,
@@ -3996,7 +4150,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/155.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-019.webp"
   },
   {
     "id": 156,
@@ -4022,7 +4177,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/156.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-020.webp"
   },
   {
     "id": 157,
@@ -4048,7 +4204,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/157.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-020.webp"
   },
   {
     "id": 158,
@@ -4075,7 +4232,8 @@
     "effectTags": [
       "Good Impression",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-045.webp"
   },
   {
     "id": 159,
@@ -4102,7 +4260,8 @@
     "effectTags": [
       "Good Impression",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-045.webp"
   },
   {
     "id": 160,
@@ -4126,7 +4285,8 @@
     "hdAsset": "img_general_pitem_3-062",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/160.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/160.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-062.webp"
   },
   {
     "id": 161,
@@ -4152,7 +4312,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/161.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-034.webp"
   },
   {
     "id": 162,
@@ -4180,7 +4341,8 @@
       "Good Condition",
       "Concentration",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-051.webp"
   },
   {
     "id": 163,
@@ -4208,7 +4370,8 @@
       "Good Condition",
       "Concentration",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-051.webp"
   },
   {
     "id": 164,
@@ -4232,7 +4395,8 @@
     "hdAsset": "img_general_pitem_3-063",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/164.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/164.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-063.webp"
   },
   {
     "id": 165,
@@ -4258,7 +4422,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/165.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-035.webp"
   },
   {
     "id": 166,
@@ -4285,7 +4450,8 @@
     "effectTags": [
       "Full Power",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-007.webp"
   },
   {
     "id": 167,
@@ -4313,7 +4479,8 @@
       "Preservation",
       "Strength",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-008.webp"
   },
   {
     "id": 168,
@@ -4339,7 +4506,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/168.webp",
     "effectTags": [
       "Strength"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-012.webp"
   },
   {
     "id": 169,
@@ -4365,7 +4533,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/169.webp",
     "effectTags": [
       "Strength"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-012.webp"
   },
   {
     "id": 170,
@@ -4392,7 +4561,8 @@
     "effectTags": [
       "Full Power",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-020.webp"
   },
   {
     "id": 171,
@@ -4419,7 +4589,8 @@
     "effectTags": [
       "Full Power",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-020.webp"
   },
   {
     "id": 172,
@@ -4445,7 +4616,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/172.webp",
     "effectTags": [
       "Strength"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-047.webp"
   },
   {
     "id": 173,
@@ -4471,7 +4643,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/173.webp",
     "effectTags": [
       "Strength"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-047.webp"
   },
   {
     "id": 174,
@@ -4497,7 +4670,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/174.webp",
     "effectTags": [
       "Preservation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-068.webp"
   },
   {
     "id": 175,
@@ -4524,7 +4698,8 @@
     "effectTags": [
       "Motivation",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-094.webp"
   },
   {
     "id": 176,
@@ -4551,7 +4726,8 @@
     "effectTags": [
       "Motivation",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-094.webp"
   },
   {
     "id": 177,
@@ -4577,7 +4753,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/177.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-049.webp"
   },
   {
     "id": 178,
@@ -4603,7 +4780,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/178.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-049.webp"
   },
   {
     "id": 179,
@@ -4630,7 +4808,8 @@
     "effectTags": [
       "Good Condition",
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-036.webp"
   },
   {
     "id": 180,
@@ -4656,7 +4835,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/180.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-050.webp"
   },
   {
     "id": 181,
@@ -4682,7 +4862,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/181.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-050.webp"
   },
   {
     "id": 182,
@@ -4709,7 +4890,8 @@
     "effectTags": [
       "Motivation",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-064.webp"
   },
   {
     "id": 183,
@@ -4735,7 +4917,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/183.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-037.webp"
   },
   {
     "id": 184,
@@ -4761,7 +4944,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/184.webp",
     "effectTags": [
       "Full Power"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-048.webp"
   },
   {
     "id": 185,
@@ -4787,7 +4971,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/185.webp",
     "effectTags": [
       "Full Power"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-048.webp"
   },
   {
     "id": 186,
@@ -4813,7 +4998,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/186.webp",
     "effectTags": [
       "Full Power"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-065.webp"
   },
   {
     "id": 187,
@@ -4837,7 +5023,8 @@
     "hdAsset": "img_general_pitem_2-038",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/187.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/187.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-038.webp"
   },
   {
     "id": 188,
@@ -4864,7 +5051,8 @@
     "effectTags": [
       "Good Condition",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-069.webp"
   },
   {
     "id": 189,
@@ -4891,7 +5079,8 @@
     "effectTags": [
       "Good Condition",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-069.webp"
   },
   {
     "id": 190,
@@ -4918,7 +5107,8 @@
     "effectTags": [
       "Concentration",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-070.webp"
   },
   {
     "id": 191,
@@ -4945,7 +5135,8 @@
     "effectTags": [
       "Concentration",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-070.webp"
   },
   {
     "id": 192,
@@ -4972,7 +5163,8 @@
     "effectTags": [
       "Good Impression",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-071.webp"
   },
   {
     "id": 193,
@@ -4999,7 +5191,8 @@
     "effectTags": [
       "Good Impression",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-071.webp"
   },
   {
     "id": 194,
@@ -5023,7 +5216,8 @@
     "hdAsset": "img_general_pitem_3-095",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/194.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/194.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-095.webp"
   },
   {
     "id": 195,
@@ -5049,7 +5243,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/195.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-100.webp"
   },
   {
     "id": 196,
@@ -5075,7 +5270,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/196.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-101.webp"
   },
   {
     "id": 197,
@@ -5101,7 +5297,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/197.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-102.webp"
   },
   {
     "id": 198,
@@ -5127,7 +5324,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/198.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-103.webp"
   },
   {
     "id": 199,
@@ -5154,7 +5352,8 @@
     "effectTags": [
       "Preservation",
       "Full Power"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-104.webp"
   },
   {
     "id": 200,
@@ -5181,7 +5380,8 @@
     "effectTags": [
       "Preservation",
       "Strength"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-105.webp"
   },
   {
     "id": 201,
@@ -5205,7 +5405,8 @@
     "hdAsset": "img_general_pitem_3-093",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/201.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/201.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-093.webp"
   },
   {
     "id": 202,
@@ -5231,7 +5432,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/202.webp",
     "effectTags": [
       "Preservation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-072.webp"
   },
   {
     "id": 203,
@@ -5257,7 +5459,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/203.webp",
     "effectTags": [
       "Preservation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-072.webp"
   },
   {
     "id": 204,
@@ -5283,7 +5486,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/204.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-079.webp"
   },
   {
     "id": 205,
@@ -5309,7 +5513,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/205.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-079.webp"
   },
   {
     "id": 206,
@@ -5335,7 +5540,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/206.webp",
     "effectTags": [
       "Full Power"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-077.webp"
   },
   {
     "id": 207,
@@ -5361,7 +5567,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/207.webp",
     "effectTags": [
       "Full Power"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-077.webp"
   },
   {
     "id": 208,
@@ -5385,7 +5592,8 @@
     "hdAsset": "img_general_pitem_3-074",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/208.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/208.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-074.webp"
   },
   {
     "id": 209,
@@ -5409,7 +5617,8 @@
     "hdAsset": "img_general_pitem_3-074",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/209.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/209.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-074.webp"
   },
   {
     "id": 210,
@@ -5436,7 +5645,8 @@
     "effectTags": [
       "Motivation",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-076.webp"
   },
   {
     "id": 211,
@@ -5463,7 +5673,8 @@
     "effectTags": [
       "Motivation",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-076.webp"
   },
   {
     "id": 212,
@@ -5490,7 +5701,8 @@
     "effectTags": [
       "Preservation",
       "Full Power"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-078.webp"
   },
   {
     "id": 213,
@@ -5517,7 +5729,8 @@
     "effectTags": [
       "Preservation",
       "Full Power"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-078.webp"
   },
   {
     "id": 214,
@@ -5543,7 +5756,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/214.webp",
     "effectTags": [
       "Preservation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-092.webp"
   },
   {
     "id": 215,
@@ -5569,7 +5783,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/215.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-073.webp"
   },
   {
     "id": 216,
@@ -5595,7 +5810,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/216.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-073.webp"
   },
   {
     "id": 217,
@@ -5621,7 +5837,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/217.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-075.webp"
   },
   {
     "id": 218,
@@ -5647,7 +5864,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/218.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-075.webp"
   },
   {
     "id": 219,
@@ -5671,7 +5889,8 @@
     "hdAsset": "img_general_pitem_2-081",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/219.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/219.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-081.webp"
   },
   {
     "id": 220,
@@ -5695,7 +5914,8 @@
     "hdAsset": "img_general_pitem_2-082",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/220.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/220.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-082.webp"
   },
   {
     "id": 221,
@@ -5719,7 +5939,8 @@
     "hdAsset": "img_general_pitem_2-080",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/221.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/221.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-080.webp"
   },
   {
     "id": 222,
@@ -5746,7 +5967,8 @@
     "effectTags": [
       "Full Power",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-108.webp"
   },
   {
     "id": 223,
@@ -5773,7 +5995,8 @@
     "effectTags": [
       "Full Power",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-108.webp"
   },
   {
     "id": 224,
@@ -5801,7 +6024,8 @@
       "Preservation",
       "Strength",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-106.webp"
   },
   {
     "id": 225,
@@ -5829,7 +6053,8 @@
       "Preservation",
       "Strength",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-106.webp"
   },
   {
     "id": 226,
@@ -5856,7 +6081,8 @@
     "effectTags": [
       "Motivation",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-107.webp"
   },
   {
     "id": 227,
@@ -5883,7 +6109,8 @@
     "effectTags": [
       "Motivation",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-107.webp"
   },
   {
     "id": 228,
@@ -5910,7 +6137,8 @@
     "effectTags": [
       "Motivation",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-118.webp"
   },
   {
     "id": 229,
@@ -5937,7 +6165,8 @@
     "effectTags": [
       "Strength",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-112.webp"
   },
   {
     "id": 230,
@@ -5964,7 +6193,8 @@
     "effectTags": [
       "Strength",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-112.webp"
   },
   {
     "id": 231,
@@ -5991,7 +6221,8 @@
     "effectTags": [
       "Good Impression",
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-110.webp"
   },
   {
     "id": 232,
@@ -6018,7 +6249,8 @@
     "effectTags": [
       "Good Impression",
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-110.webp"
   },
   {
     "id": 233,
@@ -6044,7 +6276,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/233.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-120.webp"
   },
   {
     "id": 234,
@@ -6072,7 +6305,8 @@
       "Preservation",
       "Strength",
       "Full Power"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-111.webp"
   },
   {
     "id": 235,
@@ -6100,7 +6334,8 @@
       "Preservation",
       "Strength",
       "Full Power"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-111.webp"
   },
   {
     "id": 236,
@@ -6124,7 +6359,8 @@
     "hdAsset": "img_general_pitem_3-121",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/236.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/236.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-121.webp"
   },
   {
     "id": 237,
@@ -6151,7 +6387,8 @@
     "effectTags": [
       "Strength",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-109.webp"
   },
   {
     "id": 238,
@@ -6178,7 +6415,8 @@
     "effectTags": [
       "Strength",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-109.webp"
   },
   {
     "id": 239,
@@ -6202,7 +6440,8 @@
     "hdAsset": "img_general_pitem_3-119",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/239.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/239.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-119.webp"
   },
   {
     "id": 240,
@@ -6229,7 +6468,8 @@
     "effectTags": [
       "Full Power",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-116.webp"
   },
   {
     "id": 241,
@@ -6256,7 +6496,8 @@
     "effectTags": [
       "Full Power",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-116.webp"
   },
   {
     "id": 242,
@@ -6283,7 +6524,8 @@
     "effectTags": [
       "Good Condition",
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-115.webp"
   },
   {
     "id": 243,
@@ -6310,7 +6552,8 @@
     "effectTags": [
       "Good Condition",
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-115.webp"
   },
   {
     "id": 244,
@@ -6336,7 +6579,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/244.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-123.webp"
   },
   {
     "id": 245,
@@ -6362,7 +6606,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/245.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-086.webp"
   },
   {
     "id": 246,
@@ -6390,7 +6635,8 @@
       "Preservation",
       "Full Power",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-114.webp"
   },
   {
     "id": 247,
@@ -6418,7 +6664,8 @@
       "Preservation",
       "Full Power",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-114.webp"
   },
   {
     "id": 248,
@@ -6444,7 +6691,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/248.webp",
     "effectTags": [
       "Full Power"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-085.webp"
   },
   {
     "id": 249,
@@ -6471,7 +6719,8 @@
     "effectTags": [
       "Good Impression",
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-117.webp"
   },
   {
     "id": 250,
@@ -6498,7 +6747,8 @@
     "effectTags": [
       "Good Impression",
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-117.webp"
   },
   {
     "id": 251,
@@ -6522,7 +6772,8 @@
     "hdAsset": "img_general_pitem_3-124",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/251.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/251.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-124.webp"
   },
   {
     "id": 252,
@@ -6548,7 +6799,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/252.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-087.webp"
   },
   {
     "id": 253,
@@ -6574,7 +6826,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/253.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-130.webp"
   },
   {
     "id": 254,
@@ -6600,7 +6853,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/254.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-130.webp"
   },
   {
     "id": 255,
@@ -6627,7 +6881,8 @@
     "effectTags": [
       "Shield",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-131.webp"
   },
   {
     "id": 256,
@@ -6654,7 +6909,8 @@
     "effectTags": [
       "Shield",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-131.webp"
   },
   {
     "id": 257,
@@ -6680,7 +6936,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/257.webp",
     "effectTags": [
       "Preservation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-132.webp"
   },
   {
     "id": 258,
@@ -6706,7 +6963,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/258.webp",
     "effectTags": [
       "Preservation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-132.webp"
   },
   {
     "id": 259,
@@ -6730,7 +6988,8 @@
     "hdAsset": "img_general_pitem_3-125",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/259.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/259.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-125.webp"
   },
   {
     "id": 260,
@@ -6754,7 +7013,8 @@
     "hdAsset": "img_general_pitem_2-088",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/260.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/260.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-088.webp"
   },
   {
     "id": 261,
@@ -6781,7 +7041,8 @@
     "effectTags": [
       "Preservation",
       "Full Power"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-035.webp"
   },
   {
     "id": 262,
@@ -6808,7 +7069,8 @@
     "effectTags": [
       "Preservation",
       "Full Power"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-035.webp"
   },
   {
     "id": 263,
@@ -6835,7 +7097,8 @@
     "effectTags": [
       "Preservation",
       "Strength"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-090.webp"
   },
   {
     "id": 264,
@@ -6862,7 +7125,8 @@
     "effectTags": [
       "Preservation",
       "Strength"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-090.webp"
   },
   {
     "id": 265,
@@ -6889,7 +7153,8 @@
     "effectTags": [
       "Preservation",
       "Full Power"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-133.webp"
   },
   {
     "id": 266,
@@ -6916,7 +7181,8 @@
     "effectTags": [
       "Preservation",
       "Full Power"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-133.webp"
   },
   {
     "id": 267,
@@ -6940,7 +7206,8 @@
     "hdAsset": "img_general_pitem_3-126",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/267.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/267.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-126.webp"
   },
   {
     "id": 268,
@@ -6966,7 +7233,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/268.webp",
     "effectTags": [
       "Preservation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-089.webp"
   },
   {
     "id": 269,
@@ -6992,7 +7260,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/269.webp",
     "effectTags": [
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-182.webp"
   },
   {
     "id": 270,
@@ -7016,7 +7285,8 @@
     "hdAsset": "img_general_pitem_3-096",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/270.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/270.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-096.webp"
   },
   {
     "id": 271,
@@ -7040,7 +7310,8 @@
     "hdAsset": "img_general_pitem_3-097",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/271.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/271.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-097.webp"
   },
   {
     "id": 272,
@@ -7064,7 +7335,8 @@
     "hdAsset": "img_general_pitem_3-098",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/272.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/272.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-098.webp"
   },
   {
     "id": 273,
@@ -7088,7 +7360,8 @@
     "hdAsset": "img_general_pitem_3-099",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/273.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/273.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-099.webp"
   },
   {
     "id": 274,
@@ -7114,7 +7387,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/274.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-176.webp"
   },
   {
     "id": 275,
@@ -7140,7 +7414,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/275.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-177.webp"
   },
   {
     "id": 276,
@@ -7166,7 +7441,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/276.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-178.webp"
   },
   {
     "id": 277,
@@ -7192,7 +7468,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/277.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-179.webp"
   },
   {
     "id": 278,
@@ -7218,7 +7495,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/278.webp",
     "effectTags": [
       "Full Power"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-180.webp"
   },
   {
     "id": 279,
@@ -7244,7 +7522,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/279.webp",
     "effectTags": [
       "Strength"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-181.webp"
   },
   {
     "id": 280,
@@ -7271,7 +7550,8 @@
     "effectTags": [
       "Strength",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-155.webp"
   },
   {
     "id": 281,
@@ -7298,7 +7578,8 @@
     "effectTags": [
       "Strength",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-155.webp"
   },
   {
     "id": 282,
@@ -7324,7 +7605,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/282.webp",
     "effectTags": [
       "Strength"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-134.webp"
   },
   {
     "id": 283,
@@ -7350,7 +7632,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/283.webp",
     "effectTags": [
       "Strength"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-091.webp"
   },
   {
     "id": 284,
@@ -7376,7 +7659,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/284.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-157.webp"
   },
   {
     "id": 285,
@@ -7402,7 +7686,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/285.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-157.webp"
   },
   {
     "id": 286,
@@ -7426,7 +7711,8 @@
     "hdAsset": "img_general_pitem_3-127",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/286.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/286.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-127.webp"
   },
   {
     "id": 287,
@@ -7450,7 +7736,8 @@
     "hdAsset": "img_general_pitem_3-128",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/287.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/287.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-128.webp"
   },
   {
     "id": 288,
@@ -7474,7 +7761,8 @@
     "hdAsset": "img_general_pitem_3-129",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/288.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/288.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-129.webp"
   },
   {
     "id": 289,
@@ -7500,7 +7788,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/289.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-156.webp"
   },
   {
     "id": 290,
@@ -7526,7 +7815,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/290.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-156.webp"
   },
   {
     "id": 291,
@@ -7550,7 +7840,8 @@
     "hdAsset": "img_general_pitem_3-135",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/291.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/291.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-135.webp"
   },
   {
     "id": 292,
@@ -7576,7 +7867,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/292.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-092.webp"
   },
   {
     "id": 293,
@@ -7602,7 +7894,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/293.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-158.webp"
   },
   {
     "id": 294,
@@ -7628,7 +7921,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/294.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-158.webp"
   },
   {
     "id": 295,
@@ -7655,7 +7949,8 @@
     "effectTags": [
       "Good Condition",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-136.webp"
   },
   {
     "id": 296,
@@ -7679,7 +7974,8 @@
     "hdAsset": "img_general_pitem_2-093",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/296.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/296.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-093.webp"
   },
   {
     "id": 297,
@@ -7705,7 +8001,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/297.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-154.webp"
   },
   {
     "id": 298,
@@ -7731,7 +8028,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/298.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-154.webp"
   },
   {
     "id": 299,
@@ -7759,7 +8057,8 @@
       "Good Impression",
       "Motivation",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-137.webp"
   },
   {
     "id": 300,
@@ -7786,7 +8085,8 @@
     "effectTags": [
       "Motivation",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-024.webp"
   },
   {
     "id": 301,
@@ -7813,7 +8113,8 @@
     "effectTags": [
       "Motivation",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-024.webp"
   },
   {
     "id": 302,
@@ -7839,7 +8140,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/302.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-023.webp"
   },
   {
     "id": 303,
@@ -7865,7 +8167,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/303.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-023.webp"
   },
   {
     "id": 304,
@@ -7891,7 +8194,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/304.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-022.webp"
   },
   {
     "id": 305,
@@ -7917,7 +8221,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/305.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-022.webp"
   },
   {
     "id": 306,
@@ -7943,7 +8248,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/306.webp",
     "effectTags": [
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-139.webp"
   },
   {
     "id": 307,
@@ -7967,7 +8273,8 @@
     "hdAsset": "img_general_pitem_3-159",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/307.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/307.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-159.webp"
   },
   {
     "id": 308,
@@ -7991,7 +8298,8 @@
     "hdAsset": "img_general_pitem_3-159",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/308.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/308.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-159.webp"
   },
   {
     "id": 309,
@@ -8017,7 +8325,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/309.webp",
     "effectTags": [
       "Preservation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-138.webp"
   },
   {
     "id": 310,
@@ -8041,7 +8350,8 @@
     "hdAsset": "img_general_pitem_2-094",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/310.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/310.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-094.webp"
   },
   {
     "id": 311,
@@ -8067,7 +8377,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/311.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-160.webp"
   },
   {
     "id": 312,
@@ -8093,7 +8404,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/312.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-160.webp"
   },
   {
     "id": 313,
@@ -8119,7 +8431,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/313.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-161.webp"
   },
   {
     "id": 314,
@@ -8145,7 +8458,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/314.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-161.webp"
   },
   {
     "id": 315,
@@ -8172,7 +8486,8 @@
     "effectTags": [
       "Preservation",
       "Full Power"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-162.webp"
   },
   {
     "id": 316,
@@ -8199,7 +8514,8 @@
     "effectTags": [
       "Preservation",
       "Full Power"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-162.webp"
   },
   {
     "id": 317,
@@ -8225,7 +8541,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/317.webp",
     "effectTags": [
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-116.webp"
   },
   {
     "id": 318,
@@ -8249,7 +8566,8 @@
     "hdAsset": "img_general_pitem_3-141",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/318.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/318.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-141.webp"
   },
   {
     "id": 319,
@@ -8277,7 +8595,8 @@
       "Concentration",
       "Shield",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-163.webp"
   },
   {
     "id": 320,
@@ -8305,7 +8624,8 @@
       "Concentration",
       "Shield",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-163.webp"
   },
   {
     "id": 321,
@@ -8331,7 +8651,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/321.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-140.webp"
   },
   {
     "id": 322,
@@ -8357,7 +8678,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/322.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-096.webp"
   },
   {
     "id": 323,
@@ -8384,7 +8706,8 @@
     "effectTags": [
       "Motivation",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-167.webp"
   },
   {
     "id": 324,
@@ -8411,7 +8734,8 @@
     "effectTags": [
       "Motivation",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-167.webp"
   },
   {
     "id": 325,
@@ -8437,7 +8761,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/325.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-183.webp"
   },
   {
     "id": 326,
@@ -8461,7 +8786,8 @@
     "hdAsset": "img_general_pitem_2-109",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/326.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/326.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-109.webp"
   },
   {
     "id": 327,
@@ -8487,7 +8813,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/327.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-169.webp"
   },
   {
     "id": 328,
@@ -8513,7 +8840,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/328.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-169.webp"
   },
   {
     "id": 329,
@@ -8539,7 +8867,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/329.webp",
     "effectTags": [
       "Full Power"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-168.webp"
   },
   {
     "id": 330,
@@ -8565,7 +8894,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/330.webp",
     "effectTags": [
       "Full Power"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-168.webp"
   },
   {
     "id": 331,
@@ -8591,7 +8921,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/331.webp",
     "effectTags": [
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-184.webp"
   },
   {
     "id": 332,
@@ -8617,7 +8948,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/332.webp",
     "effectTags": [
       "Preservation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-110.webp"
   },
   {
     "id": 333,
@@ -8643,7 +8975,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/333.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-170.webp"
   },
   {
     "id": 334,
@@ -8669,7 +9002,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/334.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-170.webp"
   },
   {
     "id": 335,
@@ -8695,7 +9029,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/335.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-185.webp"
   },
   {
     "id": 336,
@@ -8721,7 +9056,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/336.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-111.webp"
   },
   {
     "id": 337,
@@ -8748,7 +9084,8 @@
     "effectTags": [
       "Good Condition",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-171.webp"
   },
   {
     "id": 338,
@@ -8775,7 +9112,8 @@
     "effectTags": [
       "Good Condition",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-171.webp"
   },
   {
     "id": 339,
@@ -8799,7 +9137,8 @@
     "hdAsset": "img_general_pitem_3-256",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/339.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/339.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-256.webp"
   },
   {
     "id": 340,
@@ -8825,7 +9164,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/340.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-112.webp"
   },
   {
     "id": 341,
@@ -8853,7 +9193,8 @@
       "Preservation",
       "Strength",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-173.webp"
   },
   {
     "id": 342,
@@ -8881,7 +9222,8 @@
       "Preservation",
       "Strength",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-173.webp"
   },
   {
     "id": 343,
@@ -8908,7 +9250,8 @@
     "effectTags": [
       "Good Impression",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-172.webp"
   },
   {
     "id": 344,
@@ -8935,7 +9278,8 @@
     "effectTags": [
       "Good Impression",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-172.webp"
   },
   {
     "id": 345,
@@ -8961,7 +9305,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/345.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-113.webp"
   },
   {
     "id": 346,
@@ -8988,7 +9333,8 @@
     "effectTags": [
       "Good Condition",
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-174.webp"
   },
   {
     "id": 347,
@@ -9015,7 +9361,8 @@
     "effectTags": [
       "Good Condition",
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-174.webp"
   },
   {
     "id": 348,
@@ -9041,7 +9388,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/348.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-114.webp"
   },
   {
     "id": 349,
@@ -9068,7 +9416,8 @@
     "effectTags": [
       "Good Condition",
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-175.webp"
   },
   {
     "id": 350,
@@ -9095,7 +9444,8 @@
     "effectTags": [
       "Good Condition",
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-175.webp"
   },
   {
     "id": 351,
@@ -9121,7 +9471,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/351.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-118.webp"
   },
   {
     "id": 352,
@@ -9147,7 +9498,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/352.webp",
     "effectTags": [
       "Strength"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-069.webp"
   },
   {
     "id": 353,
@@ -9173,7 +9525,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/353.webp",
     "effectTags": [
       "Strength"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-069.webp"
   },
   {
     "id": 354,
@@ -9200,7 +9553,8 @@
     "effectTags": [
       "Good Impression",
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-117.webp"
   },
   {
     "id": 355,
@@ -9227,7 +9581,8 @@
     "effectTags": [
       "Good Impression",
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-117.webp"
   },
   {
     "id": 356,
@@ -9254,7 +9609,8 @@
     "effectTags": [
       "Motivation",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-164.webp"
   },
   {
     "id": 357,
@@ -9281,7 +9637,8 @@
     "effectTags": [
       "Motivation",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-164.webp"
   },
   {
     "id": 358,
@@ -9308,7 +9665,8 @@
     "effectTags": [
       "Good Impression",
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-262.webp"
   },
   {
     "id": 359,
@@ -9334,7 +9692,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/359.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-119.webp"
   },
   {
     "id": 360,
@@ -9360,7 +9719,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/360.webp",
     "effectTags": [
       "Preservation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-113.webp"
   },
   {
     "id": 361,
@@ -9386,7 +9746,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/361.webp",
     "effectTags": [
       "Preservation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-113.webp"
   },
   {
     "id": 362,
@@ -9412,7 +9773,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/362.webp",
     "effectTags": [
       "Strength"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-084.webp"
   },
   {
     "id": 363,
@@ -9436,7 +9798,8 @@
     "hdAsset": "img_general_pitem_3-264",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/363.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/363.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-264.webp"
   },
   {
     "id": 364,
@@ -9463,7 +9826,8 @@
     "effectTags": [
       "Full Power",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-289.webp"
   },
   {
     "id": 365,
@@ -9490,7 +9854,8 @@
     "effectTags": [
       "Full Power",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-289.webp"
   },
   {
     "id": 366,
@@ -9516,7 +9881,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/366.webp",
     "effectTags": [
       "Full Power"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-263.webp"
   },
   {
     "id": 367,
@@ -9542,7 +9908,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/367.webp",
     "effectTags": [
       "Full Power"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-083.webp"
   },
   {
     "id": 368,
@@ -9569,7 +9936,8 @@
     "effectTags": [
       "Good Condition",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-290.webp"
   },
   {
     "id": 369,
@@ -9596,7 +9964,8 @@
     "effectTags": [
       "Good Condition",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-290.webp"
   },
   {
     "id": 370,
@@ -9620,7 +9989,8 @@
     "hdAsset": "img_general_pitem_3-304",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/370.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/370.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-304.webp"
   },
   {
     "id": 371,
@@ -9644,7 +10014,8 @@
     "hdAsset": "img_general_pitem_3-192",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/371.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/371.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-192.webp"
   },
   {
     "id": 372,
@@ -9670,7 +10041,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/372.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-186.webp"
   },
   {
     "id": 373,
@@ -9696,7 +10068,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/373.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-187.webp"
   },
   {
     "id": 374,
@@ -9722,7 +10095,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/374.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-188.webp"
   },
   {
     "id": 375,
@@ -9748,7 +10122,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/375.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-189.webp"
   },
   {
     "id": 376,
@@ -9774,7 +10149,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/376.webp",
     "effectTags": [
       "Strength"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-190.webp"
   },
   {
     "id": 377,
@@ -9800,7 +10176,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/377.webp",
     "effectTags": [
       "Full Power"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-191.webp"
   },
   {
     "id": 378,
@@ -9827,7 +10204,8 @@
     "effectTags": [
       "Good Impression",
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-291.webp"
   },
   {
     "id": 379,
@@ -9854,7 +10232,8 @@
     "effectTags": [
       "Good Impression",
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-291.webp"
   },
   {
     "id": 380,
@@ -9881,7 +10260,8 @@
     "effectTags": [
       "Good Condition",
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-305.webp"
   },
   {
     "id": 381,
@@ -9908,7 +10288,8 @@
     "effectTags": [
       "Full Power",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-292.webp"
   },
   {
     "id": 382,
@@ -9935,7 +10316,8 @@
     "effectTags": [
       "Full Power",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-292.webp"
   },
   {
     "id": 383,
@@ -9961,7 +10343,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/383.webp",
     "effectTags": [
       "Preservation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-120.webp"
   },
   {
     "id": 384,
@@ -9988,7 +10371,8 @@
     "effectTags": [
       "Good Condition",
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-294.webp"
   },
   {
     "id": 385,
@@ -10015,7 +10399,8 @@
     "effectTags": [
       "Good Condition",
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-294.webp"
   },
   {
     "id": 386,
@@ -10043,7 +10428,8 @@
       "Good Impression",
       "Motivation",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-293.webp"
   },
   {
     "id": 387,
@@ -10071,7 +10457,8 @@
       "Good Impression",
       "Motivation",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-293.webp"
   },
   {
     "id": 388,
@@ -10097,7 +10484,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/388.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-121.webp"
   },
   {
     "id": 389,
@@ -10123,7 +10511,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/389.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-306.webp"
   },
   {
     "id": 390,
@@ -10147,7 +10536,8 @@
     "hdAsset": "img_general_pitem_3-295",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/390.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/390.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-295.webp"
   },
   {
     "id": 391,
@@ -10171,7 +10561,8 @@
     "hdAsset": "img_general_pitem_3-295",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/391.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/391.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-295.webp"
   },
   {
     "id": 392,
@@ -10195,7 +10586,8 @@
     "hdAsset": "img_general_pitem_2-122",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/392.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/392.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-122.webp"
   },
   {
     "id": 393,
@@ -10222,7 +10614,8 @@
     "effectTags": [
       "Concentration",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-296.webp"
   },
   {
     "id": 394,
@@ -10249,7 +10642,8 @@
     "effectTags": [
       "Concentration",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-296.webp"
   },
   {
     "id": 395,
@@ -10276,7 +10670,8 @@
     "effectTags": [
       "Good Impression",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-297.webp"
   },
   {
     "id": 396,
@@ -10303,7 +10698,8 @@
     "effectTags": [
       "Good Impression",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-297.webp"
   },
   {
     "id": 397,
@@ -10329,7 +10725,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/397.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-122.webp"
   },
   {
     "id": 398,
@@ -10355,7 +10752,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/398.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-124.webp"
   },
   {
     "id": 399,
@@ -10383,7 +10781,8 @@
       "Strength",
       "Full Power",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-298.webp"
   },
   {
     "id": 400,
@@ -10411,7 +10810,8 @@
       "Strength",
       "Full Power",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-298.webp"
   },
   {
     "id": 401,
@@ -10437,7 +10837,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/401.webp",
     "effectTags": [
       "Preservation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-125.webp"
   },
   {
     "id": 402,
@@ -10465,7 +10866,8 @@
       "Good Impression",
       "Motivation",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-299.webp"
   },
   {
     "id": 403,
@@ -10493,7 +10895,8 @@
       "Good Impression",
       "Motivation",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-299.webp"
   },
   {
     "id": 404,
@@ -10519,7 +10922,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/404.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-309.webp"
   },
   {
     "id": 405,
@@ -10545,7 +10949,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/405.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-126.webp"
   },
   {
     "id": 406,
@@ -10569,7 +10974,8 @@
     "hdAsset": "img_general_pitem_3-325",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/406.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/406.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-325.webp"
   },
   {
     "id": 407,
@@ -10593,7 +10999,8 @@
     "hdAsset": "img_general_pitem_3-325",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/407.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/407.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-325.webp"
   },
   {
     "id": 408,
@@ -10617,7 +11024,8 @@
     "hdAsset": "img_general_pitem_3-325",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/408.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/408.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-325.webp"
   },
   {
     "id": 409,
@@ -10645,7 +11053,8 @@
       "Good Condition",
       "Concentration",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-300.webp"
   },
   {
     "id": 410,
@@ -10673,7 +11082,8 @@
       "Good Condition",
       "Concentration",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-300.webp"
   },
   {
     "id": 411,
@@ -10699,7 +11109,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/411.webp",
     "effectTags": [
       "Full Power"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-301.webp"
   },
   {
     "id": 412,
@@ -10725,7 +11136,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/412.webp",
     "effectTags": [
       "Full Power"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-301.webp"
   },
   {
     "id": 413,
@@ -10751,7 +11163,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/413.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-307.webp"
   },
   {
     "id": 414,
@@ -10775,7 +11188,8 @@
     "hdAsset": "img_general_pitem_2-123",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/414.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/414.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-123.webp"
   },
   {
     "id": 415,
@@ -10801,7 +11215,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/415.webp",
     "effectTags": [
       "Strength"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-308.webp"
   },
   {
     "id": 416,
@@ -10827,7 +11242,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/416.webp",
     "effectTags": [
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-302.webp"
   },
   {
     "id": 417,
@@ -10853,7 +11269,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/417.webp",
     "effectTags": [
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-302.webp"
   },
   {
     "id": 418,
@@ -10879,7 +11296,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/418.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-127.webp"
   },
   {
     "id": 419,
@@ -10907,7 +11325,8 @@
       "Preservation",
       "Strength",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-303.webp"
   },
   {
     "id": 420,
@@ -10935,7 +11354,8 @@
       "Preservation",
       "Strength",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-303.webp"
   },
   {
     "id": 421,
@@ -10961,7 +11381,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/421.webp",
     "effectTags": [
       "Full Power"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-128.webp"
   },
   {
     "id": 422,
@@ -10985,7 +11406,8 @@
     "hdAsset": "img_general_pitem_3-311",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/422.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/422.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-311.webp"
   },
   {
     "id": 423,
@@ -11009,7 +11431,8 @@
     "hdAsset": "img_general_pitem_3-311",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/423.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/423.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-311.webp"
   },
   {
     "id": 424,
@@ -11036,7 +11459,8 @@
     "effectTags": [
       "Good Condition",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-312.webp"
   },
   {
     "id": 425,
@@ -11063,7 +11487,8 @@
     "effectTags": [
       "Good Condition",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-312.webp"
   },
   {
     "id": 426,
@@ -11090,7 +11515,8 @@
     "effectTags": [
       "Good Condition",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-322.webp"
   },
   {
     "id": 427,
@@ -11114,7 +11540,8 @@
     "hdAsset": "img_general_pitem_3-266",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/427.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/427.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-266.webp"
   },
   {
     "id": 428,
@@ -11138,7 +11565,8 @@
     "hdAsset": "img_general_pitem_3-267",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/428.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/428.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-267.webp"
   },
   {
     "id": 429,
@@ -11162,7 +11590,8 @@
     "hdAsset": "img_general_pitem_3-268",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/429.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/429.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-268.webp"
   },
   {
     "id": 430,
@@ -11186,7 +11615,8 @@
     "hdAsset": "img_general_pitem_3-269",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/430.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/430.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-269.webp"
   },
   {
     "id": 431,
@@ -11212,7 +11642,8 @@
     "effectTags": [
       "Good Condition",
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitem_icons/431.webp"
   },
   {
     "id": 432,
@@ -11238,7 +11669,8 @@
     "effectTags": [
       "Good Condition",
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitem_icons/432.webp"
   },
   {
     "id": 433,
@@ -11264,7 +11696,8 @@
     "effectTags": [
       "Good Condition",
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitem_icons/433.webp"
   },
   {
     "id": 434,
@@ -11290,7 +11723,8 @@
     "effectTags": [
       "Good Impression",
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitem_icons/434.webp"
   },
   {
     "id": 435,
@@ -11316,7 +11750,8 @@
     "effectTags": [
       "Good Impression",
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitem_icons/435.webp"
   },
   {
     "id": 436,
@@ -11342,7 +11777,8 @@
     "effectTags": [
       "Good Impression",
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitem_icons/436.webp"
   },
   {
     "id": 437,
@@ -11365,7 +11801,8 @@
     "hasDetailImage": true,
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/437.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/437.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitem_icons/437.webp"
   },
   {
     "id": 438,
@@ -11388,7 +11825,8 @@
     "hasDetailImage": true,
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/438.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/438.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitem_icons/438.webp"
   },
   {
     "id": 439,
@@ -11411,7 +11849,8 @@
     "hasDetailImage": true,
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/439.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/439.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitem_icons/439.webp"
   },
   {
     "id": 440,
@@ -11435,7 +11874,8 @@
     "hdAsset": "img_general_pitem_3-270",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/440.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/440.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-270.webp"
   },
   {
     "id": 441,
@@ -11459,7 +11899,8 @@
     "hdAsset": "img_general_pitem_3-271",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/441.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/441.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-271.webp"
   },
   {
     "id": 442,
@@ -11486,7 +11927,8 @@
     "effectTags": [
       "Shield",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-313.webp"
   },
   {
     "id": 443,
@@ -11513,7 +11955,8 @@
     "effectTags": [
       "Shield",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-313.webp"
   },
   {
     "id": 444,
@@ -11537,7 +11980,8 @@
     "hdAsset": "img_general_pitem_3-323",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/444.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/444.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-323.webp"
   },
   {
     "id": 445,
@@ -11564,7 +12008,8 @@
     "effectTags": [
       "Motivation",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-314.webp"
   },
   {
     "id": 446,
@@ -11591,7 +12036,8 @@
     "effectTags": [
       "Motivation",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-314.webp"
   },
   {
     "id": 447,
@@ -11615,7 +12061,8 @@
     "hdAsset": "img_general_pitem_3-265",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/447.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/447.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-265.webp"
   },
   {
     "id": 448,
@@ -11642,7 +12089,8 @@
     "effectTags": [
       "Good Condition",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-315.webp"
   },
   {
     "id": 449,
@@ -11669,7 +12117,8 @@
     "effectTags": [
       "Good Condition",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-315.webp"
   },
   {
     "id": 450,
@@ -11695,7 +12144,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/450.webp",
     "effectTags": [
       "Strength"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-316.webp"
   },
   {
     "id": 451,
@@ -11721,7 +12171,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/451.webp",
     "effectTags": [
       "Strength"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-316.webp"
   },
   {
     "id": 452,
@@ -11749,7 +12200,8 @@
       "Preservation",
       "Strength",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-324.webp"
   },
   {
     "id": 453,
@@ -11773,7 +12225,8 @@
     "hdAsset": "img_general_pitem_2-129",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/453.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/453.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-129.webp"
   },
   {
     "id": 454,
@@ -11799,7 +12252,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/454.webp",
     "effectTags": [
       "Full Power"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-317.webp"
   },
   {
     "id": 455,
@@ -11825,7 +12279,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/455.webp",
     "effectTags": [
       "Full Power"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-317.webp"
   },
   {
     "id": 456,
@@ -11849,7 +12304,8 @@
     "hdAsset": "img_general_pitem_2-130",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/456.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/456.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-130.webp"
   },
   {
     "id": 457,
@@ -11875,7 +12331,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/457.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-318.webp"
   },
   {
     "id": 458,
@@ -11901,7 +12358,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/458.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-318.webp"
   },
   {
     "id": 459,
@@ -11927,7 +12385,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/459.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-319.webp"
   },
   {
     "id": 460,
@@ -11953,7 +12412,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/460.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-319.webp"
   },
   {
     "id": 461,
@@ -11979,7 +12439,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/461.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-328.webp"
   },
   {
     "id": 462,
@@ -12003,7 +12464,8 @@
     "hdAsset": "img_general_pitem_2-131",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/462.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/462.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-131.webp"
   },
   {
     "id": 463,
@@ -12030,7 +12492,8 @@
     "effectTags": [
       "Full Power",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-338.webp"
   },
   {
     "id": 464,
@@ -12057,7 +12520,8 @@
     "effectTags": [
       "Full Power",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-338.webp"
   },
   {
     "id": 465,
@@ -12083,7 +12547,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/465.webp",
     "effectTags": [
       "Preservation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-320.webp"
   },
   {
     "id": 466,
@@ -12109,7 +12574,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/466.webp",
     "effectTags": [
       "Preservation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-320.webp"
   },
   {
     "id": 467,
@@ -12135,7 +12601,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/467.webp",
     "effectTags": [
       "Preservation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-329.webp"
   },
   {
     "id": 468,
@@ -12159,7 +12626,8 @@
     "hdAsset": "img_general_pitem_2-132",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/468.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/468.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-132.webp"
   },
   {
     "id": 469,
@@ -12186,7 +12654,8 @@
     "effectTags": [
       "Preservation",
       "Strength"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-339.webp"
   },
   {
     "id": 470,
@@ -12213,7 +12682,8 @@
     "effectTags": [
       "Preservation",
       "Strength"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-339.webp"
   },
   {
     "id": 471,
@@ -12237,7 +12707,8 @@
     "hdAsset": "img_general_pitem_3-350",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/471.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/471.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-350.webp"
   },
   {
     "id": 472,
@@ -12261,7 +12732,8 @@
     "hdAsset": "img_general_pitem_2-133",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/472.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/472.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-133.webp"
   },
   {
     "id": 473,
@@ -12288,7 +12760,8 @@
     "effectTags": [
       "Concentration",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-340.webp"
   },
   {
     "id": 474,
@@ -12315,7 +12788,8 @@
     "effectTags": [
       "Concentration",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-340.webp"
   },
   {
     "id": 475,
@@ -12342,7 +12816,8 @@
     "effectTags": [
       "Concentration",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-341.webp"
   },
   {
     "id": 476,
@@ -12369,7 +12844,8 @@
     "effectTags": [
       "Concentration",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-341.webp"
   },
   {
     "id": 477,
@@ -12395,7 +12871,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/477.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-351.webp"
   },
   {
     "id": 478,
@@ -12423,7 +12900,8 @@
       "Good Condition",
       "Shield",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-344.webp"
   },
   {
     "id": 479,
@@ -12451,7 +12929,8 @@
       "Good Condition",
       "Shield",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-344.webp"
   },
   {
     "id": 480,
@@ -12475,7 +12954,8 @@
     "hdAsset": "img_general_pitem_3-343",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/480.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/480.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-343.webp"
   },
   {
     "id": 481,
@@ -12499,7 +12979,8 @@
     "hdAsset": "img_general_pitem_3-343",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/481.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/481.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-343.webp"
   },
   {
     "id": 482,
@@ -12526,7 +13007,8 @@
     "effectTags": [
       "Concentration",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-342.webp"
   },
   {
     "id": 483,
@@ -12553,7 +13035,8 @@
     "effectTags": [
       "Concentration",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-342.webp"
   },
   {
     "id": 484,
@@ -12577,7 +13060,8 @@
     "hdAsset": "img_general_pitem_3-353",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/484.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/484.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-353.webp"
   },
   {
     "id": 485,
@@ -12603,7 +13087,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/485.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-321.webp"
   },
   {
     "id": 486,
@@ -12629,7 +13114,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/486.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-321.webp"
   },
   {
     "id": 487,
@@ -12653,7 +13139,8 @@
     "hdAsset": "img_general_pitem_3-352",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/487.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/487.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-352.webp"
   },
   {
     "id": 488,
@@ -12681,7 +13168,8 @@
       "Preservation",
       "Full Power",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-345.webp"
   },
   {
     "id": 489,
@@ -12709,7 +13197,8 @@
       "Preservation",
       "Full Power",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-345.webp"
   },
   {
     "id": 490,
@@ -12735,7 +13224,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/490.webp",
     "effectTags": [
       "Preservation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-134.webp"
   },
   {
     "id": 491,
@@ -12762,7 +13252,8 @@
     "effectTags": [
       "Full Power",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-347.webp"
   },
   {
     "id": 492,
@@ -12789,7 +13280,8 @@
     "effectTags": [
       "Full Power",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-347.webp"
   },
   {
     "id": 493,
@@ -12816,7 +13308,8 @@
     "effectTags": [
       "Good Condition",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-346.webp"
   },
   {
     "id": 494,
@@ -12843,7 +13336,8 @@
     "effectTags": [
       "Good Condition",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-346.webp"
   },
   {
     "id": 495,
@@ -12869,7 +13363,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/495.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-135.webp"
   },
   {
     "id": 496,
@@ -12896,7 +13391,8 @@
     "effectTags": [
       "Good Impression",
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-348.webp"
   },
   {
     "id": 497,
@@ -12923,7 +13419,8 @@
     "effectTags": [
       "Good Impression",
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-348.webp"
   },
   {
     "id": 498,
@@ -12949,7 +13446,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/498.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-354.webp"
   },
   {
     "id": 499,
@@ -12975,7 +13473,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/499.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-136.webp"
   },
   {
     "id": 500,
@@ -13001,7 +13500,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/500.webp",
     "effectTags": [
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-349.webp"
   },
   {
     "id": 501,
@@ -13027,7 +13527,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/501.webp",
     "effectTags": [
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-349.webp"
   },
   {
     "id": 502,
@@ -13051,7 +13552,8 @@
     "hdAsset": "img_general_pitem_3-355",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/502.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/502.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-355.webp"
   },
   {
     "id": 503,
@@ -13075,7 +13577,8 @@
     "hdAsset": "img_general_pitem_2-095",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/503.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/503.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-095.webp"
   },
   {
     "id": 504,
@@ -13102,7 +13605,8 @@
     "effectTags": [
       "Full Power",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-337.webp"
   },
   {
     "id": 505,
@@ -13129,7 +13633,8 @@
     "effectTags": [
       "Full Power",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-337.webp"
   },
   {
     "id": 506,
@@ -13155,7 +13660,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/506.webp",
     "effectTags": [
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-334.webp"
   },
   {
     "id": 507,
@@ -13181,7 +13687,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/507.webp",
     "effectTags": [
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-334.webp"
   },
   {
     "id": 508,
@@ -13207,7 +13714,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/508.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-336.webp"
   },
   {
     "id": 509,
@@ -13233,7 +13741,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/509.webp",
     "effectTags": [
       "Good Impression"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-336.webp"
   },
   {
     "id": 510,
@@ -13257,7 +13766,8 @@
     "hdAsset": "img_general_pitem_3-357",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/510.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/510.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-357.webp"
   },
   {
     "id": 511,
@@ -13281,7 +13791,8 @@
     "hdAsset": "img_general_pitem_3-362",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/511.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/511.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-362.webp"
   },
   {
     "id": 512,
@@ -13308,7 +13819,8 @@
     "effectTags": [
       "Good Condition",
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-393.webp"
   },
   {
     "id": 513,
@@ -13335,7 +13847,8 @@
     "effectTags": [
       "Good Condition",
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-393.webp"
   },
   {
     "id": 514,
@@ -13359,7 +13872,8 @@
     "hdAsset": "img_general_pitem_2-171",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/514.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/514.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-171.webp"
   },
   {
     "id": 515,
@@ -13383,7 +13897,8 @@
     "hdAsset": "img_general_pitem_2-171",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/515.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/515.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-171.webp"
   },
   {
     "id": 516,
@@ -13409,7 +13924,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/516.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-356.webp"
   },
   {
     "id": 517,
@@ -13433,7 +13949,8 @@
     "hdAsset": "img_general_pitem_2-137",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/517.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/517.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-137.webp"
   },
   {
     "id": 518,
@@ -13459,7 +13976,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/518.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-100.webp"
   },
   {
     "id": 519,
@@ -13485,7 +14003,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/519.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-100.webp"
   },
   {
     "id": 520,
@@ -13512,7 +14031,8 @@
     "effectTags": [
       "Concentration",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-394.webp"
   },
   {
     "id": 521,
@@ -13539,7 +14059,8 @@
     "effectTags": [
       "Concentration",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-394.webp"
   },
   {
     "id": 522,
@@ -13568,7 +14089,8 @@
       "Strength",
       "Full Power",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-395.webp"
   },
   {
     "id": 523,
@@ -13597,7 +14119,8 @@
       "Strength",
       "Full Power",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-395.webp"
   },
   {
     "id": 526,
@@ -13621,7 +14144,8 @@
     "hdAsset": "img_general_pitem_3-396",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/526.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/526.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-396.webp"
   },
   {
     "id": 527,
@@ -13645,7 +14169,8 @@
     "hdAsset": "img_general_pitem_3-396",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/527.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/527.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-396.webp"
   },
   {
     "id": 528,
@@ -13671,7 +14196,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/528.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-397.webp"
   },
   {
     "id": 529,
@@ -13697,7 +14223,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/529.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-397.webp"
   },
   {
     "id": 530,
@@ -13724,7 +14251,8 @@
     "effectTags": [
       "Shield",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-398.webp"
   },
   {
     "id": 531,
@@ -13751,7 +14279,8 @@
     "effectTags": [
       "Shield",
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-398.webp"
   },
   {
     "id": 532,
@@ -13774,7 +14303,8 @@
     "hasDetailImage": false,
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/1.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/icons/1.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitem_icons/532.webp"
   },
   {
     "id": 533,
@@ -13801,12 +14331,13 @@
       "Preservation",
       "Full Power",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitem_icons/533.webp"
   },
   {
     "id": 534,
-    "name": "燃え上がる輝き",
-    "nameEn": "燃え上がる輝き",
+    "name": "Blazing Radiance+ ",
+    "nameEn": "Blazing Radiance+ ",
     "nameJp": "燃え上がる輝き",
     "rarity": "SSR",
     "upgraded": false,
@@ -13816,8 +14347,8 @@
     "pIdolId": 173,
     "welfare": false,
     "contestPower": 300,
-    "description": "Good Condition 状態の場合、Good Condition 効果のスキルカードを2回使用するごとに、\n皆さんを夢中に（輝）を山札の一番上に生成",
-    "descriptionEn": "Good Condition 状態の場合、Good Condition 効果のスキルカードを2回使用するごとに、\n皆さんを夢中に（輝）を山札の一番上に生成",
+    "description": "Good Shape If in this condition, Good Shape For every 2 uses of skill cards with the effect\nCaptivating Everyone (Radiance) to Top of Deck Generate\nEnergy +1",
+    "descriptionEn": "Good Shape If in this condition, Good Shape For every 2 uses of skill cards with the effect\nCaptivating Everyone (Radiance) to Top of Deck Generate\nEnergy +1",
     "descriptionJp": "好調状態の場合、好調効果のスキルカードを2回使用するごとに、\n皆さんを夢中に（輝）を山札の一番上に生成",
     "isPreview": false,
     "hasIconImage": true,
@@ -13826,13 +14357,15 @@
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/534.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/534.webp",
     "effectTags": [
-      "Good Condition"
-    ]
+      "Good Condition",
+      "Shield"
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-335.webp"
   },
   {
     "id": 535,
-    "name": "燃え上がる輝き+",
-    "nameEn": "燃え上がる輝き+",
+    "name": "Blazing Radiance+ +",
+    "nameEn": "Blazing Radiance+ +",
     "nameJp": "燃え上がる輝き+",
     "rarity": "SSR",
     "upgraded": true,
@@ -13842,8 +14375,8 @@
     "pIdolId": 173,
     "welfare": false,
     "contestPower": 420,
-    "description": "Good Condition 状態の場合、Good Condition 効果のスキルカードを2回使用するごとに、\n皆さんを夢中に（輝）を山札の一番上に生成\nShield +1",
-    "descriptionEn": "Good Condition 状態の場合、Good Condition 効果のスキルカードを2回使用するごとに、\n皆さんを夢中に（輝）を山札の一番上に生成\nShield +1",
+    "description": "Good Shape If in this condition, Good Shape For every 2 uses of skill cards with the effect\nCaptivating Everyone (Radiance) to Top of Deck Generate\nEnergy +1",
+    "descriptionEn": "Good Shape If in this condition, Good Shape For every 2 uses of skill cards with the effect\nCaptivating Everyone (Radiance) to Top of Deck Generate\nEnergy +1",
     "descriptionJp": "好調状態の場合、好調効果のスキルカードを2回使用するごとに、\n皆さんを夢中に（輝）を山札の一番上に生成\n元気+1",
     "isPreview": false,
     "hasIconImage": true,
@@ -13854,12 +14387,13 @@
     "effectTags": [
       "Good Condition",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-335.webp"
   },
   {
     "id": 536,
-    "name": "夢中にさせる輝き",
-    "nameEn": "夢中にさせる輝き",
+    "name": "Captivating Radiance+ ",
+    "nameEn": "Captivating Radiance+ ",
     "nameJp": "夢中にさせる輝き",
     "rarity": "SSR",
     "upgraded": false,
@@ -13869,8 +14403,8 @@
     "pIdolId": 174,
     "welfare": false,
     "contestPower": 300,
-    "description": "レッスン開始時、\n次に使用する伝われ～～～っ！の効果をもう1回発動（1回）\n固定Stamina Cost 1\n（レッスン内1回）",
-    "descriptionEn": "レッスン開始時、\n次に使用する伝われ～～～っ！の効果をもう1回発動（1回）\n固定Stamina Cost 1\n（レッスン内1回）",
+    "description": "Lesson At the Start,\nMotivation +1\nActivate the effect of the next Reach Them～～～! use more than 1 x (1 x)\n (Lesson 1 Time Out of the Total)",
+    "descriptionEn": "Lesson At the Start,\nMotivation +1\nActivate the effect of the next Reach Them～～～! use more than 1 x (1 x)\n (Lesson 1 Time Out of the Total)",
     "descriptionJp": "レッスン開始時、\n次に使用する伝われ～～～っ！の効果をもう1回発動（1回）\n固定体力消費1\n（レッスン内1回）",
     "isPreview": false,
     "hasIconImage": true,
@@ -13878,12 +14412,15 @@
     "hdAsset": "img_general_pitem_3-331",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/536.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/536.webp",
-    "effectTags": []
+    "effectTags": [
+      "Motivation"
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-331.webp"
   },
   {
     "id": 537,
-    "name": "夢中にさせる輝き+",
-    "nameEn": "夢中にさせる輝き+",
+    "name": "Captivating Radiance+ +",
+    "nameEn": "Captivating Radiance+ +",
     "nameJp": "夢中にさせる輝き+",
     "rarity": "SSR",
     "upgraded": true,
@@ -13893,8 +14430,8 @@
     "pIdolId": 174,
     "welfare": false,
     "contestPower": 420,
-    "description": "レッスン開始時、\nMotivation +1\n次に使用する伝われ～～～っ！の効果をもう1回発動（1回）\n（レッスン内1回）",
-    "descriptionEn": "レッスン開始時、\nMotivation +1\n次に使用する伝われ～～～っ！の効果をもう1回発動（1回）\n（レッスン内1回）",
+    "description": "Lesson At the Start,\nMotivation +1\nActivate the effect of the next Reach Them～～～! use more than 1 x (1 x)\n (Lesson 1 Time Out of the Total)",
+    "descriptionEn": "Lesson At the Start,\nMotivation +1\nActivate the effect of the next Reach Them～～～! use more than 1 x (1 x)\n (Lesson 1 Time Out of the Total)",
     "descriptionJp": "レッスン開始時、\nやる気+1\n次に使用する伝われ～～～っ！の効果をもう1回発動（1回）\n（レッスン内1回）",
     "isPreview": false,
     "hasIconImage": true,
@@ -13904,7 +14441,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/537.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-331.webp"
   },
   {
     "id": 538,
@@ -13927,7 +14465,8 @@
     "hasDetailImage": false,
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/1.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/icons/1.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitem_icons/538.webp"
   },
   {
     "id": 539,
@@ -13954,12 +14493,13 @@
       "Good Impression",
       "Motivation",
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitem_icons/539.webp"
   },
   {
     "id": 540,
-    "name": "好き放題アレンジ♪",
-    "nameEn": "好き放題アレンジ♪",
+    "name": "Freestyle Arrangement♪ ",
+    "nameEn": "Freestyle Arrangement♪ ",
     "nameJp": "好き放題アレンジ♪",
     "rarity": "SSR",
     "upgraded": false,
@@ -13969,8 +14509,8 @@
     "pIdolId": null,
     "welfare": false,
     "contestPower": 180,
-    "description": "ダンスSPレッスン終了時、Pポイントが200以上の場合、\nダンス上昇+35\nスキルカードを選択して削除\nスキルカード（R）を選択して獲得\n（プロデュース中2回）",
-    "descriptionEn": "ダンスSPレッスン終了時、Pポイントが200以上の場合、\nダンス上昇+35\nスキルカードを選択して削除\nスキルカード（R）を選択して獲得\n（プロデュース中2回）",
+    "description": "At the end of a Dance SP Lesson, if you have at least 200 P-Points,\nDance Increase +35\nSelect a Skill Card and Delete\nSelect and obtain a skill card (R)\n(During production 2x)",
+    "descriptionEn": "At the end of a Dance SP Lesson, if you have at least 200 P-Points,\nDance Increase +35\nSelect a Skill Card and Delete\nSelect and obtain a skill card (R)\n(During production 2x)",
     "descriptionJp": "ダンスSPレッスン終了時、Pポイントが200以上の場合、\nダンス上昇+35\nスキルカードを選択して削除\nスキルカード（R）を選択して獲得\n（プロデュース中2回）",
     "isPreview": false,
     "hasIconImage": true,
@@ -13978,12 +14518,13 @@
     "hdAsset": "img_general_pitem_3-360",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/540.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/540.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-360.webp"
   },
   {
     "id": 541,
-    "name": "極秘ミッションメモ",
-    "nameEn": "極秘ミッションメモ",
+    "name": "Top Secret Mission Memo ",
+    "nameEn": "Top Secret Mission Memo ",
     "nameJp": "極秘ミッションメモ",
     "rarity": "SSR",
     "upgraded": false,
@@ -13993,8 +14534,8 @@
     "pIdolId": null,
     "welfare": true,
     "contestPower": 159,
-    "description": "Motivation 効果のスキルカード獲得時、ボーカルが700以上の場合、\nボーカル上昇+20\nStamina Heal 5\n（プロデュース中2回）",
-    "descriptionEn": "Motivation 効果のスキルカード獲得時、ボーカルが700以上の場合、\nボーカル上昇+20\nStamina Heal 5\n（プロデュース中2回）",
+    "description": "Motivation When obtaining an Effect Skill Card, if Vocal is 700 or higher,\nVocal Increase+20\nStamina Recovery 5\n(During production 2x)",
+    "descriptionEn": "Motivation When obtaining an Effect Skill Card, if Vocal is 700 or higher,\nVocal Increase+20\nStamina Recovery 5\n(During production 2x)",
     "descriptionJp": "やる気効果のスキルカード獲得時、ボーカルが700以上の場合、\nボーカル上昇+20\n体力回復5\n（プロデュース中2回）",
     "isPreview": false,
     "hasIconImage": true,
@@ -14004,7 +14545,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/541.webp",
     "effectTags": [
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-432.webp"
   },
   {
     "id": 524,
@@ -14030,7 +14572,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/524.webp",
     "effectTags": [
       "Preservation"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-138.webp"
   },
   {
     "id": 525,
@@ -14054,7 +14597,8 @@
     "hdAsset": "img_general_pitem_3-358",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/525.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/525.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-358.webp"
   },
   {
     "id": 692,
@@ -14077,7 +14621,8 @@
     "hasDetailImage": true,
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/692.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/692.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitem_icons/692.webp"
   },
   {
     "id": 568,
@@ -14103,7 +14648,8 @@
     "effectTags": [
       "Good Condition",
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitem_icons/568.webp"
   },
   {
     "id": 572,
@@ -14129,7 +14675,8 @@
     "effectTags": [
       "Good Condition",
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitem_icons/572.webp"
   },
   {
     "id": 628,
@@ -14155,7 +14702,8 @@
     "effectTags": [
       "Good Impression",
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitem_icons/628.webp"
   },
   {
     "id": 688,
@@ -14178,7 +14726,8 @@
     "hasDetailImage": true,
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/688.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/688.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitem_icons/688.webp"
   },
   {
     "id": 632,
@@ -14204,7 +14753,35 @@
     "effectTags": [
       "Good Impression",
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitem_icons/632.webp"
+  },
+  {
+    "id": 633,
+    "name": "リボンもじゃ（黄）",
+    "nameEn": "リボンもじゃ（黄）",
+    "nameJp": "リボンもじゃ（黄）",
+    "rarity": "SSR",
+    "upgraded": false,
+    "plan": "Logic",
+    "mode": "stage",
+    "sourceType": "produce",
+    "pIdolId": null,
+    "welfare": false,
+    "contestPower": 0,
+    "description": "相談選択時、\nランダムな特定のPドリンクを2つ獲得\nPポイント+40\n相談のスキルカード強化を50%割引\n以降の試験開始時、Good Impression +6・Motivation +6\n（プロデュース中1回）",
+    "descriptionEn": "相談選択時、\nランダムな特定のPドリンクを2つ獲得\nPポイント+40\n相談のスキルカード強化を50%割引\n以降の試験開始時、Good Impression +6・Motivation +6\n（プロデュース中1回）",
+    "descriptionJp": "相談選択時、\nランダムな特定のPドリンクを2つ獲得\nPポイント+40\n相談のスキルカード強化を50%割引\n以降の試験開始時、好印象+6・やる気+6\n（プロデュース中1回）",
+    "isPreview": false,
+    "hasIconImage": true,
+    "hasDetailImage": true,
+    "iconUrl": "https://gkimg.ris.moe/p_items/icons/633.webp",
+    "detailUrl": "https://gkimg.ris.moe/p_items/details/633.webp",
+    "effectTags": [
+      "Good Impression",
+      "Motivation"
+    ],
+    "hdIconPath": "pitem_icons/633.webp"
   },
   {
     "id": 634,
@@ -14230,7 +14807,8 @@
     "effectTags": [
       "Good Impression",
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitem_icons/634.webp"
   },
   {
     "id": 694,
@@ -14253,7 +14831,8 @@
     "hasDetailImage": true,
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/694.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/694.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitem_icons/694.webp"
   },
   {
     "id": 574,
@@ -14279,7 +14858,8 @@
     "effectTags": [
       "Good Condition",
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitem_icons/574.webp"
   },
   {
     "id": 630,
@@ -14305,7 +14885,8 @@
     "effectTags": [
       "Good Impression",
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitem_icons/630.webp"
   },
   {
     "id": 635,
@@ -14331,7 +14912,8 @@
     "effectTags": [
       "Good Impression",
       "Motivation"
-    ]
+    ],
+    "hdIconPath": "pitem_icons/635.webp"
   },
   {
     "id": 695,
@@ -14354,7 +14936,8 @@
     "hasDetailImage": true,
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/695.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/695.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitem_icons/695.webp"
   },
   {
     "id": 696,
@@ -14380,7 +14963,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/696.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_0-017.webp"
   },
   {
     "id": 697,
@@ -14404,7 +14988,8 @@
     "hdAsset": "img_general_pitem_1-094",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/697.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/697.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_1-094.webp"
   },
   {
     "id": 698,
@@ -14428,7 +15013,8 @@
     "hdAsset": "img_general_pitem_1-095",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/698.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/698.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_1-095.webp"
   },
   {
     "id": 699,
@@ -14452,7 +15038,8 @@
     "hdAsset": "img_general_pitem_1-096",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/699.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/699.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_1-096.webp"
   },
   {
     "id": 700,
@@ -14478,7 +15065,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/700.webp",
     "effectTags": [
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-097.webp"
   },
   {
     "id": 701,
@@ -14502,7 +15090,8 @@
     "hdAsset": "img_general_pitem_1-098",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/701.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/701.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_1-098.webp"
   },
   {
     "id": 702,
@@ -14526,7 +15115,8 @@
     "hdAsset": "img_general_pitem_1-099",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/702.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/702.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_1-099.webp"
   },
   {
     "id": 703,
@@ -14552,7 +15142,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/703.webp",
     "effectTags": [
       "Shield"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-165.webp"
   },
   {
     "id": 704,
@@ -14578,7 +15169,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/704.webp",
     "effectTags": [
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-166.webp"
   },
   {
     "id": 705,
@@ -14602,7 +15194,8 @@
     "hdAsset": "img_general_pitem_2-167",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/705.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/705.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-167.webp"
   },
   {
     "id": 706,
@@ -14628,7 +15221,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/706.webp",
     "effectTags": [
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-168.webp"
   },
   {
     "id": 707,
@@ -14654,7 +15248,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/707.webp",
     "effectTags": [
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-169.webp"
   },
   {
     "id": 708,
@@ -14678,7 +15273,8 @@
     "hdAsset": "img_general_pitem_2-170",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/708.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/708.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-170.webp"
   },
   {
     "id": 709,
@@ -14702,7 +15298,8 @@
     "hdAsset": "img_general_pitem_3-387",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/709.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/709.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-387.webp"
   },
   {
     "id": 710,
@@ -14726,7 +15323,8 @@
     "hdAsset": "img_general_pitem_3-388",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/710.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/710.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-388.webp"
   },
   {
     "id": 711,
@@ -14750,7 +15348,8 @@
     "hdAsset": "img_general_pitem_3-389",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/711.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/711.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-389.webp"
   },
   {
     "id": 712,
@@ -14774,7 +15373,8 @@
     "hdAsset": "img_general_pitem_3-390",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/712.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/712.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-390.webp"
   },
   {
     "id": 713,
@@ -14798,7 +15398,8 @@
     "hdAsset": "img_general_pitem_3-391",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/713.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/713.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-391.webp"
   },
   {
     "id": 714,
@@ -14822,7 +15423,8 @@
     "hdAsset": "img_general_pitem_3-392",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/714.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/714.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-392.webp"
   },
   {
     "id": 715,
@@ -14846,7 +15448,8 @@
     "hdAsset": "img_general_pitem_1-070",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/715.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/715.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_1-070.webp"
   },
   {
     "id": 716,
@@ -14872,7 +15475,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/716.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-071.webp"
   },
   {
     "id": 717,
@@ -14898,7 +15502,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/717.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_1-072.webp"
   },
   {
     "id": 718,
@@ -14924,7 +15529,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/718.webp",
     "effectTags": [
       "Concentration"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-141.webp"
   },
   {
     "id": 719,
@@ -14950,7 +15556,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/719.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-142.webp"
   },
   {
     "id": 720,
@@ -14976,7 +15583,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/720.webp",
     "effectTags": [
       "Good Condition"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_2-143.webp"
   },
   {
     "id": 721,
@@ -15002,7 +15610,8 @@
     "detailUrl": "https://gkimg.ris.moe/p_items/details/721.webp",
     "effectTags": [
       "Extra Play"
-    ]
+    ],
+    "hdIconPath": "pitems/img_general_pitem_3-363.webp"
   },
   {
     "id": 722,
@@ -15026,7 +15635,8 @@
     "hdAsset": "img_general_pitem_3-364",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/722.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/722.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-364.webp"
   },
   {
     "id": 723,
@@ -15050,7 +15660,8 @@
     "hdAsset": "img_general_pitem_3-365",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/723.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/details/723.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-365.webp"
   },
   {
     "id": 10000,
@@ -15074,7 +15685,8 @@
     "hdAsset": "img_general_pitem_2-139",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/1.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/icons/1.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_2-139.webp"
   },
   {
     "id": 10001,
@@ -15098,6 +15710,7 @@
     "hdAsset": "img_general_pitem_3-359",
     "iconUrl": "https://gkimg.ris.moe/p_items/icons/1.webp",
     "detailUrl": "https://gkimg.ris.moe/p_items/icons/1.webp",
-    "effectTags": []
+    "effectTags": [],
+    "hdIconPath": "pitems/img_general_pitem_3-359.webp"
   }
 ]

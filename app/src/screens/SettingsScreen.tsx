@@ -1,10 +1,12 @@
 import { Image } from 'expo-image';
-import { ChevronLeft, Code2, ExternalLink, RotateCcw, Sparkles } from 'lucide-react-native';
+import { CheckCircle2, ChevronLeft, Code2, Download, ExternalLink, RefreshCw, RotateCcw, Sparkles } from 'lucide-react-native';
 import React, { useState } from 'react';
-import { Linking, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { SegmentedControl } from '../components/SegmentedControl';
 import { useApp } from '../context/AppContext';
 import { FURILENS_LOGO, IDOL_ICONS } from '../data/assets';
+import { CATALOG_MANIFEST } from '../data/catalog';
+import { APP_VERSION, formatSyncDate } from '../lib/dataUpdater';
 import { OSHI_OPTIONS } from '../theme/tokens';
 import { DefaultArtMode, DefaultHajimeDiff, DefaultScenarioMode } from '../types/gakumas';
 import { NavigationActions } from '../types/navigation';
@@ -13,7 +15,23 @@ const GITHUB_PROFILE_URL = 'https://github.com/adominn';
 const FURILENS_REPO_URL = 'https://github.com/adominn/FuriLens';
 
 export function SettingsScreen({ nav, showBack = false }: { nav: NavigationActions; showBack?: boolean }) {
-  const { settings, theme, updateSettings, resetProgress, resetSettings, trueEndChecks, pinnedDeck } = useApp();
+  const {
+    settings,
+    theme,
+    updateSettings,
+    resetProgress,
+    resetSettings,
+    trueEndChecks,
+    pinnedDeck,
+    dataSyncedAt,
+    dataIsOta,
+    updateBusy,
+    updateProgress,
+    availableDataUpdate,
+    availableApkRelease,
+    runOneButtonDataUpdate,
+    resetToBuiltInData,
+  } = useApp();
   const [cleared, setCleared] = useState(false);
   const [confirmResetProg, setConfirmResetProg] = useState(false);
   const [progDone, setProgDone] = useState(false);
@@ -87,6 +105,129 @@ export function SettingsScreen({ nav, showBack = false }: { nav: NavigationActio
         contentContainerStyle={styles.container}
         showsVerticalScrollIndicator={false}
       >
+        {/* 1-Button Live Game Data & App Updater */}
+        <View
+          style={[
+            styles.group,
+            {
+              backgroundColor: theme.surfaceCard,
+              borderColor: availableDataUpdate || availableApkRelease ? theme.brand : theme.borderHairline,
+            },
+          ]}
+        >
+          <Text style={[styles.groupHead, { color: theme.textMuted }]}>GAME DATA & APP UPDATES</Text>
+          <View style={{ padding: 13, gap: 10 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+              <View style={{ flex: 1, gap: 2 }}>
+                <Text style={[styles.rowTitle, { color: theme.textPrimary }]}>
+                  Data Synced: {formatSyncDate(dataSyncedAt)}
+                  {dataIsOta ? ' (Live OTA)' : ' (Built-in)'}
+                </Text>
+                <Text style={{ fontSize: 11.5, color: theme.textMuted }}>
+                  {CATALOG_MANIFEST.counts.pIdols} P-Idols · {CATALOG_MANIFEST.counts.supportCards} Supports · {CATALOG_MANIFEST.counts.skillCards} Skills · v{APP_VERSION}
+                </Text>
+              </View>
+              {availableDataUpdate ? (
+                <View style={[styles.recBadge, { backgroundColor: theme.brandTint }]}>
+                  <Text style={{ fontSize: 9.5, fontWeight: '800', color: theme.brandInk }}>NEW DATA</Text>
+                </View>
+              ) : null}
+            </View>
+
+            {/* Primary 1-Button Update Trigger */}
+            <Pressable
+              disabled={updateBusy}
+              onPress={() => runOneButtonDataUpdate(false)}
+              style={[
+                styles.updateBtn,
+                { backgroundColor: updateBusy ? theme.surfaceElevated : theme.brand },
+              ]}
+            >
+              {updateBusy ? (
+                <ActivityIndicator size="small" color={theme.brand} />
+              ) : (
+                <RefreshCw size={15} color="#FFFFFF" />
+              )}
+              <Text style={{ fontSize: 13, fontWeight: '800', color: updateBusy ? theme.textPrimary : '#FFFFFF' }}>
+                {updateBusy
+                  ? updateProgress?.message || 'Updating...'
+                  : availableDataUpdate
+                  ? `Update Game Data (${formatSyncDate(availableDataUpdate.syncedAt)})`
+                  : 'Update Game Data'}
+              </Text>
+            </Pressable>
+
+            {/* Progress Bar while downloading */}
+            {updateBusy && updateProgress && updateProgress.total > 1 ? (
+              <View style={[styles.progTrack, { backgroundColor: theme.surfaceElevated }]}>
+                <View
+                  style={[
+                    styles.progFill,
+                    {
+                      backgroundColor: theme.brand,
+                      width: `${Math.min(100, Math.round((updateProgress.done / updateProgress.total) * 100))}%`,
+                    },
+                  ]}
+                />
+              </View>
+            ) : null}
+
+            {/* Last Update Status Feedback */}
+            {!updateBusy && updateProgress ? (
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                {(updateProgress.stage === 'done' || updateProgress.stage === 'up-to-date') ? (
+                  <CheckCircle2 size={14} color={theme.pos} />
+                ) : null}
+                <Text
+                  style={{
+                    flex: 1,
+                    fontSize: 11.5,
+                    fontWeight: '600',
+                    color: updateProgress.stage === 'error' ? theme.neg : theme.textSecondary,
+                  }}
+                >
+                  {updateProgress.message}
+                </Text>
+              </View>
+            ) : null}
+
+            {/* Optional New APK Release Alert */}
+            {availableApkRelease ? (
+              <Pressable
+                onPress={() => openUrl(availableApkRelease.apkUrl || availableApkRelease.url)}
+                style={[styles.apkBanner, { backgroundColor: theme.brandTint, borderColor: theme.brand }]}
+              >
+                <Download size={16} color={theme.brand} />
+                <View style={{ flex: 1 }}>
+                  <Text style={{ fontSize: 12, fontWeight: '800', color: theme.brandInk }}>
+                    New App Version {availableApkRelease.tagName} Available
+                  </Text>
+                  <Text style={{ fontSize: 11, color: theme.textSecondary }}>
+                    Tap to download the updated Android APK from GitHub Releases
+                  </Text>
+                </View>
+                <ExternalLink size={14} color={theme.brandInk} />
+              </Pressable>
+            ) : null}
+
+            {/* Secondary actions: Force Re-sync / Reset OTA */}
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+              <Pressable disabled={updateBusy} onPress={() => runOneButtonDataUpdate(true)}>
+                <Text style={{ fontSize: 11.5, fontWeight: '700', color: theme.textMuted }}>
+                  Force Re-download Data
+                </Text>
+              </Pressable>
+              {dataIsOta ? (
+                <Pressable disabled={updateBusy} onPress={() => resetToBuiltInData()}>
+                  <Text style={{ fontSize: 11.5, fontWeight: '700', color: theme.neg }}>
+                    Reset to Built-in
+                  </Text>
+                </Pressable>
+              ) : null}
+            </View>
+          </View>
+        </View>
+
         {/* Language & Reading */}
         <View style={[styles.group, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}>
           <Text style={[styles.groupHead, { color: theme.textMuted }]}>LANGUAGE & READING</Text>
@@ -405,6 +546,24 @@ const styles = StyleSheet.create({
   clearBtn: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999, borderWidth: 1 },
   appLogo: { width: 44, height: 44, borderRadius: 11, backgroundColor: '#1E1D1B' },
   recBadge: { paddingHorizontal: 7, paddingVertical: 2, borderRadius: 999 },
+  updateBtn: {
+    height: 42,
+    borderRadius: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+  },
+  progTrack: { height: 6, borderRadius: 999, overflow: 'hidden' },
+  progFill: { height: '100%', borderRadius: 999 },
+  apkBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 9,
+    padding: 10,
+    borderRadius: 12,
+    borderWidth: 1,
+  },
   ghIconBox: {
     width: 40,
     height: 40,

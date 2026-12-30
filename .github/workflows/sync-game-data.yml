@@ -1,0 +1,119 @@
+name: Sync Gakumas Game Data
+
+on:
+  schedule:
+    # Daily at 06:30 UTC (15:30 JST — 30 min after Gakumas banner/event reset)
+    - cron: '30 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-game-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: app/package-lock.json
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install app dependencies (for js-yaml & Vitest validation)
+        working-directory: app
+        run: npm ci
+
+      - name: Install Python sync dependencies
+        run: |
+          pip install --quiet requests pyyaml pykakasi pillow UnityPy
+          pip install --quiet git+https://github.com/gakumas-tools/GkmasObjectManager.git || echo "::warning::GkmasObjectManager install skipped"
+
+      - name: Fetch live Gakumas asset manifest (best-effort)
+        run: |
+          python -c "
+          try:
+              import GkmasObjectManager as gom
+              m = gom.fetch()
+              m.export('/tmp/gom-manifest.json', force_overwrite=True)
+              print('Fetched manifest:', m.version, 'objects:', len(m))
+          except Exception as e:
+              print('::warning::Manifest fetch skipped:', e)
+          "
+
+      - name: Run full data, tiers, readings & new-only OTA asset sync
+        run: |
+          mkdir -p /tmp/ota_hd
+          python scripts/run-full-sync.py \
+            --manifest /tmp/gom-manifest.json \
+            --ota-dir /tmp/ota_hd
+
+      - name: Validate synced datasets with Vitest
+        working-directory: app
+        run: |
+          npm run typecheck
+          npm test
+
+      - name: Publish new-only OTA WebP artwork to data-ota branch
+        run: |
+          NEW_COUNT=$(find /tmp/ota_hd -type f -name '*.webp' | wc -l)
+          echo "New OTA WebP files found: $NEW_COUNT"
+          if [ "$NEW_COUNT" -eq 0 ]; then
+            echo "No new images to upload."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          mkdir -p /tmp/ota_repo
+          if git ls-remote --exit-code --heads origin data-ota >/dev/null 2>&1; then
+            git fetch origin data-ota:refs/remotes/origin/data-ota --depth=1
+            git worktree add /tmp/ota_repo origin/data-ota -B data-ota
+          else
+            git worktree add --detach /tmp/ota_repo
+            cd /tmp/ota_repo
+            git checkout --orphan data-ota
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+
+          mkdir -p /tmp/ota_repo/hd
+          cp -r /tmp/ota_hd/. /tmp/ota_repo/hd/
+          cd /tmp/ota_repo
+          git add -A
+          if git diff --cached --quiet; then
+            echo "data-ota already up to date."
+          else
+            git commit -m "chore(ota): add $NEW_COUNT new Gakumas card/event WebP assets [skip ci]"
+            git push origin data-ota
+          fi
+
+      - name: Commit updated JSON datasets to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/src/data/generated/
+          if git diff --cached --quiet; then
+            echo "No dataset changes detected."
+            exit 0
+          fi
+          DATE=$(date -u +'%Y-%m-%d')
+          git commit -m "chore(data): auto-sync Gakumas MasterDB ($DATE) [skip ci]"
+          git push origin main

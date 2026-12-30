@@ -6,6 +6,7 @@ import { ChipRail, FilterChip, SegmentedControl } from './SegmentedControl';
 import { useApp } from '../context/AppContext';
 import { pickLangText, resolvePackImage } from '../data/assets';
 import { EVENTS, MISSIONS } from '../data/catalog';
+import { matchesSearch } from '../lib/search';
 import { NavigationActions } from '../types/navigation';
 
 function getNextJstResetCountdown(): string {
@@ -50,14 +51,9 @@ export function MissionsView({ nav }: { nav: NavigationActions }) {
 
   // Filtered Story Events for the Event Missions tab
   const selectableEvents = useMemo(() => {
-    const q = eventSearch.trim().toLowerCase();
+    const q = eventSearch.trim();
     if (!q) return EVENTS.slice(0, 12);
-    return EVENTS.filter(
-      (ev) =>
-        ev.nameEn.toLowerCase().includes(q) ||
-        ev.nameJp.toLowerCase().includes(q) ||
-        ev.type.toLowerCase().includes(q),
-    ).slice(0, 16);
+    return EVENTS.filter((ev) => matchesSearch(q, [ev.nameEn, ev.nameJp, ev.type])).slice(0, 16);
   }, [eventSearch]);
 
   const activeEvent = useMemo(

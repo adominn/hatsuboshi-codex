@@ -311,6 +311,25 @@ export interface SavedRunSetup {
   updatedAt: number;
 }
 
+export interface OwnedPIdolEntry {
+  /** Special Training level 0..6 */
+  stLv: number;
+  /** Talent Bloom / Uncap 0..4 */
+  bloomLb: number;
+}
+
+export interface OwnedSupportEntry {
+  /** Limit Break 0..4 */
+  lb: number;
+  /** Optional current card level (defaults to lbLevels[lb]) */
+  level?: number;
+}
+
+export interface UserCollectionState {
+  pIdols: Record<string, OwnedPIdolEntry>;
+  supports: Record<string, OwnedSupportEntry>;
+}
+
 export interface GameEvent {
   id: string;
   status: 'current' | 'upcoming' | 'ended';

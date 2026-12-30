@@ -250,6 +250,7 @@ function toIsoDate(msStr) {
 
 function cleanJpName(s) {
   return String(s || '')
+    .normalize('NFKC')
     .replace(/\++$/, '')
     .replace(/\s+/g, '')
     .trim();
@@ -520,16 +521,22 @@ async function main() {
     descMap.set(`${row.type}:${row.id}`, row.description);
   }
 
-  // Optional manifest asset list (to verify HD assets & match official gasha banners!)
-  const manifestCachePath = join(
-    'C:', 'Users', 'Adomin', '.gemini', 'antigravity', 'brain',
-    'ce5b6ae6-e704-480c-80e9-a7b1e3aa52f9', 'scratch', 'gom-manifest.json',
-  );
+  // Optional manifest asset list (supports --manifest <path> or GOM_MANIFEST env for CI portability)
+  const manifestArgIdx = process.argv.indexOf('--manifest');
+  const manifestCachePath =
+    (manifestArgIdx >= 0 && process.argv[manifestArgIdx + 1]) ||
+    process.env.GOM_MANIFEST ||
+    join(
+      'C:', 'Users', 'Adomin', '.gemini', 'antigravity', 'brain',
+      'ce5b6ae6-e704-480c-80e9-a7b1e3aa52f9', 'scratch', 'gom-manifest.json',
+    );
   const manifestSet = new Set();
-  if (existsSync(manifestCachePath)) {
+  if (manifestCachePath && existsSync(manifestCachePath)) {
     const mf = JSON.parse(readFileSync(manifestCachePath, 'utf8'));
     for (const item of mf.assetBundleList || []) manifestSet.add(item.name);
     console.log(`Loaded live GkmasObjectManager manifest (${manifestSet.size} asset bundles)`);
+  } else {
+    console.log('No local gom-manifest.json provided; syncing metadata without manifest verification.');
   }
 
   // 1. IDOLS

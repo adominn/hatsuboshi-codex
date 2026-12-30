@@ -1,15 +1,24 @@
 import { Image } from 'expo-image';
-import { ArrowRight, ChevronDown, Play, Sparkles } from 'lucide-react-native';
+import { ArrowRight, ChevronDown, LayoutGrid, List, Play, Sparkles } from 'lucide-react-native';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { PIdolPickerModal, SupportPickerModal } from '../components/CardPickerModals';
-import { AttrBadge, EffectBadge, GakumasSkillCardArt, IdolAvatar, PlanBadge, RarityBadge, TierBadge } from '../components/GakumasBadges';
+import { AttrBadge, AttrIcon, EffectBadge, GakumasSkillCardArt, IdolAvatar, PIdolLevelStrip, PlanBadge, RarityBadge, SupportLbDiamonds, TierBadge } from '../components/GakumasBadges';
 import { MechanicsLabView } from '../components/MechanicsLabView';
 import { MissionsView } from '../components/MissionsView';
 import { ContestPrepTarget, RunAssistantView } from '../components/RunAssistantView';
 import { ChipRail, FilterChip, SegmentedControl, UnderlineTabs } from '../components/SegmentedControl';
 import { useApp } from '../context/AppContext';
-import { IDOL_ICONS, pickLangText, PLAN_LOGOS, resolvePackImage } from '../data/assets';
+import {
+  EFFECT_ICONS,
+  EFFECT_META,
+  IDOL_ICONS,
+  normalizeEffectTag,
+  pickLangText,
+  PLAN_EFFECT_OPTIONS,
+  PLAN_LOGOS,
+  resolvePackImage,
+} from '../data/assets';
 import {
   getSupportTier,
   idolById,
@@ -23,16 +32,19 @@ import {
 } from '../data/catalog';
 import { EVENT_CHOICES } from '../data/curated';
 import { buildRecommendationForPIdol, WALKTHROUGH_STEPS } from '../data/guideData';
-import { AttrType, PlanType } from '../types/gakumas';
+import { matchesSearch } from '../lib/search';
+import { AttrType, EffectTag, PlanType, RarityType } from '../types/gakumas';
 import { GuideSubTab, NavigationActions, ToolsSubTab } from '../types/navigation';
 
-const TIER_ORDER: TierRank[] = ['SS', 'S', 'A', 'B', 'C'];
+const PLAYABLE_IDOLS = IDOLS.filter((i) => i.id !== 14);
+const TIER_ORDER: TierRank[] = ['SS', 'S', 'A', 'B', 'C', 'D'];
 const TIER_META: Record<TierRank, { color: string; desc: string }> = {
   SS: { color: '#D93B72', desc: 'Top priority pulls — best-in-slot scoring & consistency' },
   S: { color: '#F36922', desc: 'Strong meta staples with clear advantages' },
   A: { color: '#2F82DE', desc: 'Solid performers & strong Contest / Sub-Memory picks' },
-  B: { color: '#1F9E77', desc: 'Situational picks — shines on matching trends' },
-  C: { color: '#8A8178', desc: 'Entry / legacy cards — playable with strong decks' },
+  B: { color: '#1F9E77', desc: 'Situational & event SSRs / top SRs — shines on matching trends' },
+  C: { color: '#8A8178', desc: 'General pool SRs & niche SSRs — playable filler options' },
+  D: { color: '#5E6470', desc: 'Starter R & early cards — upgrade when higher tiers drop' },
 };
 
 export function GuideScreen({
@@ -54,7 +66,9 @@ export function GuideScreen({
   onDismissContestTarget?: () => void;
   nav: NavigationActions;
 }) {
-  const { settings, theme, openLightbox, pinnedDeck, togglePinDeck } = useApp();
+  const { settings, theme, openLightbox, pinnedDeck, togglePinDeck, collection, trueEndChecks } = useApp();
+  const ownedPCount = Object.keys(collection.pIdols).length;
+  const ownedSCount = Object.keys(collection.supports).length;
 
   // Walkthrough state
   const [walkPhase, setWalkPhase] = useState<'run' | 'endgame'>('run');
@@ -69,7 +83,13 @@ export function GuideScreen({
   }, [settings.defaultScenario]);
   const [tierPlan, setTierPlan] = useState<'All' | PlanType>('All');
   const [tierAttr, setTierAttr] = useState<'All' | AttrType>('All');
+  const [tierRarity, setTierRarity] = useState<'All' | RarityType>('All');
+  const [tierEffect, setTierEffect] = useState<'All' | EffectTag>('All');
+  const [tierIdolId, setTierIdolId] = useState<number | null>(null);
+  const [tierMetaTag, setTierMetaTag] = useState<string>('All');
+  const [tierOnlyOwned, setTierOnlyOwned] = useState(false);
   const [tierQuery, setTierQuery] = useState('');
+  const [supportTierView, setSupportTierView] = useState<'grid' | 'list'>('grid');
 
   // Best Builds state
   const defaultBuildId = useMemo(() => {
@@ -102,6 +122,10 @@ export function GuideScreen({
   const [pickSlot, setPickSlot] = useState<'A' | 'B' | null>(null);
   const [choiceQuery, setChoiceQuery] = useState('');
   const [onlyDeck, setOnlyDeck] = useState(false);
+  const [choicePlan, setChoicePlan] = useState<'All' | 'Produce' | PlanType>('All');
+  const [choiceAttr, setChoiceAttr] = useState<'All' | AttrType>('All');
+  const [choiceOnlyOwned, setChoiceOnlyOwned] = useState(false);
+  const [trueEndFilter, setTrueEndFilter] = useState<'all' | 'todo' | 'done'>('all');
   const [deckModalOpen, setDeckModalOpen] = useState(false);
 
   const visibleSteps = useMemo(
@@ -109,52 +133,62 @@ export function GuideScreen({
     [walkPhase],
   );
 
-  // Tier List sections (with instant card search!)
+  // Tier List sections (100% coverage + Plan, Effect, Character, Stat, Meta, Rarity & Owned filters!)
   const tierGroups = useMemo(() => {
-    const q = tierQuery.trim().toLowerCase();
+    const q = tierQuery.trim();
     if (tierKind === 'pidols') {
       const src = tierMode === 'legend' ? TIERS.pIdols.legend : TIERS.pIdols.hif;
       return TIER_ORDER.map((tier) => {
         const items = (src[tier] || [])
           .map((id) => pIdolById.get(id))
           .filter((p): p is NonNullable<typeof p> => Boolean(p))
+          .filter((p) => !tierOnlyOwned || Boolean(collection.pIdols[String(p.id)]))
           .filter((p) => tierPlan === 'All' || p.plan === tierPlan)
+          .filter((p) => tierRarity === 'All' || p.rarity === tierRarity)
+          .filter((p) => tierIdolId === null || p.idolId === tierIdolId)
+          .filter((p) => tierEffect === 'All' || normalizeEffectTag(p.recommendedEffect) === tierEffect)
           .filter((p) => {
             if (!q) return true;
             const idl = idolById.get(p.idolId);
-            return (
-              p.titleEn.toLowerCase().includes(q) ||
-              p.titleJp.toLowerCase().includes(q) ||
-              (idl?.en.toLowerCase().includes(q) ?? false) ||
-              (idl?.nameJp.toLowerCase().includes(q) ?? false) ||
-              p.recommendedEffect.toLowerCase().includes(q) ||
-              p.plan.toLowerCase().includes(q)
-            );
+            return matchesSearch(q, [p.titleEn, p.titleJp, idl?.en, idl?.nameJp, p.recommendedEffect, p.plan]);
           });
         return { tier, pIdols: items, supports: [] as typeof SUPPORT_CARDS };
       }).filter((g) => g.pIdols.length > 0);
     }
     const src = tierMode === 'hif' ? TIERS.supports.hif : TIERS.supports.legend;
-    return (['SS', 'S', 'A'] as TierRank[])
-      .map((tier) => {
-        const items = (src[tier] || [])
-          .map((id) => supportById.get(id))
-          .filter((s): s is NonNullable<typeof s> => Boolean(s))
-          .filter((s) => tierAttr === 'All' || s.type === tierAttr)
-          .filter((s) => {
-            if (!q) return true;
-            return (
-              s.nameEn.toLowerCase().includes(q) ||
-              s.nameJp.toLowerCase().includes(q) ||
-              s.type.toLowerCase().includes(q) ||
-              s.plan.toLowerCase().includes(q) ||
-              s.metaTags.some((t) => t.toLowerCase().includes(q))
-            );
+    return TIER_ORDER.map((tier) => {
+      const items = (src[tier] || [])
+        .map((id) => supportById.get(id))
+        .filter((s): s is NonNullable<typeof s> => Boolean(s))
+        .filter((s) => !tierOnlyOwned || Boolean(collection.supports[s.id]))
+        .filter((s) => tierPlan === 'All' || s.plan === tierPlan)
+        .filter((s) => tierRarity === 'All' || s.rarity === tierRarity)
+        .filter((s) => tierAttr === 'All' || s.type === tierAttr)
+        .filter((s) => tierMetaTag === 'All' || s.metaTags.includes(tierMetaTag))
+        .filter((s) => {
+          if (!q) return true;
+          const chars = (s.characterIds || []).flatMap((cid) => {
+            const idl = idolById.get(cid);
+            return idl ? [idl.en, idl.nameJp] : [];
           });
-        return { tier, pIdols: [] as typeof P_IDOLS, supports: items };
-      })
-      .filter((g) => g.supports.length > 0);
-  }, [tierKind, tierMode, tierPlan, tierAttr, tierQuery]);
+          return matchesSearch(q, [s.nameEn, s.nameJp, s.type, s.plan, ...s.metaTags, ...chars]);
+        });
+      return { tier, pIdols: [] as typeof P_IDOLS, supports: items };
+    }).filter((g) => g.supports.length > 0);
+  }, [
+    tierKind,
+    tierMode,
+    tierPlan,
+    tierAttr,
+    tierRarity,
+    tierEffect,
+    tierIdolId,
+    tierMetaTag,
+    tierOnlyOwned,
+    collection.pIdols,
+    collection.supports,
+    tierQuery,
+  ]);
 
   // Active Build Recommendation
   const selectedPIdol = pIdolById.get(buildPIdolId) || P_IDOLS[0];
@@ -174,31 +208,50 @@ export function GuideScreen({
         .map((ev) => ({
           id: `${s.id}-ev-${ev.number}`,
           sourceId: s.id,
+          isSupport: true,
+          plan: s.plan as PlanType | 'Produce',
+          attr: s.type as AttrType | null,
           sourceName: pickLangText(settings.lang, s.nameEn, s.nameJp),
+          sourceEn: s.nameEn,
+          sourceJp: s.nameJp,
           title: ev.titleEn,
           choices: [{ label: `Event ${ev.number} (Lv.${ev.unlockLv})`, out: ev.effectEn }],
         })),
     );
-    const curated = EVENT_CHOICES.map((ev) => ({
-      id: ev.id,
-      sourceId: ev.sourceId,
-      sourceName: ev.sourceName,
-      title: ev.titleEn,
-      choices: ev.choices.map((c, idx) => ({ label: `Choice ${idx + 1}: ${c.en}`, out: c.out })),
-    }));
+    const curated = EVENT_CHOICES.map((ev) => {
+      const sc = supportById.get(ev.sourceId);
+      return {
+        id: ev.id,
+        sourceId: ev.sourceId,
+        isSupport: Boolean(sc),
+        plan: (sc ? sc.plan : 'Produce') as PlanType | 'Produce',
+        attr: sc ? sc.type : null,
+        sourceName: ev.sourceName,
+        sourceEn: sc ? sc.nameEn : ev.sourceName,
+        sourceJp: sc ? sc.nameJp : '',
+        title: ev.titleEn,
+        choices: ev.choices.map((c, idx) => ({ label: `Choice ${idx + 1}: ${c.en}`, out: c.out })),
+      };
+    });
     return [...curated, ...scEvents];
   }, [settings.lang]);
 
   const filteredChoices = useMemo(() => {
-    const q = choiceQuery.trim().toLowerCase();
+    const q = choiceQuery.trim();
     return allEventEntries
       .filter((ev) => {
         if (onlyDeck && !pinnedDeck.includes(ev.sourceId)) return false;
-        if (q && !(ev.title.toLowerCase().includes(q) || ev.sourceName.toLowerCase().includes(q))) return false;
+        if (choiceOnlyOwned && (!ev.isSupport || !collection.supports[ev.sourceId])) return false;
+        if (choicePlan === 'Produce' && ev.plan !== 'Produce') return false;
+        if (choicePlan !== 'All' && choicePlan !== 'Produce' && ev.plan !== choicePlan) return false;
+        if (choiceAttr !== 'All' && ev.attr !== choiceAttr) return false;
+        if (q && !matchesSearch(q, [ev.title, ev.sourceName, ev.sourceEn, ev.sourceJp, ...ev.choices.flatMap((c) => [c.label, c.out])])) {
+          return false;
+        }
         return true;
       })
-      .slice(0, 50);
-  }, [allEventEntries, choiceQuery, onlyDeck, pinnedDeck]);
+      .slice(0, 60);
+  }, [allEventEntries, choiceQuery, onlyDeck, choiceOnlyOwned, choicePlan, choiceAttr, pinnedDeck, collection.supports]);
 
   return (
     <View style={{ flex: 1, backgroundColor: theme.bgCanvas }}>
@@ -371,7 +424,10 @@ export function GuideScreen({
         <>
           <SegmentedControl
             value={tierKind}
-            onChange={setTierKind}
+            onChange={(next) => {
+              setTierKind(next);
+              if (next === 'pidols' && tierPlan === 'Free') setTierPlan('All');
+            }}
             options={[
               { value: 'pidols', label: `P-Idols (${Object.keys(TIERS.pIdolTierById).length})` },
               { value: 'supports', label: `Supports (${Object.keys(TIERS.supportTierById).length})` },
@@ -391,40 +447,203 @@ export function GuideScreen({
             </View>
           </View>
 
-          <TextInput
-            value={tierQuery}
-            onChangeText={setTierQuery}
-            placeholder={
-              tierKind === 'pidols'
-                ? 'Search ranked P-Idol, character, or effect...'
-                : 'Search ranked Support Card or tag (SP Rate, Rest)...'
-            }
-            placeholderTextColor={theme.textMuted}
-            style={[
-              styles.searchInput,
-              { backgroundColor: theme.surfaceCard, borderColor: theme.borderControl, color: theme.textPrimary },
-            ]}
-          />
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <TextInput
+              value={tierQuery}
+              onChangeText={setTierQuery}
+              placeholder={
+                tierKind === 'pidols'
+                  ? 'Search ranked P-Idol, character, or effect...'
+                  : 'Search ranked Support Card or tag (SP Rate, Rest)...'
+              }
+              placeholderTextColor={theme.textMuted}
+              style={[
+                styles.searchInput,
+                { flex: 1, backgroundColor: theme.surfaceCard, borderColor: theme.borderControl, color: theme.textPrimary },
+              ]}
+            />
+            {tierKind === 'supports' ? (
+              <View
+                style={[
+                  styles.viewToggle,
+                  { backgroundColor: theme.surfaceCard, borderColor: theme.borderControl },
+                ]}
+              >
+                <Pressable
+                  accessibilityLabel="Grid view"
+                  onPress={() => setSupportTierView('grid')}
+                  style={[
+                    styles.viewToggleBtn,
+                    supportTierView === 'grid' && { backgroundColor: theme.brandTint },
+                  ]}
+                >
+                  <LayoutGrid
+                    size={16}
+                    color={supportTierView === 'grid' ? theme.brand : theme.textMuted}
+                  />
+                </Pressable>
+                <Pressable
+                  accessibilityLabel="List view"
+                  onPress={() => setSupportTierView('list')}
+                  style={[
+                    styles.viewToggleBtn,
+                    supportTierView === 'list' && { backgroundColor: theme.brandTint },
+                  ]}
+                >
+                  <List
+                    size={16}
+                    color={supportTierView === 'list' ? theme.brand : theme.textMuted}
+                  />
+                </Pressable>
+              </View>
+            ) : null}
+          </View>
 
           {tierKind === 'pidols' ? (
-            <ChipRail>
-              <FilterChip label="All Plans" active={tierPlan === 'All'} onPress={() => setTierPlan('All')} />
-              {(['Sense', 'Logic', 'Anomaly'] as PlanType[]).map((pl) => (
+            <>
+              <ChipRail>
+                {ownedPCount > 0 ? (
+                  <FilterChip
+                    label={`Owned (${ownedPCount})`}
+                    active={tierOnlyOwned}
+                    onPress={() => setTierOnlyOwned((v) => !v)}
+                  />
+                ) : null}
                 <FilterChip
-                  key={pl}
-                  label={pl}
-                  active={tierPlan === pl}
-                  onPress={() => setTierPlan(tierPlan === pl ? 'All' : pl)}
-                  left={<Image source={PLAN_LOGOS[pl]} cachePolicy="none" style={{ width: 14, height: 14 }} contentFit="contain" />}
+                  label="All Plans"
+                  active={tierPlan === 'All'}
+                  onPress={() => {
+                    setTierPlan('All');
+                    setTierEffect('All');
+                  }}
                 />
-              ))}
-            </ChipRail>
+                {(['Sense', 'Logic', 'Anomaly'] as PlanType[]).map((pl) => (
+                  <FilterChip
+                    key={pl}
+                    label={pl}
+                    active={tierPlan === pl}
+                    onPress={() => {
+                      const next = tierPlan === pl ? 'All' : pl;
+                      setTierPlan(next);
+                      if (next !== 'All' && tierEffect !== 'All' && !PLAN_EFFECT_OPTIONS[next].includes(tierEffect)) {
+                        setTierEffect('All');
+                      }
+                    }}
+                    left={<Image source={PLAN_LOGOS[pl]} cachePolicy="none" style={{ width: 14, height: 14 }} contentFit="contain" />}
+                  />
+                ))}
+                {(['SSR', 'SR', 'R'] as RarityType[]).map((r) => (
+                  <FilterChip
+                    key={r}
+                    label={r}
+                    active={tierRarity === r}
+                    onPress={() => setTierRarity(tierRarity === r ? 'All' : r)}
+                  />
+                ))}
+              </ChipRail>
+
+              {/* Context-aware Plan Power + Character rail */}
+              <ChipRail>
+                <FilterChip
+                  label="All Effects"
+                  active={tierEffect === 'All'}
+                  onPress={() => setTierEffect('All')}
+                />
+                {(PLAN_EFFECT_OPTIONS[tierPlan] || PLAN_EFFECT_OPTIONS.All).map((ef) => (
+                  <FilterChip
+                    key={ef}
+                    label={EFFECT_META[ef].short}
+                    active={tierEffect === ef}
+                    onPress={() => setTierEffect(tierEffect === ef ? 'All' : ef)}
+                    left={
+                      <View style={{ width: 15, height: 15, borderRadius: 7.5, backgroundColor: EFFECT_META[ef].color, alignItems: 'center', justifyContent: 'center' }}>
+                        <Image source={EFFECT_ICONS[ef]} cachePolicy="none" style={{ width: 10, height: 10 }} contentFit="contain" />
+                      </View>
+                    }
+                  />
+                ))}
+              </ChipRail>
+
+              <ChipRail>
+                <FilterChip label="All Idols" active={tierIdolId === null} onPress={() => setTierIdolId(null)} />
+                {PLAYABLE_IDOLS.map((idl) => (
+                  <FilterChip
+                    key={idl.id}
+                    label={settings.lang === 'ruby' ? idl.nameJp.split(' ').pop() || idl.nameJp : idl.en.split(' ')[0]}
+                    active={tierIdolId === idl.id}
+                    onPress={() => setTierIdolId(tierIdolId === idl.id ? null : idl.id)}
+                    left={
+                      IDOL_ICONS[idl.id] ? (
+                        <Image source={IDOL_ICONS[idl.id]} style={{ width: 15, height: 15, borderRadius: 7.5 }} contentFit="cover" />
+                      ) : undefined
+                    }
+                  />
+                ))}
+              </ChipRail>
+            </>
           ) : (
-            <ChipRail>
-              {(['All', 'Vocal', 'Dance', 'Visual', 'Assist'] as const).map((at) => (
-                <FilterChip key={at} label={at} active={tierAttr === at} onPress={() => setTierAttr(at)} />
-              ))}
-            </ChipRail>
+            <>
+              {/* Support Plan + Rarity + Owned rail (includes Free!) */}
+              <ChipRail>
+                {ownedSCount > 0 ? (
+                  <FilterChip
+                    label={`Owned (${ownedSCount})`}
+                    active={tierOnlyOwned}
+                    onPress={() => setTierOnlyOwned((v) => !v)}
+                  />
+                ) : null}
+                <FilterChip label="All Plans" active={tierPlan === 'All'} onPress={() => setTierPlan('All')} />
+                {(['Sense', 'Logic', 'Anomaly', 'Free'] as PlanType[]).map((pl) => (
+                  <FilterChip
+                    key={pl}
+                    label={pl}
+                    active={tierPlan === pl}
+                    onPress={() => setTierPlan(tierPlan === pl ? 'All' : pl)}
+                    left={<Image source={PLAN_LOGOS[pl]} cachePolicy="none" style={{ width: 14, height: 14 }} contentFit="contain" />}
+                  />
+                ))}
+                {(['SSR', 'SR', 'R'] as RarityType[]).map((r) => (
+                  <FilterChip
+                    key={r}
+                    label={r}
+                    active={tierRarity === r}
+                    onPress={() => setTierRarity(tierRarity === r ? 'All' : r)}
+                  />
+                ))}
+              </ChipRail>
+
+              {/* Support Stat Type + Meta Tag rail */}
+              <ChipRail>
+                <FilterChip
+                  label="All Stats"
+                  active={tierAttr === 'All' && tierMetaTag === 'All'}
+                  onPress={() => {
+                    setTierAttr('All');
+                    setTierMetaTag('All');
+                  }}
+                />
+                {(['Vocal', 'Dance', 'Visual', 'Assist'] as AttrType[]).map((at) => {
+                  const col = at === 'Vocal' ? theme.vo : at === 'Dance' ? theme.da : at === 'Visual' ? theme.vi : theme.as;
+                  return (
+                    <FilterChip
+                      key={at}
+                      label={at}
+                      active={tierAttr === at}
+                      onPress={() => setTierAttr(tierAttr === at ? 'All' : at)}
+                      left={<AttrIcon type={at} color={tierAttr === at ? theme.brandInk : col} size={13} />}
+                    />
+                  );
+                })}
+                {['SP Rate', 'Stat Gain', 'Stamina Heal', 'Rest Meta', 'Card Upgrade'].map((mt) => (
+                  <FilterChip
+                    key={mt}
+                    label={mt}
+                    active={tierMetaTag === mt}
+                    onPress={() => setTierMetaTag(tierMetaTag === mt ? 'All' : mt)}
+                  />
+                ))}
+              </ChipRail>
+            </>
           )}
 
           {tierGroups.length === 0 ? (
@@ -451,6 +670,7 @@ export function GuideScreen({
                   <View style={styles.tierGrid}>
                     {g.pIdols.map((p) => {
                       const idl = idolById.get(p.idolId);
+                      const ownedP = collection.pIdols[String(p.id)];
                       const uri = resolvePackImage(settings.hdPackBaseUrl, p.hdBasePath, p.portraitUrl);
                       const title = pickLangText(settings.lang, p.titleEn, p.titleJp);
                       return (
@@ -459,7 +679,11 @@ export function GuideScreen({
                           onPress={() => nav.push({ name: 'pIdol', id: p.id })}
                           style={[
                             styles.tierPidolCard,
-                            { backgroundColor: theme.surfaceElevated, borderColor: theme.borderHairline },
+                            {
+                              backgroundColor: theme.surfaceElevated,
+                              borderColor: ownedP ? theme.brand : theme.borderHairline,
+                              borderWidth: ownedP ? 1.5 : 1,
+                            },
                           ]}
                         >
                           <View style={styles.tierPidolThumbWrap}>
@@ -474,6 +698,15 @@ export function GuideScreen({
                             <View style={styles.tierPlanDot}>
                               <PlanBadge plan={p.plan} iconOnly />
                             </View>
+                            {ownedP ? (
+                              <View style={{ position: 'absolute', bottom: 4, left: 4 }}>
+                                <PIdolLevelStrip stLv={ownedP.stLv} bloomLb={ownedP.bloomLb} />
+                              </View>
+                            ) : p.isPreview && !p.hdBaseAsset ? (
+                              <View style={[styles.upcomingPill, { backgroundColor: 'rgba(18, 18, 22, 0.72)' }]}>
+                                <Text style={styles.upcomingPillText}>Upcoming</Text>
+                              </View>
+                            ) : null}
                           </View>
                           <View style={{ padding: 6 }}>
                             <Text style={{ fontSize: 10.5, fontWeight: '800', color: theme.textPrimary }} numberOfLines={1}>
@@ -482,6 +715,66 @@ export function GuideScreen({
                             <Text style={{ fontSize: 9.5, color: theme.textMuted }} numberOfLines={1}>
                               {idl ? pickLangText(settings.lang, idl.en.split(' ')[0], idl.nameJp) : ''}
                             </Text>
+                          </View>
+                        </Pressable>
+                      );
+                    })}
+                  </View>
+                ) : supportTierView === 'grid' ? (
+                  <View style={styles.tierGrid}>
+                    {g.supports.map((s) => {
+                      const ownedS = collection.supports[s.id];
+                      const uri = resolvePackImage(settings.hdPackBaseUrl, s.hdPath, s.artworkUrl);
+                      const title = pickLangText(settings.lang, s.nameEn, s.nameJp);
+                      return (
+                        <Pressable
+                          key={s.id}
+                          onPress={() => nav.push({ name: 'support', id: s.id })}
+                          style={[
+                            styles.tierSupGridCard,
+                            {
+                              backgroundColor: theme.surfaceElevated,
+                              borderColor: ownedS ? theme.brand : theme.borderHairline,
+                              borderWidth: ownedS ? 1.5 : 1,
+                            },
+                          ]}
+                        >
+                          <View style={styles.tierSupGridThumbWrap}>
+                            <Image
+                              source={{ uri }}
+                              style={StyleSheet.absoluteFill}
+                              contentFit="cover"
+                              cachePolicy="memory-disk"
+                            />
+                            <View style={styles.tierRarityDot}>
+                              <RarityBadge rarity={s.rarity} />
+                            </View>
+                            <View style={styles.tierPlanDot}>
+                              <PlanBadge plan={s.plan} iconOnly />
+                            </View>
+                            {ownedS ? (
+                              <View style={{ position: 'absolute', bottom: 4, left: 4 }}>
+                                <SupportLbDiamonds
+                                  lb={ownedS.lb}
+                                  maxLevel={ownedS.level ?? s.lbLevels?.[ownedS.lb] ?? 60}
+                                  compact
+                                  darkBackdrop
+                                />
+                              </View>
+                            ) : null}
+                          </View>
+                          <View style={{ padding: 7, gap: 4 }}>
+                            <Text style={{ fontSize: 11.5, fontWeight: '800', color: theme.textPrimary }} numberOfLines={1}>
+                              {title}
+                            </Text>
+                            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+                              <AttrBadge type={s.type} />
+                              {s.metaTags[0] ? (
+                                <Text style={{ flex: 1, fontSize: 10, color: theme.textMuted }} numberOfLines={1}>
+                                  {s.metaTags[0]}
+                                </Text>
+                              ) : null}
+                            </View>
                           </View>
                         </Pressable>
                       );
@@ -795,6 +1088,51 @@ export function GuideScreen({
                   { value: 'all', label: `All Events (${allEventEntries.length})` },
                 ]}
               />
+              {/* Plan & Stat Filter Rail for Event Choices */}
+              <ChipRail>
+                {ownedSCount > 0 ? (
+                  <FilterChip
+                    label={`Owned (${ownedSCount})`}
+                    active={choiceOnlyOwned}
+                    onPress={() => setChoiceOnlyOwned((v) => !v)}
+                  />
+                ) : null}
+                <FilterChip
+                  label="All"
+                  active={choicePlan === 'All' && choiceAttr === 'All' && !choiceOnlyOwned}
+                  onPress={() => {
+                    setChoicePlan('All');
+                    setChoiceAttr('All');
+                    setChoiceOnlyOwned(false);
+                  }}
+                />
+                <FilterChip
+                  label="Produce"
+                  active={choicePlan === 'Produce'}
+                  onPress={() => setChoicePlan(choicePlan === 'Produce' ? 'All' : 'Produce')}
+                />
+                {(['Sense', 'Logic', 'Anomaly', 'Free'] as PlanType[]).map((pl) => (
+                  <FilterChip
+                    key={pl}
+                    label={pl}
+                    active={choicePlan === pl}
+                    onPress={() => setChoicePlan(choicePlan === pl ? 'All' : pl)}
+                    left={<Image source={PLAN_LOGOS[pl]} cachePolicy="none" style={{ width: 14, height: 14 }} contentFit="contain" />}
+                  />
+                ))}
+                {(['Vocal', 'Dance', 'Visual', 'Assist'] as AttrType[]).map((at) => {
+                  const col = at === 'Vocal' ? theme.vo : at === 'Dance' ? theme.da : at === 'Visual' ? theme.vi : theme.as;
+                  return (
+                    <FilterChip
+                      key={at}
+                      label={at}
+                      active={choiceAttr === at}
+                      onPress={() => setChoiceAttr(choiceAttr === at ? 'All' : at)}
+                      left={<AttrIcon type={at} color={choiceAttr === at ? theme.brandInk : col} size={13} />}
+                    />
+                  );
+                })}
+              </ChipRail>
               {filteredChoices.map((ev) => (
                 <View key={ev.id} style={[styles.card, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline, gap: 7 }]}>
                   <Text style={{ fontSize: 11, fontWeight: '700', color: theme.brandInk }}>{ev.sourceName}</Text>
@@ -906,28 +1244,55 @@ export function GuideScreen({
           ) : null}
 
           {tipsSub === 'memories' ? (
-            <View style={[styles.cardTight, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}>
-              {IDOLS.filter((i) => i.id !== 14).map((idl, i) => {
-                const firstPIdol = P_IDOLS.find((p) => p.idolId === idl.id);
-                return (
-                  <Pressable
-                    key={idl.id}
-                    onPress={() => firstPIdol && nav.push({ name: 'pIdol', id: firstPIdol.id })}
-                    style={[styles.rowItem, i > 0 && { borderTopWidth: 1, borderTopColor: theme.borderHairline }]}
-                  >
-                    <IdolAvatar idolId={idl.id} color={idl.color} size={36} />
-                    <View style={{ flex: 1 }}>
-                      <Text style={{ fontSize: 13, fontWeight: '700', color: theme.textPrimary }}>
-                        {pickLangText(settings.lang, idl.en, idl.nameJp)}
-                      </Text>
-                      <Text style={{ fontSize: 11.5, color: theme.textSecondary }}>
-                        {idl.trueEnd.stat} · {idl.trueEnd.mission}
-                      </Text>
-                    </View>
-                  </Pressable>
-                );
-              })}
-            </View>
+            <>
+              <SegmentedControl<'all' | 'todo' | 'done'>
+                value={trueEndFilter}
+                onChange={setTrueEndFilter}
+                options={[
+                  { value: 'all', label: `All (${PLAYABLE_IDOLS.length})` },
+                  { value: 'todo', label: 'In Progress' },
+                  { value: 'done', label: 'Completed' },
+                ]}
+              />
+              <View style={[styles.cardTight, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}>
+                {PLAYABLE_IDOLS.filter((idl) => {
+                  const doneCount = [0, 1, 2].filter((idx) => Boolean(trueEndChecks[`${idl.id}:${idx}`])).length;
+                  if (trueEndFilter === 'done') return doneCount === 3;
+                  if (trueEndFilter === 'todo') return doneCount < 3;
+                  return true;
+                }).map((idl, i) => {
+                  const firstPIdol = P_IDOLS.find((p) => p.idolId === idl.id);
+                  const doneCount = [0, 1, 2].filter((idx) => Boolean(trueEndChecks[`${idl.id}:${idx}`])).length;
+                  return (
+                    <Pressable
+                      key={idl.id}
+                      onPress={() => firstPIdol && nav.push({ name: 'pIdol', id: firstPIdol.id })}
+                      style={[styles.rowItem, i > 0 && { borderTopWidth: 1, borderTopColor: theme.borderHairline }]}
+                    >
+                      <IdolAvatar idolId={idl.id} color={idl.color} size={36} />
+                      <View style={{ flex: 1 }}>
+                        <Text style={{ fontSize: 13, fontWeight: '700', color: theme.textPrimary }}>
+                          {pickLangText(settings.lang, idl.en, idl.nameJp)}
+                        </Text>
+                        <Text style={{ fontSize: 11.5, color: theme.textSecondary }}>
+                          {idl.trueEnd.stat} · {idl.trueEnd.mission}
+                        </Text>
+                      </View>
+                      <View
+                        style={[
+                          styles.roleTag,
+                          { backgroundColor: doneCount === 3 ? theme.posTint : theme.surfaceElevated },
+                        ]}
+                      >
+                        <Text style={{ fontSize: 10.5, fontWeight: '800', color: doneCount === 3 ? theme.pos : theme.textSecondary }}>
+                          {doneCount === 3 ? 'Done ✓' : `${doneCount}/3`}
+                        </Text>
+                      </View>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            </>
           ) : null}
         </>
       ) : null}
@@ -998,6 +1363,34 @@ const styles = StyleSheet.create({
   tierPidolCard: { width: '31.3%', borderRadius: 12, borderWidth: 1, overflow: 'hidden' },
   tierPidolThumbWrap: { width: '100%', aspectRatio: 0.86, position: 'relative' },
   tierPlanDot: { position: 'absolute', top: 4, right: 4 },
+  tierRarityDot: { position: 'absolute', top: 4, left: 4 },
+  upcomingPill: {
+    position: 'absolute',
+    bottom: 5,
+    left: 5,
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 6,
+  },
+  upcomingPillText: { color: '#FFFFFF', fontSize: 8.5, fontWeight: '800', letterSpacing: 0.2 },
+  viewToggle: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    height: 39,
+    borderRadius: 12,
+    borderWidth: 1,
+    padding: 3,
+    gap: 2,
+  },
+  viewToggleBtn: {
+    width: 32,
+    height: 31,
+    borderRadius: 9,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  tierSupGridCard: { width: '48.6%', borderRadius: 12, borderWidth: 1, overflow: 'hidden' },
+  tierSupGridThumbWrap: { width: '100%', aspectRatio: 16 / 9, position: 'relative', backgroundColor: '#EAE6DF' },
   tierSupRow: {
     flexDirection: 'row',
     alignItems: 'center',

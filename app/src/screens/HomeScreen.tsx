@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
-import { Sparkles } from 'lucide-react-native';
+import { BookmarkCheck, RefreshCw, Sparkles } from 'lucide-react-native';
 import React, { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SwipeableBannerArt } from '../components/GakumasBannerArt';
 import { EffectBadge, GakumasSkillCardArt, PlanBadge, RarityBadge } from '../components/GakumasBadges';
 import { useApp } from '../context/AppContext';
@@ -24,48 +24,48 @@ import {
   SUPPORT_CARDS,
 } from '../data/catalog';
 import { GLOSSARY } from '../data/curated';
+import { matchesSearch } from '../lib/search';
 import { NavigationActions } from '../types/navigation';
 
 export function HomeScreen({ nav }: { nav: NavigationActions }) {
-  const { settings, theme, updateSettings, openLightbox } = useApp();
+  const {
+    settings,
+    theme,
+    updateSettings,
+    openLightbox,
+    collection,
+    dataRevision,
+    updateBusy,
+    updateProgress,
+    availableDataUpdate,
+    availableApkRelease,
+    runOneButtonDataUpdate,
+  } = useApp();
   const [query, setQuery] = useState('');
+  const [showUpdateBanner, setShowUpdateBanner] = useState(false);
+  const ownedPCount = Object.keys(collection.pIdols).length;
+  const ownedSCount = Object.keys(collection.supports).length;
 
-  const latestBanners = useMemo(() => BANNERS.slice(0, 3), []);
-  const latestEvents = useMemo(() => EVENTS.slice(0, 2), []);
+  const latestBanners = useMemo(() => BANNERS.slice(0, 3), [dataRevision]);
+  const latestEvents = useMemo(() => EVENTS.slice(0, 2), [dataRevision]);
 
   const searchResults = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = query.trim();
     if (!q) return null;
     const pIdols = P_IDOLS.filter((p) => {
       const idol = idolById.get(p.idolId);
-      return (
-        p.titleEn.toLowerCase().includes(q) ||
-        p.titleJp.toLowerCase().includes(q) ||
-        (idol?.en.toLowerCase().includes(q) ?? false) ||
-        (idol?.nameJp.toLowerCase().includes(q) ?? false) ||
-        p.plan.toLowerCase().includes(q)
-      );
+      return matchesSearch(q, [p.titleEn, p.titleJp, idol?.en, idol?.nameJp, p.plan, p.recommendedEffect]);
     }).slice(0, 5);
-    const supports = SUPPORT_CARDS.filter(
-      (s) =>
-        s.nameEn.toLowerCase().includes(q) ||
-        s.nameJp.toLowerCase().includes(q) ||
-        s.metaTags.some((t) => t.toLowerCase().includes(q)),
+    const supports = SUPPORT_CARDS.filter((s) =>
+      matchesSearch(q, [s.nameEn, s.nameJp, s.type, s.plan, ...s.metaTags]),
     ).slice(0, 4);
-    const skills = BASE_SKILL_CARDS.filter(
-      (s) =>
-        s.nameEn.toLowerCase().includes(q) ||
-        s.nameJp.toLowerCase().includes(q) ||
-        s.descriptionEn.toLowerCase().includes(q) ||
-        s.plan.toLowerCase().includes(q),
+    const skills = BASE_SKILL_CARDS.filter((s) =>
+      matchesSearch(q, [s.nameEn, s.nameJp, s.descriptionEn, s.descriptionJp, s.plan, ...(s.effectTags || [])]),
     ).slice(0, 5);
-    const drinks = P_DRINKS.filter(
-      (d) =>
-        d.nameEn.toLowerCase().includes(q) ||
-        d.nameJp.toLowerCase().includes(q) ||
-        d.descriptionEn.toLowerCase().includes(q),
+    const drinks = P_DRINKS.filter((d) =>
+      matchesSearch(q, [d.nameEn, d.nameJp, d.descriptionEn, d.descriptionJp, d.plan]),
     ).slice(0, 3);
-    const guides = GLOSSARY.filter((g) => g.title.toLowerCase().includes(q) || g.body.toLowerCase().includes(q)).slice(0, 3);
+    const guides = GLOSSARY.filter((g) => matchesSearch(q, [g.title, g.body])).slice(0, 3);
     return {
       pIdols,
       supports,
@@ -77,7 +77,7 @@ export function HomeScreen({ nav }: { nav: NavigationActions }) {
   }, [query]);
 
   const tzLabel = settings.timezone === 'jst' ? 'JST · Reset 05:00' : 'Local · Reset 04:00';
-  const featuredPIdols = useMemo(() => P_IDOLS.filter((p) => p.rarity === 'SSR').slice(0, 4), []);
+  const featuredPIdols = useMemo(() => P_IDOLS.filter((p) => p.rarity === 'SSR').slice(0, 4), [dataRevision]);
 
   return (
     <View style={{ flex: 1, backgroundColor: theme.bgCanvas }}>
@@ -101,6 +101,30 @@ export function HomeScreen({ nav }: { nav: NavigationActions }) {
         </View>
         <View style={styles.topActions}>
           <Pressable
+            accessibilityLabel="Update game data"
+            disabled={updateBusy}
+            onPress={() => {
+              setShowUpdateBanner(true);
+              runOneButtonDataUpdate(false);
+            }}
+            style={[
+              styles.updateIconBtn,
+              {
+                backgroundColor: availableDataUpdate || availableApkRelease ? theme.brandTint : theme.surfaceCard,
+                borderColor: availableDataUpdate || availableApkRelease ? theme.brand : theme.borderHairline,
+              },
+            ]}
+          >
+            {updateBusy ? (
+              <ActivityIndicator size="small" color={theme.brand} />
+            ) : (
+              <RefreshCw size={15} color={availableDataUpdate || availableApkRelease ? theme.brand : theme.textSecondary} />
+            )}
+            {!updateBusy && (availableDataUpdate || availableApkRelease) ? (
+              <View style={[styles.updateDot, { backgroundColor: theme.brand }]} />
+            ) : null}
+          </Pressable>
+          <Pressable
             onPress={() =>
               updateSettings({ lang: settings.lang === 'both' ? 'en' : settings.lang === 'en' ? 'ruby' : 'both' })
             }
@@ -118,6 +142,43 @@ export function HomeScreen({ nav }: { nav: NavigationActions }) {
         contentContainerStyle={styles.container}
         showsVerticalScrollIndicator={false}
       >
+
+      {/* Inline 1-Button Update Progress / Available Banner */}
+      {(showUpdateBanner && updateProgress) || availableDataUpdate ? (
+        <Pressable
+          onPress={() => {
+            if (!updateBusy) {
+              setShowUpdateBanner(true);
+              runOneButtonDataUpdate(false);
+            }
+          }}
+          style={[
+            styles.updateStrip,
+            {
+              backgroundColor: availableDataUpdate ? theme.brandTint : theme.surfaceCard,
+              borderColor: availableDataUpdate ? theme.brand : theme.borderHairline,
+            },
+          ]}
+        >
+          <RefreshCw size={14} color={availableDataUpdate ? theme.brand : theme.textSecondary} />
+          <Text
+            style={{
+              flex: 1,
+              fontSize: 11.5,
+              fontWeight: '700',
+              color: updateProgress?.stage === 'error' ? theme.neg : availableDataUpdate ? theme.brandInk : theme.textPrimary,
+            }}
+            numberOfLines={1}
+          >
+            {updateProgress?.message || 'New game data available — tap to update'}
+          </Text>
+          {!updateBusy && !availableDataUpdate ? (
+            <Pressable onPress={() => setShowUpdateBanner(false)}>
+              <Text style={{ fontSize: 11, fontWeight: '700', color: theme.textMuted }}>Hide</Text>
+            </Pressable>
+          ) : null}
+        </Pressable>
+      ) : null}
 
       {/* Global Search */}
       <TextInput
@@ -337,6 +398,34 @@ export function HomeScreen({ nav }: { nav: NavigationActions }) {
             })}
           </ScrollView>
 
+          {/* My Collection Banner Card */}
+          <Pressable
+            onPress={() => nav.switchTab('dex', 'box')}
+            style={[
+              styles.collectionCard,
+              { backgroundColor: theme.surfaceCard, borderColor: ownedPCount + ownedSCount > 0 ? theme.brand : theme.borderHairline },
+            ]}
+          >
+            <View style={[styles.collectionIconBox, { backgroundColor: theme.brandTint }]}>
+              <BookmarkCheck size={19} color={theme.brand} />
+            </View>
+            <View style={{ flex: 1, gap: 2 }}>
+              <Text style={{ fontSize: 13.5, fontWeight: '800', color: theme.textPrimary }}>
+                My Collection Box
+              </Text>
+              <Text style={{ fontSize: 11.5, color: theme.textSecondary }}>
+                {ownedPCount + ownedSCount > 0
+                  ? `${ownedPCount}/${P_IDOLS.filter((p) => !p.isPreview).length} P-Idols · ${ownedSCount}/${SUPPORT_CARDS.length} Supports owned`
+                  : 'Track your owned P-Idols, Support uncaps & auto-build decks'}
+              </Text>
+            </View>
+            <View style={[styles.tagMini, { backgroundColor: theme.brandTint }]}>
+              <Text style={[styles.tagMiniText, { color: theme.brandInk }]}>
+                {ownedPCount + ownedSCount > 0 ? 'Manage →' : 'Set Up →'}
+              </Text>
+            </View>
+          </Pressable>
+
           {/* Quick Launch 2x3 Grid */}
           <Text style={[styles.secTitle, { color: theme.textPrimary }]}>Quick Launch</Text>
           <View style={styles.grid2}>
@@ -447,6 +536,32 @@ const styles = StyleSheet.create({
   topActions: { flexDirection: 'row', alignItems: 'center', gap: 7 },
   langPill: { height: 32, paddingHorizontal: 11, borderRadius: 999, borderWidth: 1, justifyContent: 'center' },
   langText: { fontSize: 12, fontWeight: '700' },
+  updateIconBtn: {
+    width: 32,
+    height: 32,
+    borderRadius: 999,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    position: 'relative',
+  },
+  updateDot: {
+    position: 'absolute',
+    top: 4,
+    right: 4,
+    width: 7,
+    height: 7,
+    borderRadius: 3.5,
+  },
+  updateStrip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 9,
+    borderRadius: 12,
+    borderWidth: 1,
+  },
   gearBtn: { width: 34, height: 34, borderRadius: 10, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   searchInput: { height: 40, borderRadius: 12, borderWidth: 1, paddingHorizontal: 13, fontSize: 13.5 },
   secHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
@@ -454,6 +569,21 @@ const styles = StyleSheet.create({
   link: { fontSize: 12.5, fontWeight: '700' },
   liveRail: { gap: 10, paddingRight: 8 },
   liveCard: { width: 286, borderRadius: 16, borderWidth: 1, overflow: 'hidden' },
+  collectionCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 11,
+    borderRadius: 15,
+    borderWidth: 1,
+    padding: 12,
+  },
+  collectionIconBox: {
+    width: 38,
+    height: 38,
+    borderRadius: 11,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   pillBadge: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999 },
   pillWhiteText: { color: '#FFFFFF', fontSize: 10.5, fontWeight: '700' },
   grid2: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },

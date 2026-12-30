@@ -3,11 +3,12 @@ import { X } from 'lucide-react-native';
 import React, { useEffect, useMemo, useState } from 'react';
 import { FlatList, Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { AttrBadge, AttrIcon, EffectBadge, PlanBadge, RarityBadge, SupportLbDiamonds, TierBadge } from './GakumasBadges';
+import { AttrBadge, AttrIcon, EffectBadge, PIdolLevelStrip, PlanBadge, RarityBadge, SupportLbDiamonds, TierBadge } from './GakumasBadges';
 import { ChipRail, FilterChip } from './SegmentedControl';
 import { useApp } from '../context/AppContext';
 import { IDOL_ICONS, pickLangText, PLAN_LOGOS, resolvePackImage } from '../data/assets';
 import { getPIdolTier, getSupportTier, idolById, IDOLS, P_IDOLS, SUPPORT_CARDS } from '../data/catalog';
+import { matchesSearch } from '../lib/search';
 import { AttrType, PIdol, PlanType, RarityType, SupportCard } from '../types/gakumas';
 
 const PLAYABLE_IDOLS = IDOLS.filter((i) => i.id !== 14);
@@ -29,30 +30,27 @@ export function PIdolPickerModal({
   onSelect: (p: PIdol) => void;
   onClose: () => void;
 }) {
-  const { settings, theme } = useApp();
+  const { settings, theme, collection } = useApp();
   const insets = useSafeAreaInsets();
   const [query, setQuery] = useState('');
+  const [onlyOwned, setOnlyOwned] = useState(false);
   const [plan, setPlan] = useState<'All' | PlanType>('All');
   const [idolId, setIdolId] = useState<number | null>(null);
   const [rarity, setRarity] = useState<'All' | RarityType>('All');
+  const ownedPCount = Object.keys(collection.pIdols).length;
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = query.trim();
     return P_IDOLS.filter((p) => {
+      if (onlyOwned && !collection.pIdols[String(p.id)]) return false;
       if (plan !== 'All' && p.plan !== plan) return false;
       if (idolId !== null && p.idolId !== idolId) return false;
       if (rarity !== 'All' && p.rarity !== rarity) return false;
       if (!q) return true;
       const idl = idolById.get(p.idolId);
-      return (
-        p.titleEn.toLowerCase().includes(q) ||
-        p.titleJp.toLowerCase().includes(q) ||
-        (idl?.en.toLowerCase().includes(q) ?? false) ||
-        (idl?.nameJp.toLowerCase().includes(q) ?? false) ||
-        p.recommendedEffect.toLowerCase().includes(q)
-      );
+      return matchesSearch(q, [p.titleEn, p.titleJp, idl?.en, idl?.nameJp, p.recommendedEffect, p.plan]);
     });
-  }, [query, plan, idolId, rarity]);
+  }, [query, onlyOwned, collection.pIdols, plan, idolId, rarity]);
 
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
@@ -86,7 +84,14 @@ export function PIdolPickerModal({
 
           {/* Compact Plan & Rarity Filters */}
           <ChipRail>
-            <FilterChip label="All" active={plan === 'All'} onPress={() => setPlan('All')} />
+            {ownedPCount > 0 ? (
+              <FilterChip
+                label={`Owned (${ownedPCount})`}
+                active={onlyOwned}
+                onPress={() => setOnlyOwned((v) => !v)}
+              />
+            ) : null}
+            <FilterChip label="All" active={plan === 'All' && !onlyOwned} onPress={() => { setPlan('All'); setOnlyOwned(false); }} />
             {(['Sense', 'Logic', 'Anomaly'] as PlanType[]).map((pl) => (
               <FilterChip
                 key={pl}
@@ -129,6 +134,7 @@ export function PIdolPickerModal({
             style={{ flexGrow: 0, maxHeight: 440 }}
             renderItem={({ item: p }) => {
               const idl = idolById.get(p.idolId);
+              const owned = collection.pIdols[String(p.id)];
               const tr = getPIdolTier(p.id);
               const portraitUri = resolvePackImage(settings.hdPackBaseUrl, p.hdBasePath, p.portraitUrl);
               const isSel = selectedId === p.id;
@@ -165,6 +171,7 @@ export function PIdolPickerModal({
                       <RarityBadge rarity={p.rarity} />
                       <PlanBadge plan={p.plan} iconOnly />
                       <EffectBadge effect={p.recommendedEffect} compact />
+                      {owned ? <PIdolLevelStrip stLv={owned.stLv} bloomLb={owned.bloomLb} /> : null}
                     </View>
                   </View>
                   {tr ? <TierBadge tier={tr} /> : null}
@@ -210,31 +217,33 @@ export function SupportPickerModal({
   onSelectWithLb?: (s: SupportCard, lb: number | null) => void;
   onClose: () => void;
 }) {
-  const { settings, theme } = useApp();
+  const { settings, theme, collection } = useApp();
   const insets = useSafeAreaInsets();
   const [query, setQuery] = useState('');
+  const [onlyOwned, setOnlyOwned] = useState(false);
   const [attr, setAttr] = useState<'All' | AttrType>('All');
   const [plan, setPlan] = useState<'All' | PlanType>('All');
   const [chosenLb, setChosenLb] = useState<number | null>(initialLb);
+  const ownedSCount = Object.keys(collection.supports).length;
 
   useEffect(() => {
     if (visible) setChosenLb(initialLb);
   }, [visible, initialLb]);
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = query.trim();
     return SUPPORT_CARDS.filter((s) => {
+      if (onlyOwned && !collection.supports[s.id]) return false;
       if (attr !== 'All' && s.type !== attr) return false;
       if (plan !== 'All' && s.plan !== plan) return false;
       if (!q) return true;
-      return (
-        s.nameEn.toLowerCase().includes(q) ||
-        s.nameJp.toLowerCase().includes(q) ||
-        s.metaTags.some((t) => t.toLowerCase().includes(q)) ||
-        s.type.toLowerCase().includes(q)
-      );
+      const chars = (s.characterIds || []).flatMap((cid) => {
+        const idl = idolById.get(cid);
+        return idl ? [idl.en, idl.nameJp] : [];
+      });
+      return matchesSearch(q, [s.nameEn, s.nameJp, s.type, s.plan, ...s.metaTags, ...chars]);
     });
-  }, [query, attr, plan]);
+  }, [query, onlyOwned, collection.supports, attr, plan]);
 
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
@@ -267,7 +276,14 @@ export function SupportPickerModal({
           />
 
           <ChipRail>
-            <FilterChip label="All Stats" active={attr === 'All'} onPress={() => setAttr('All')} />
+            {ownedSCount > 0 ? (
+              <FilterChip
+                label={`Owned (${ownedSCount})`}
+                active={onlyOwned}
+                onPress={() => setOnlyOwned((v) => !v)}
+              />
+            ) : null}
+            <FilterChip label="All Stats" active={attr === 'All' && !onlyOwned} onPress={() => { setAttr('All'); setOnlyOwned(false); }} />
             {(['Vocal', 'Dance', 'Visual', 'Assist'] as AttrType[]).map((at) => {
               const col = at === 'Vocal' ? theme.vo : at === 'Dance' ? theme.da : at === 'Visual' ? theme.vi : theme.as;
               return (
@@ -347,16 +363,20 @@ export function SupportPickerModal({
             maxToRenderPerBatch={14}
             style={{ flexGrow: 0, maxHeight: showLbSelector ? 370 : 440 }}
             renderItem={({ item: s }) => {
+              const ownedSup = collection.supports[s.id];
               const uri = resolvePackImage(settings.hdPackBaseUrl, s.hdPath, s.artworkUrl);
               const tr = getSupportTier(s.id);
               const picked = selectedIds.includes(s.id);
               const offPlan = recommendedPlan && s.plan !== 'Free' && s.plan !== recommendedPlan;
-              const effLb = chosenLb === null ? 4 : chosenLb;
-              const effLv = s.lbLevels?.[effLb] ?? (s.rarity === 'SSR' ? 40 + effLb * 5 : 30 + effLb * 5);
+              const effLb = chosenLb !== null ? chosenLb : ownedSup ? ownedSup.lb : 4;
+              const effLv =
+                chosenLb === null && ownedSup?.level
+                  ? ownedSup.level
+                  : s.lbLevels?.[effLb] ?? (s.rarity === 'SSR' ? 40 + effLb * 5 : 30 + effLb * 5);
               return (
                 <Pressable
                   onPress={() => {
-                    if (onSelectWithLb) onSelectWithLb(s, chosenLb);
+                    if (onSelectWithLb) onSelectWithLb(s, chosenLb !== null ? chosenLb : ownedSup ? ownedSup.lb : null);
                     else onSelect(s);
                     if (!keepOpenOnSelect) onClose();
                   }}
@@ -377,7 +397,11 @@ export function SupportPickerModal({
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, flexWrap: 'wrap' }}>
                       <AttrBadge type={s.type} />
                       <PlanBadge plan={s.plan} iconOnly />
-                      <Text style={{ fontSize: 10, fontWeight: '700', color: theme.textSecondary }}>Lv.{effLv}</Text>
+                      {ownedSup ? (
+                        <SupportLbDiamonds lb={effLb} maxLevel={effLv} compact />
+                      ) : (
+                        <Text style={{ fontSize: 10, fontWeight: '700', color: theme.textSecondary }}>Lv.{effLv}</Text>
+                      )}
                       {offPlan ? (
                         <Text style={{ fontSize: 10, fontWeight: '700', color: theme.neg }}>Off-Plan</Text>
                       ) : (

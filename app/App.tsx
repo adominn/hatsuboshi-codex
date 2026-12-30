@@ -31,7 +31,7 @@ import {
 } from './src/types/navigation';
 
 function HatsuboshiAppShell() {
-  const { theme, lightbox, closeLightbox } = useApp();
+  const { theme, lightbox, closeLightbox, dataRevision } = useApp();
   const [tab, setTab] = useState<MainTab>('home');
   const [dexSub, setDexSub] = useState<DexSubTab>('pidols');
   const [guideSub, setGuideSub] = useState<GuideSubTab>('run');
@@ -168,7 +168,7 @@ function HatsuboshiAppShell() {
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: theme.bgCanvas }]} edges={['top', 'bottom']}>
       <StatusBar style={theme.mode === 'dark' ? 'light' : 'dark'} />
-      <View style={styles.content}>{renderContent()}</View>
+      <View key={`rev-${dataRevision}`} style={styles.content}>{renderContent()}</View>
 
       <View
         style={[

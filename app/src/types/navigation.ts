@@ -1,7 +1,7 @@
 import { PlanType } from './gakumas';
 
 export type MainTab = 'home' | 'dex' | 'guide' | 'calc' | 'events' | 'settings';
-export type DexSubTab = 'pidols' | 'supports' | 'skills' | 'items' | 'drinks' | 'challenge';
+export type DexSubTab = 'box' | 'pidols' | 'supports' | 'skills' | 'items' | 'drinks' | 'challenge';
 export type GuideSubTab = 'run' | 'learn' | 'missions' | 'walkthrough' | 'tiers' | 'builds' | 'tips';
 export type CalcSubTab = 'rank' | 'lesson' | 'memory' | 'contest';
 export type EventsSubTab = 'events' | 'banners' | 'contest' | 'road';

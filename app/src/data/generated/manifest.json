@@ -1,1 +1,44 @@
-{"syncedAt":"2026-12-29T00:57:07.616Z","source":"gakumas-data + vertesan/gakumasu-diff + NatsumeLS/Gakumas-Translation-Data-EN","counts":{"idols":15,"pIdols":172,"supportCards":222,"skillCards":979,"pItems":583,"pDrinks":35,"customizations":111,"events":38,"banners":80,"stages":221,"idolRoadStages":20},"hdAssetsQueued":{"cidol":338,"csprt":222,"events":38,"gasha":0,"pdrinks":35,"skills":500,"pitems":386}}
+{
+  "syncedAt": "2026-12-30T06:54:29.325Z",
+  "dataVersion": "2026-12-30",
+  "source": "gakumas-data + vertesan/gakumasu-diff + NatsumeLS/Gakumas-Translation-Data-EN",
+  "counts": {
+    "idols": 15,
+    "pIdols": 172,
+    "supportCards": 222,
+    "skillCards": 979,
+    "pItems": 584,
+    "pDrinks": 35,
+    "customizations": 111,
+    "events": 38,
+    "banners": 81,
+    "stages": 221,
+    "idolRoadStages": 20
+  },
+  "hdAssetsQueued": {
+    "cidol": 340,
+    "csprt": 222,
+    "events": 38,
+    "gasha": 0,
+    "pdrinks": 35,
+    "skills": 500,
+    "pitems": 386
+  },
+  "otaImages": [],
+  "dataFiles": [
+    "idols.json",
+    "p_idols.json",
+    "support_cards.json",
+    "skill_cards.json",
+    "p_items.json",
+    "p_drinks.json",
+    "customizations.json",
+    "events.json",
+    "banners.json",
+    "stages.json",
+    "idol_road.json",
+    "tiers.json",
+    "missions.json",
+    "readings.json"
+  ]
+}

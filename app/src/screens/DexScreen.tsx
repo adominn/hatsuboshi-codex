@@ -1,9 +1,10 @@
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
-import { ArrowDown, ArrowUp, ArrowUpDown, Maximize2, RotateCcw, SlidersHorizontal, X } from 'lucide-react-native';
+import { ArrowDown, ArrowUp, ArrowUpDown, Check, Maximize2, RotateCcw, SlidersHorizontal, X } from 'lucide-react-native';
 import React, { useMemo, useState } from 'react';
 import { FlatList, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { AttrBadge, AttrIcon, EffectBadge, GakumasSkillCardArt, PlanBadge, RarityBadge, SsrTopAccent, SupportLbDiamonds } from '../components/GakumasBadges';
+import { CollectionView } from '../components/CollectionView';
+import { AttrBadge, AttrIcon, EffectBadge, GakumasSkillCardArt, PIdolLevelStrip, PlanBadge, RarityBadge, SsrTopAccent, SupportLbDiamonds } from '../components/GakumasBadges';
 import { GakumasRichText } from '../components/GakumasRichText';
 import { RubyText } from '../components/RubyText';
 import { ChipRail, FilterChip, SegmentedControl, UnderlineTabs } from '../components/SegmentedControl';
@@ -23,6 +24,7 @@ import {
 } from '../data/assets';
 import { BASE_SKILL_CARDS, idolById, IDOLS, P_DRINKS, P_IDOLS, P_ITEMS, SUPPORT_CARDS } from '../data/catalog';
 import { CHALLENGE_ITEMS } from '../data/curated';
+import { matchesSearch } from '../lib/search';
 import {
   PDRINK_SORT_OPTIONS,
   PDrinkSortKey,
@@ -46,6 +48,7 @@ import { AttrType, EffectTag, PlanType, RarityType } from '../types/gakumas';
 import { DexSubTab, NavigationActions } from '../types/navigation';
 
 const SEARCH_PLACEHOLDERS: Record<DexSubTab, string> = {
+  box: 'Search My Collection...',
   pidols: 'Search P-Idols...',
   supports: 'Search Support Cards...',
   skills: 'Search Skill Cards...',
@@ -65,10 +68,11 @@ export function DexScreen({
   onChangeSubTab: (s: DexSubTab) => void;
   nav: NavigationActions;
 }) {
-  const { settings, theme, openLightbox } = useApp();
+  const { settings, theme, openLightbox, collection } = useApp();
   const [query, setQuery] = useState('');
   const [filterOpen, setFilterOpen] = useState(false);
   const [sortOpen, setSortOpen] = useState(false);
+  const [ownFilter, setOwnFilter] = useState<'All' | 'Owned' | 'Missing'>('All');
 
   const [pIdolSort, setPIdolSort] = useState<{ key: PIdolSortKey; dir: SortDir }>({ key: 'releaseDate', dir: 'desc' });
   const [supportSort, setSupportSort] = useState<{ key: SupportSortKey; dir: SortDir }>({ key: 'releaseDate', dir: 'desc' });
@@ -83,6 +87,7 @@ export function DexScreen({
   const [poolFilter, setPoolFilter] = useState<'All' | 'Limited' | 'Permanent' | 'Event'>('All');
   const [attrFilter, setAttrFilter] = useState<'All' | AttrType>('All');
   const [skillCat, setSkillCat] = useState<'All' | 'Active' | 'Mental' | 'LR'>('All');
+  const [sourceFilter, setSourceFilter] = useState<'All' | 'produce' | 'pIdol' | 'pSupport'>('All');
   const [supMeta, setSupMeta] = useState('All');
   const [challengeVar, setChallengeVar] = useState<Record<string, 'original' | 'red' | 'purple'>>({
     'ch-gripper': 'original',
@@ -114,7 +119,7 @@ export function DexScreen({
 
   const activeFilterTags = useMemo(() => {
     const tags: Array<{ key: string; label: string; clear: () => void }> = [];
-    if (subTab === 'pidols' && idolFilter !== null) {
+    if ((subTab === 'pidols' || subTab === 'supports') && idolFilter !== null) {
       const idl = idolById.get(idolFilter);
       tags.push({
         key: 'idol',
@@ -131,6 +136,9 @@ export function DexScreen({
     if (effectFilter !== 'All') {
       tags.push({ key: 'eff', label: effectFilter, clear: () => setEffectFilter('All') });
     }
+    if ((subTab === 'pidols' || subTab === 'supports') && ownFilter !== 'All') {
+      tags.push({ key: 'own', label: ownFilter, clear: () => setOwnFilter('All') });
+    }
     if ((subTab === 'pidols' || subTab === 'supports') && poolFilter !== 'All') {
       tags.push({ key: 'pool', label: poolFilter, clear: () => setPoolFilter('All') });
     }
@@ -143,22 +151,28 @@ export function DexScreen({
     if (subTab === 'skills' && skillCat !== 'All') {
       tags.push({ key: 'cat', label: skillCat === 'LR' ? 'Legend LR' : skillCat, clear: () => setSkillCat('All') });
     }
+    if ((subTab === 'skills' || subTab === 'items') && sourceFilter !== 'All') {
+      const lbl = sourceFilter === 'produce' ? 'Produce' : sourceFilter === 'pIdol' ? 'Idol Unique' : 'Support';
+      tags.push({ key: 'src', label: lbl, clear: () => setSourceFilter('All') });
+    }
     return tags;
-  }, [subTab, idolFilter, rarityFilter, planFilter, effectFilter, poolFilter, attrFilter, supMeta, skillCat, settings.lang]);
+  }, [subTab, idolFilter, rarityFilter, planFilter, effectFilter, ownFilter, poolFilter, attrFilter, supMeta, skillCat, sourceFilter, settings.lang]);
 
   const resetFilters = () => {
     setPlanFilter('All');
     setRarityFilter('All');
     setIdolFilter(null);
     setEffectFilter('All');
+    setOwnFilter('All');
     setPoolFilter('All');
     setAttrFilter('All');
     setSupMeta('All');
     setSkillCat('All');
+    setSourceFilter('All');
   };
 
   const filteredPIdols = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = query.trim();
     const list = P_IDOLS.filter((p) => {
       if (planFilter !== 'All' && p.plan !== planFilter) return false;
       if (rarityFilter !== 'All' && p.rarity !== rarityFilter) return false;
@@ -166,88 +180,81 @@ export function DexScreen({
       if (effectFilter !== 'All' && normalizeEffectTag(p.recommendedEffect) !== effectFilter) return false;
       if (poolFilter === 'Limited' && !p.isLimited) return false;
       if (poolFilter === 'Permanent' && p.isLimited) return false;
+      if (ownFilter === 'Owned' && !collection.pIdols[String(p.id)]) return false;
+      if (ownFilter === 'Missing' && (Boolean(collection.pIdols[String(p.id)]) || p.isPreview)) return false;
       if (!q) return true;
       const idol = idolById.get(p.idolId);
-      return (
-        p.titleEn.toLowerCase().includes(q) ||
-        p.titleJp.toLowerCase().includes(q) ||
-        (idol?.en.toLowerCase().includes(q) ?? false) ||
-        (idol?.nameJp.toLowerCase().includes(q) ?? false) ||
-        p.recommendedEffect.toLowerCase().includes(q)
-      );
+      return matchesSearch(q, [p.titleEn, p.titleJp, idol?.en, idol?.nameJp, p.recommendedEffect, p.plan]);
     });
     return sortPIdols(list, pIdolSort.key, pIdolSort.dir, settings.lang);
-  }, [query, planFilter, rarityFilter, idolFilter, effectFilter, poolFilter, pIdolSort, settings.lang]);
+  }, [query, planFilter, rarityFilter, idolFilter, effectFilter, poolFilter, ownFilter, collection.pIdols, pIdolSort, settings.lang]);
 
   const filteredSupports = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = query.trim();
     const list = SUPPORT_CARDS.filter((s) => {
       if (planFilter !== 'All' && s.plan !== planFilter) return false;
       if (rarityFilter !== 'All' && s.rarity !== rarityFilter) return false;
       if (attrFilter !== 'All' && s.type !== attrFilter) return false;
+      if (idolFilter !== null && !(s.characterIds || []).includes(idolFilter)) return false;
       if (poolFilter !== 'All' && s.availability !== poolFilter) return false;
       if (supMeta !== 'All' && !s.metaTags.includes(supMeta)) return false;
       if (effectFilter !== 'All' && !(s.effectTags || []).includes(effectFilter)) return false;
+      if (ownFilter === 'Owned' && !collection.supports[s.id]) return false;
+      if (ownFilter === 'Missing' && Boolean(collection.supports[s.id])) return false;
       if (!q) return true;
-      return (
-        s.nameEn.toLowerCase().includes(q) ||
-        s.nameJp.toLowerCase().includes(q) ||
-        s.metaTags.some((t) => t.toLowerCase().includes(q)) ||
-        s.passives.some((ps) => ps.label.toLowerCase().includes(q))
-      );
+      const chars = (s.characterIds || []).flatMap((cid) => {
+        const idl = idolById.get(cid);
+        return idl ? [idl.en, idl.nameJp] : [];
+      });
+      return matchesSearch(q, [
+        s.nameEn,
+        s.nameJp,
+        s.type,
+        s.plan,
+        ...s.metaTags,
+        ...s.passives.map((ps) => ps.label),
+        ...chars,
+      ]);
     });
     return sortSupportCards(list, supportSort.key, supportSort.dir, settings.lang);
-  }, [query, planFilter, rarityFilter, attrFilter, poolFilter, supMeta, effectFilter, supportSort, settings.lang]);
+  }, [query, planFilter, rarityFilter, attrFilter, idolFilter, poolFilter, supMeta, effectFilter, ownFilter, collection.supports, supportSort, settings.lang]);
 
   const filteredSkills = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = query.trim();
     const list = BASE_SKILL_CARDS.filter((s) => {
       if (skillCat === 'LR' && s.rarity !== 'LR') return false;
       if ((skillCat === 'Active' || skillCat === 'Mental') && s.category !== skillCat) return false;
+      if (sourceFilter !== 'All' && s.sourceType !== sourceFilter) return false;
       if (planFilter !== 'All' && s.plan !== planFilter) return false;
       if (rarityFilter !== 'All' && s.rarity !== rarityFilter) return false;
       if (effectFilter !== 'All' && !(s.effectTags || []).includes(effectFilter)) return false;
       if (!q) return true;
-      return (
-        s.nameEn.toLowerCase().includes(q) ||
-        s.nameJp.toLowerCase().includes(q) ||
-        s.descriptionEn.toLowerCase().includes(q) ||
-        s.descriptionJp.toLowerCase().includes(q)
-      );
+      return matchesSearch(q, [s.nameEn, s.nameJp, s.descriptionEn, s.descriptionJp, s.plan, ...(s.effectTags || [])]);
     });
     return sortSkillCards(list, skillSort.key, skillSort.dir, settings.lang);
-  }, [query, planFilter, rarityFilter, skillCat, effectFilter, skillSort, settings.lang]);
+  }, [query, planFilter, rarityFilter, skillCat, sourceFilter, effectFilter, skillSort, settings.lang]);
 
   const filteredItems = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = query.trim();
     const list = P_ITEMS.filter((it) => {
       if (planFilter !== 'All' && it.plan !== planFilter) return false;
       if (rarityFilter !== 'All' && it.rarity !== rarityFilter) return false;
+      if (sourceFilter !== 'All' && it.sourceType !== sourceFilter) return false;
       if (effectFilter !== 'All' && !(it.effectTags || []).includes(effectFilter)) return false;
       if (!q) return true;
-      return (
-        it.nameEn.toLowerCase().includes(q) ||
-        it.nameJp.toLowerCase().includes(q) ||
-        it.descriptionEn.toLowerCase().includes(q) ||
-        it.descriptionJp.toLowerCase().includes(q)
-      );
+      return matchesSearch(q, [it.nameEn, it.nameJp, it.descriptionEn, it.descriptionJp, it.plan, ...(it.effectTags || [])]);
     });
     return sortPItems(list, pItemSort.key, pItemSort.dir, settings.lang);
-  }, [query, planFilter, rarityFilter, effectFilter, pItemSort, settings.lang]);
+  }, [query, planFilter, rarityFilter, sourceFilter, effectFilter, pItemSort, settings.lang]);
 
   const filteredDrinks = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = query.trim();
     const list = P_DRINKS.filter((d) => {
       if (planFilter !== 'All' && d.plan !== planFilter) return false;
       if (rarityFilter !== 'All' && d.rarity !== rarityFilter) return false;
       if (effectFilter !== 'All' && !(d.effectTags || []).includes(effectFilter)) return false;
       if (!q) return true;
-      return (
-        d.nameEn.toLowerCase().includes(q) ||
-        d.nameJp.toLowerCase().includes(q) ||
-        d.descriptionEn.toLowerCase().includes(q) ||
-        d.descriptionJp.toLowerCase().includes(q)
-      );
+      return matchesSearch(q, [d.nameEn, d.nameJp, d.descriptionEn, d.descriptionJp, d.plan, ...(d.effectTags || [])]);
     });
     return sortPDrinks(list, pDrinkSort.key, pDrinkSort.dir, settings.lang);
   }, [query, planFilter, rarityFilter, effectFilter, pDrinkSort, settings.lang]);
@@ -309,6 +316,25 @@ export function DexScreen({
       ? filteredItems.length
       : filteredDrinks.length;
 
+  const dexTabStrip = (
+    <View style={{ marginHorizontal: -14 }}>
+      <UnderlineTabs<DexSubTab>
+        scrollable
+        value={subTab}
+        onChange={onChangeSubTab}
+        options={[
+          { value: 'box', label: 'My Box' },
+          { value: 'pidols', label: 'P-Idols' },
+          { value: 'supports', label: 'Supports' },
+          { value: 'skills', label: 'Skills' },
+          { value: 'items', label: 'P-Items' },
+          { value: 'drinks', label: 'P-Drinks' },
+          { value: 'challenge', label: 'Challenge' },
+        ]}
+      />
+    </View>
+  );
+
   const header = (
     <View style={{ gap: 9, paddingBottom: 10 }}>
       <View style={styles.topRow}>
@@ -331,21 +357,7 @@ export function DexScreen({
       </View>
 
       {/* Main Dex Sub-Tab Switcher (Clean Underline Tabs!) */}
-      <View style={{ marginHorizontal: -14 }}>
-        <UnderlineTabs<DexSubTab>
-          scrollable
-          value={subTab}
-          onChange={onChangeSubTab}
-          options={[
-            { value: 'pidols', label: `P-Idols` },
-            { value: 'supports', label: `Supports` },
-            { value: 'skills', label: `Skills` },
-            { value: 'items', label: `P-Items` },
-            { value: 'drinks', label: `P-Drinks` },
-            { value: 'challenge', label: `Challenge` },
-          ]}
-        />
-      </View>
+      {dexTabStrip}
 
       {/* Compact Search + Sort + Filter Bar (Single Row, No Stacked Chips!) */}
       {subTab !== 'challenge' ? (
@@ -388,6 +400,25 @@ export function DexScreen({
             </Text>
           </Pressable>
         </View>
+      ) : null}
+
+      {/* Quick Inline Plan Rail (Sense · Logic · Anomaly · Free) right below Search! */}
+      {subTab !== 'challenge' ? (
+        <ChipRail>
+          <FilterChip label="All Plans" active={planFilter === 'All'} onPress={() => handleSelectPlan('All')} />
+          {(subTab === 'pidols'
+            ? (['Sense', 'Logic', 'Anomaly'] as PlanType[])
+            : (['Sense', 'Logic', 'Anomaly', 'Free'] as PlanType[])
+          ).map((pl) => (
+            <FilterChip
+              key={pl}
+              label={pl}
+              active={planFilter === pl}
+              onPress={() => handleSelectPlan(planFilter === pl ? 'All' : pl)}
+              left={<Image source={PLAN_LOGOS[pl]} cachePolicy="none" style={{ width: 14, height: 14 }} contentFit="contain" />}
+            />
+          ))}
+        </ChipRail>
       ) : null}
 
       {/* Only show compact active sort/filter pills when non-default sort or filters are applied */}
@@ -447,8 +478,20 @@ export function DexScreen({
           </View>
 
           <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: 14, paddingBottom: 10 }}>
-            {/* Character / Idol (P-Idols) */}
-            {subTab === 'pidols' ? (
+            {/* Ownership Filter (P-Idols & Supports) */}
+            {subTab === 'pidols' || subTab === 'supports' ? (
+              <View style={styles.filterSec}>
+                <Text style={[styles.filterSecLabel, { color: theme.textMuted }]}>MY COLLECTION</Text>
+                <View style={styles.wrapChips}>
+                  {(['All', 'Owned', 'Missing'] as const).map((ow) => (
+                    <FilterChip key={ow} label={ow} active={ownFilter === ow} onPress={() => setOwnFilter(ow)} />
+                  ))}
+                </View>
+              </View>
+            ) : null}
+
+            {/* Character / Idol (P-Idols & Supports) */}
+            {subTab === 'pidols' || subTab === 'supports' ? (
               <View style={styles.filterSec}>
                 <Text style={[styles.filterSecLabel, { color: theme.textMuted }]}>CHARACTER</Text>
                 <View style={styles.wrapChips}>
@@ -529,6 +572,30 @@ export function DexScreen({
                 })}
               </View>
             </View>
+
+            {/* Card Source Filter (Skills & P-Items) */}
+            {subTab === 'skills' || subTab === 'items' ? (
+              <View style={styles.filterSec}>
+                <Text style={[styles.filterSecLabel, { color: theme.textMuted }]}>SOURCE</Text>
+                <View style={styles.wrapChips}>
+                  {(
+                    [
+                      ['All', 'All Sources'],
+                      ['produce', 'Produce Pool'],
+                      ['pIdol', 'Idol Unique'],
+                      ['pSupport', 'Support Card'],
+                    ] as const
+                  ).map(([val, lbl]) => (
+                    <FilterChip
+                      key={val}
+                      label={lbl}
+                      active={sourceFilter === val}
+                      onPress={() => setSourceFilter(val)}
+                    />
+                  ))}
+                </View>
+              </View>
+            ) : null}
 
             {/* P-Idol Pool */}
             {subTab === 'pidols' ? (
@@ -687,6 +754,26 @@ export function DexScreen({
       />
     ) : null;
 
+  // 0. MY COLLECTION BOX
+  if (subTab === 'box') {
+    const ownedP = Object.keys(collection.pIdols).length;
+    const ownedS = Object.keys(collection.supports).length;
+    const boxTopHeader = (
+      <View style={{ gap: 9 }}>
+        <View style={styles.topRow}>
+          <View style={{ flex: 1 }}>
+            <Text style={[styles.title, { color: theme.textPrimary }]}>Dex</Text>
+            <Text style={[styles.sub, { color: theme.textMuted }]}>
+              {ownedP} P-Idols · {ownedS} Support Cards in My Box
+            </Text>
+          </View>
+        </View>
+        {dexTabStrip}
+      </View>
+    );
+    return <CollectionView topHeader={boxTopHeader} nav={nav} />;
+  }
+
   // 1. P-IDOLS
   if (subTab === 'pidols') {
     return (
@@ -705,6 +792,7 @@ export function DexScreen({
           windowSize={7}
           renderItem={({ item: p }) => {
             const idol = idolById.get(p.idolId);
+            const ownedP = collection.pIdols[String(p.id)];
             const preferredArt = settings.defaultArt === 'awakened' && p.hdAwakenedPath ? p.hdAwakenedPath : p.hdBasePath;
             const cardUri = resolvePackImage(settings.hdPackBaseUrl, preferredArt, p.portraitUrl);
             const displayTitle = pickLangText(settings.lang, p.titleEn, p.titleJp);
@@ -737,7 +825,10 @@ export function DexScreen({
                     style={StyleSheet.absoluteFill}
                   />
                   <View style={styles.artCornerTop}>
-                    <RarityBadge rarity={p.rarity} />
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+                      <RarityBadge rarity={p.rarity} />
+                      {ownedP ? <PIdolLevelStrip stLv={ownedP.stLv} bloomLb={ownedP.bloomLb} /> : null}
+                    </View>
                     <PlanBadge plan={p.plan} iconOnly />
                   </View>
                   <View style={styles.artCornerBottom}>
@@ -792,13 +883,18 @@ export function DexScreen({
           maxToRenderPerBatch={10}
           ItemSeparatorComponent={() => <View style={{ height: 10 }} />}
           renderItem={({ item: s }) => {
+            const ownedS = collection.supports[s.id];
+            const dispLb = ownedS ? ownedS.lb : 4;
+            const dispLv = ownedS
+              ? ownedS.level ?? s.lbLevels?.[ownedS.lb] ?? 60
+              : s.lbLevels?.[4] ?? (s.rarity === 'SSR' ? 60 : s.rarity === 'SR' ? 50 : 40);
             const artUri = resolvePackImage(settings.hdPackBaseUrl, s.hdPath, s.artworkUrl);
             const title = pickLangText(settings.lang, s.nameEn, s.nameJp);
             const subJp = pickLangSub(settings.lang, s.nameEn, s.nameJp);
             return (
               <Pressable
                 onPress={() => nav.push({ name: 'support', id: s.id })}
-                style={[styles.wideCard, { backgroundColor: theme.surfaceCard, borderColor: theme.borderHairline }]}
+                style={[styles.wideCard, { backgroundColor: theme.surfaceCard, borderColor: ownedS ? theme.brand : theme.borderHairline }]}
               >
                 <SsrTopAccent rarity={s.rarity} />
                 <View style={styles.supportWideArt}>
@@ -816,12 +912,20 @@ export function DexScreen({
                     style={StyleSheet.absoluteFill}
                   />
                   <View style={styles.artCornerTop}>
-                    <RarityBadge rarity={s.rarity} />
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+                      <RarityBadge rarity={s.rarity} />
+                      {ownedS ? (
+                        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 3, backgroundColor: theme.brand, paddingHorizontal: 7, paddingVertical: 2.5, borderRadius: 999 }}>
+                          <Check size={10} color="#FFFFFF" />
+                          <Text style={{ color: '#FFFFFF', fontSize: 9.5, fontWeight: '900' }}>OWNED</Text>
+                        </View>
+                      ) : null}
+                    </View>
                     <PlanBadge plan={s.plan} iconOnly />
                   </View>
                   <View style={styles.supportBottomRow}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, flexShrink: 1 }}>
-                      <SupportLbDiamonds lb={4} maxLevel={s.lbLevels?.[4] ?? (s.rarity === 'SSR' ? 60 : s.rarity === 'SR' ? 50 : 40)} compact darkBackdrop />
+                      <SupportLbDiamonds lb={dispLb} maxLevel={dispLv} compact darkBackdrop />
                       <AttrBadge type={s.type} />
                     </View>
                     <View style={styles.spPill}>
@@ -955,7 +1059,7 @@ export function DexScreen({
           renderItem={({ item: it }) => {
             const iconUri = resolvePackImage(
               settings.hdPackBaseUrl,
-              it.hdAsset ? `pitems/${it.hdAsset}.webp` : undefined,
+              it.hdIconPath || (it.hdAsset ? `pitems/${it.hdAsset}.webp` : undefined),
               it.iconUrl,
             );
             const title = pickLangText(settings.lang, it.nameEn, it.nameJp);
