@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-31T14:47:42.866Z",
+  "syncedAt": "2027-01-01T15:13:32.493Z",
   "source": "gakumas-data + vertesan/gakumasu-diff + NatsumeLS/Gakumas-Translation-Data-EN",
   "counts": {
     "idols": 15,
@@ -23,7 +23,7 @@
     "skills": 500,
     "pitems": 386
   },
-  "dataVersion": "2026-12-31",
+  "dataVersion": "2027-01-01",
   "otaImages": [],
   "dataFiles": [
     "idols.json",
